@@ -5,7 +5,7 @@
 Les agents IA sont un nouveau type d'acheteur en ligne. Avec Trusteed, le réseau qui met en relation les entreprises et les agents, ils peuvent acheter dans votre boutique selon vos conditions.
 
 - Définissez vos règles métier : qui peut acheter, jusqu'à quel montant, quelles catégories vous ne proposez pas aux agents, des limites de prix, des niveaux de stock qui vous protègent des agents frauduleux, et plus encore.
-- Recevez des reçus signés. Chaque transaction produit un reçu signé cryptographiquement, dont toute altération est détectable, que vous pouvez utiliser comme preuve de l'achat en cas de litige. Aligné sur eIDAS (UE) et sur eSIGN (États-Unis).
+- Recevez des reçus signés. Chaque achat qu'un agent effectue par MCP via Trusteed génère un reçu signé cryptographiquement et vérifiable, dans lequel toute modification ultérieure de son contenu est détectée. Il enregistre ce que l'agent a fait ; à lui seul, ce n'est pas une signature ni un horodatage électroniques qualifiés, il n'est donc pas une preuve de litige prête à être présentée à une banque ou à un tribunal.
 - Voyez ce que font les agents : combien ils dépensent, ce qu'ils achètent et à quelle fréquence.
 - Bloquez les agents qui semblent dangereux ou qui posent problème.
 - Acceptez des achats en monnaies numériques grâce au protocole X402.
@@ -38,7 +38,7 @@ Présentation du module : installation, connexion de votre boutique et utilisati
 | ----------------------------------------------------------------------- | ------------------------------------------------------ |
 | ![Téléchargement du reçu](screenshots/08-my-sales-receipt-download.png) | ![Agent Readiness](screenshots/09-agent-readiness.png) |
 
-Chaque transaction d'un agent génère un reçu de confiance signé, un enregistrement dont toute altération est détectable (aligné sur eIDAS et eSIGN) répertorié sous **Mes Ventes → Ventes IA**. Cliquez sur une ligne pour voir le détail : ID de l'agent, outil appelé, hachages d'entrée et de sortie, JWS. Vous pouvez aussi télécharger le reçu au format ZIP et le conserver comme votre propre preuve de ce que l'agent a fait. Le reçu est signé par un JWS Ed25519, de sorte que toute modification ultérieure de son contenu reste détectable. Ce n'est pas une signature ni un cachet électronique qualifié : aucun certificat délivré par un QTSP ni horodatage qualifié ne se trouve derrière lui aujourd'hui, il ne bénéficie donc à lui seul d'aucune présomption de validité juridique.
+Chaque achat qu'un agent effectue par MCP via Trusteed génère un reçu de confiance signé, un enregistrement dans lequel toute modification ultérieure est détectée, répertorié sous **Mes Ventes → Ventes IA**. Cliquez sur une ligne pour voir le détail : ID de l'agent, outil appelé, hachages d'entrée et de sortie, JWS. Vous pouvez aussi télécharger le reçu au format ZIP et le conserver comme votre propre preuve de ce que l'agent a fait. Le reçu est signé par un JWS Ed25519, de sorte que toute modification ultérieure de son contenu reste détectable. Ce n'est pas une signature ni un cachet électronique qualifié : aucun certificat délivré par un QTSP ni horodatage qualifié ne se trouve derrière lui aujourd'hui, il ne bénéficie donc à lui seul d'aucune présomption de validité juridique. Les autres voies d'achat (ACP REST, WebMCP, paiement dans le navigateur) sont mesurées séparément. La couverture mesurée est publiée sur /status et /api/v1/health (`trust_receipt_coverage`).
 
 ## Fonctionnalités
 

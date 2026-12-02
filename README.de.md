@@ -5,7 +5,7 @@
 KI-Agenten sind eine neue Art von Online-Käufern. Mit Trusteed, dem Netzwerk, das Unternehmen und Agenten verbindet, können sie zu Ihren Bedingungen in Ihrem Shop einkaufen.
 
 - Legen Sie Ihre Geschäftsregeln fest: wer kaufen darf, bis zu welchem Betrag, welche Kategorien Sie Agenten nicht anbieten, Preisgrenzen, Lagerbestände, die Sie vor betrügerischen Agenten schützen, und mehr.
-- Erhalten Sie signierte Belege. Jede Transaktion erzeugt einen kryptografisch signierten Beleg, an dem sich jede Manipulation erkennen lässt und den Sie im Streitfall als Nachweis des Kaufs verwenden können. An eIDAS (EU) und eSIGN (USA) ausgerichtet.
+- Erhalten Sie signierte Belege. Jeder Kauf, den ein Agent per MCP über Trusteed tätigt, erzeugt einen kryptografisch signierten, überprüfbaren Beleg, in dem jede spätere Änderung seines Inhalts erkannt wird. Er hält fest, was der Agent getan hat; für sich allein ist er keine qualifizierte elektronische Signatur und kein qualifizierter Zeitstempel, sodass er kein fertiger Streitfallnachweis für eine Bank oder ein Gericht ist.
 - Sehen Sie, was Agenten tun: wie viel sie ausgeben, was sie kaufen und wie oft.
 - Sperren Sie Agenten, die gefährlich wirken oder Probleme verursachen.
 - Nehmen Sie Käufe in digitalen Währungen über das X402-Protokoll an.
@@ -38,7 +38,7 @@ Eine Einführung in das Modul: Installation, Verbindung Ihres Shops und Nutzung 
 | --------------------------------------------------------------- | ------------------------------------------------------ |
 | ![Beleg-Download](screenshots/08-my-sales-receipt-download.png) | ![Agent Readiness](screenshots/09-agent-readiness.png) |
 
-Jede Agententransaktion erzeugt einen signierten Vertrauensbeleg (Trust Receipt), einen Datensatz, an dem sich jede Manipulation erkennen lässt (an eIDAS und eSIGN ausgerichtet), der unter **Meine Verkäufe → KI-Verkäufe** aufgeführt wird. Mit einem Klick auf eine Zeile sehen Sie die Details: Agenten-ID, aufgerufenes Tool, Input- und Output-Hashes, JWS. Den Beleg können Sie außerdem als ZIP-Datei herunterladen und als eigenen Nachweis dafür aufbewahren, was der Agent getan hat. Der Beleg ist mit einem Ed25519-JWS signiert, sodass sich jede nachträgliche Änderung seines Inhalts erkennen lässt. Er ist keine qualifizierte elektronische Signatur und kein qualifiziertes Siegel: Dahinter stehen heute weder ein von einem QTSP ausgestelltes Zertifikat noch ein qualifizierter Zeitstempel, deshalb genießt er für sich allein keine Vermutung der Rechtswirksamkeit.
+Jeder Kauf, den ein Agent per MCP über Trusteed tätigt, erzeugt einen signierten Vertrauensbeleg (Trust Receipt), einen Datensatz, in dem jede spätere Änderung erkannt wird, der unter **Meine Verkäufe → KI-Verkäufe** aufgeführt wird. Mit einem Klick auf eine Zeile sehen Sie die Details: Agenten-ID, aufgerufenes Tool, Input- und Output-Hashes, JWS. Den Beleg können Sie außerdem als ZIP-Datei herunterladen und als eigenen Nachweis dafür aufbewahren, was der Agent getan hat. Der Beleg ist mit einem Ed25519-JWS signiert, sodass sich jede nachträgliche Änderung seines Inhalts erkennen lässt. Er ist keine qualifizierte elektronische Signatur und kein qualifiziertes Siegel: Dahinter stehen heute weder ein von einem QTSP ausgestelltes Zertifikat noch ein qualifizierter Zeitstempel, deshalb genießt er für sich allein keine Vermutung der Rechtswirksamkeit. Andere Kaufwege (ACP REST, WebMCP, Browser-Zahlung) werden separat gemessen. Die gemessene Abdeckung wird unter /status und /api/v1/health (`trust_receipt_coverage`) veröffentlicht.
 
 ## Funktionen
 

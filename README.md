@@ -5,7 +5,7 @@
 AI agents are a new kind of online shopper. With Trusteed, the network that connects businesses and agents, they can buy from your store on your terms.
 
 - Set your business rules: who can buy, up to what amount, which categories you don't offer to agents, price limits, stock levels that protect you from fraudulent agents, and more.
-- Get signed receipts. Every transaction produces a cryptographically signed, tamper-evident receipt that documents the purchase. Aligned with eIDAS (EU) and eSIGN (USA), but not yet a *qualified* signature or timestamp, so on its own it isn't ready-made dispute evidence for a bank or court.
+- Get signed receipts. Each agent purchase made over MCP through Trusteed produces a cryptographically signed, verifiable receipt in which any later change to its contents is detected. It records what the agent did; on its own it is not a qualified electronic signature or timestamp, so it isn't ready-made dispute evidence for a bank or court.
 - See what agents do: how much they spend, what they buy and how often.
 - Block agents that look dangerous or cause problems.
 - Digital-currency payments through the x402 protocol are in sandbox (test value only); they are not available for real purchases.
@@ -38,7 +38,7 @@ A walkthrough of the module: install, connect your store and use every panel.
 | ----------------------------------------------------------------------- | ------------------------------------------------------ |
 | ![Trust Receipt download](screenshots/08-my-sales-receipt-download.png) | ![Agent Readiness](screenshots/09-agent-readiness.png) |
 
-Every agent transaction produces a signed trust receipt, a tamper-evident record (aligned with eIDAS and eSIGN) listed under **My Sales → AI Sales**. Click a row to see the details: agent ID, tool called, input and output hashes, JWS. You can also download the receipt as a ZIP file and keep it as your own evidence of what the agent did. The receipt is signed with an Ed25519 JWS, so any later change to its contents can be detected. It is not a qualified electronic signature or seal: no QTSP-issued certificate or qualified timestamp stands behind it today, so it carries no presumption of legal validity on its own.
+Each agent purchase made over MCP through Trusteed produces a signed trust receipt, a record in which any later change is detected, listed under **My Sales → AI Sales**. Click a row to see the details: agent ID, tool called, input and output hashes, JWS. You can also download the receipt as a ZIP file and keep it as your own evidence of what the agent did. The receipt is signed with an Ed25519 JWS, so any later change to its contents can be detected. It is not a qualified electronic signature or seal: no QTSP-issued certificate or qualified timestamp stands behind it today, so it carries no presumption of legal validity on its own. Other purchase routes (ACP REST, WebMCP, browser payment) are measured separately. Coverage is measured and published at /status and /api/v1/health (`trust_receipt_coverage`).
 
 ## Features
 
