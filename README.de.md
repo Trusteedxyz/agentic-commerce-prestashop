@@ -207,84 +207,15 @@ genau die Selbsttäuschung, die diese Seite aufdecken soll.
 
 ## Änderungsprotokoll
 
-### 2.3.2 bis 2.3.4
+### 2.3.15
 
-- Neu: ein optionaler, schreibgeschützter Webservice-Schlüssel. Ein Einwilligungsblock auf der Konfigurationsseite erlaubt Trusteed Lesezugriff auf den Katalog; er listet genau auf, was angelegt wird, ohne Klick wird nichts erstellt, und Sie können den Schlüssel auf derselben Seite widerrufen.
-- Neu: das Back-Office-Menü entspricht jetzt dem der anderen Plattformen, mit einem eigenen Eintrag „Zahlungsmethoden".
-- Geändert: ein menschlicher Checkout wird nie durch einen Fehler auf unserer Seite blockiert (Netzwerkfehler, Timeout, unlesbare Antwort oder fehlender Snapshot), auch nicht im strikten Modus. Der Fallback-Modus entscheidet nur über Agenten-Checkouts. Ein unerwarteter interner Fehler wird genauso behandelt.
-- Geändert: strengere Prüfung des Regel-Snapshots und der Signaturschlüssel (JWKS): begrenzte Antwortgrößen, Wiederholungslimit beim Schlüssel-Refresh, ein sichereres Cache-Format und strengere Token-Prüfungen (maximales Alter, kritische Header).
-- Geändert: das Modul meldet seine Fähigkeiten jetzt wieder alle 7 Tage und nicht nur bei einem Versionswechsel, damit ein ruhiger Shop nicht als inaktiv gilt.
-- Behoben: Warenkorbpositionen mit alternativen Feldnamen werden jetzt erkannt, und Regelcodes werden vor dem Vergleich normalisiert.
-- Behoben: beim Update wird ein fehlender Index für die Tabelle der Agenten-Warenkörbe angelegt, sodass das Aufräumen abgelaufener Warenkörbe nicht mehr die ganze Tabelle durchsucht.
+- Geändert: Bereinigung der Marke. Die Composer-Metadaten verwenden jetzt den Namen Trusteed. Keine Änderungen an Datenbank oder Konfiguration: Nach dem Update ist nichts auszuführen. Diese Version enthält auch 2.3.14.
 
-### 2.3.1: Sicherheitskorrektur
+### 2.3.14
 
-- Behoben: Eine Anfrage mit fehlerhafter Agent-Token-Signatur konnte dazu führen, dass das Modul alle Checkout-Regeln übersprang, statt die Anfrage abzulehnen. Verantwortungsvoll gemeldet von Salúa Es-sair. Siehe [GHSA-2j2x-5q52-g48m](https://github.com/Trusteedxyz/agentic-commerce-prestashop/security/advisories/GHSA-2j2x-5q52-g48m).
-- Behoben: Derselbe Fehler ließ sich auch durch jeden menschlichen Checkout auslösen, nicht nur durch Agenten: ein falscher PrestaShop-API-Aufruf sorgte dafür, dass bei einer normalen Storefront-Bestellung nie eine Händlerregel ausgewertet wurde.
-- Neu: Ein Klick auf „Aktualisieren" aktualisiert jetzt tatsächlich den Core-Override des Moduls auf der Festplatte. Bisher tat das nur eine Neuinstallation.
+- Hinzugefügt: Signiert der Browser eines Agenten seine Anfragen an Ihren Shop (RFC 9421 / Web Bot Auth) und Trusteed verifiziert die Signatur, merkt sich das Modul sie 30 Minuten auf dem Server und erkennt die Bestellung des Agenten weiterhin, auch wenn sie ohne Signatur gesendet wird. Verwenden Sie nach dem Update Upgrade im PrestaShop-Admin.
 
-### 2.3.0
-
-- Neu: Das Badge in der oberen Leiste hat jetzt drei Zustände. Es erschien bisher erst **nach** der Konfiguration. Wer installierte und nicht fertig wurde, bekam gar kein Signal. Es warnt nun bei unfertiger Einrichtung und separat, wenn der Shop registriert ist, das Checkout-Enforcement aber nicht aktiv.
-- Behoben: Die Auto-Registrierung meldete «Zugangsdaten automatisch konfiguriert», nachdem sie zwei von fünf Schlüsseln gesetzt hatte. Sie benennt jetzt, was sie gesetzt hat, und weist darauf hin, dass das Enforcement zwei weitere Werte braucht, die die Auto-Registrierung nicht ausstellen kann.
-- Neu: War die Shop-URL bereits unter einem anderen Install-Key registriert, kann das Modul die Domain-Kontrolle nachweisen und den Shop zurückholen. Dieser Fall hatte bisher keinen Ausweg: er verlangte einen Schlüssel, den man nie besessen hatte.
-
-### 2.2.4
-
-- Neu: wenn eine Prüfung nicht durchgeführt werden konnte, erklärt das Panel jetzt, was sie freischalten würde (nichts zu tun, Einrichtung nötig, Daten stehen noch aus, oder eine unserer eigenen Prüfungen ist fehlgeschlagen) statt einer unerklärten grauen Liste.
-- Neu: das Panel zeigt jetzt, welcher unserer Server Ihre Anfrage beantwortet hat, ein kurzes, undurchsichtiges Kürzel. Nützlich zum Vergleich mit dem, was der Support sieht; es verrät nie einen Hostnamen oder Dienstnamen.
-
-### 2.2.3
-
-- Neu: Unter Einstellungen wählen Sie jetzt aus, welche Werkzeuge Ihr Shop an Agenten ausliefert. Wenn Sie nie eine Liste gespeichert haben, sagt Ihnen das Panel, dass der ausgelieferte Umfang der Grundumfang der Plattform ist und nicht Ihre Wahl.
-- Neu: eine Schaltfläche, um die Prüfung ohne Warten auf den täglichen Durchlauf zu wiederholen, und das Panel merkt sich, was sich seit der vorherigen Prüfung geändert hat.
-- Geändert: unsere eigenen Störungen zählen nicht mehr als Abweichungen Ihres Shops. Das Panel trennt sie, weil Sie daran nichts ändern können.
-
-### 2.2.2
-
-- Behoben: Die Seite zur Agenten-Bereitschaft wurde ohne ihr Stylesheet ausgeliefert, sodass das Panel unformatiert dargestellt wurde.
-- Behoben: Das Panel konnte die Oberfläche in einer Sprache und die Diagnose in einer anderen anzeigen. Die ermittelte Sprache wird jetzt zusammen mit den Texten weitergereicht, statt zweimal getrennt erkannt zu werden.
-- Neu: Jeder Befund enthält einen Link dorthin, wo er behoben wird, und die Zusagen des Händlers (die Lieferzeit und die übrigen) erscheinen mit dem jeweils vorhandenen Beleg.
-- Geändert: Ein Shop ohne bisherige Prüfung wird als „wird geprüft“ angezeigt statt als „wird einmal täglich geprüft“: Das Öffnen des Panels startet die erste Prüfung bereits im Hintergrund.
-
-### 2.2.1
-
-- Behoben: die Seite «Agent Readiness» zeigte stattdessen die Startseite. `resolveSection()` prüft gegen eine Positivliste, in der `agent-readiness` fehlte, und fiel still zurück.
-- Behoben: zwei Admin-Hinweise (fehlende Konfiguration, fehlende Assets) waren fest auf Spanisch codiert und wurden allen Händlern unabhängig von ihrer Backend-Sprache angezeigt. Einer forderte den Händler auf, einen Build-Befehl aus einem Monorepo auszuführen, was für Händler unmöglich ist. Beide laufen jetzt über die Modulübersetzung.
-
-### 2.2.0
-
-- Neu: Dashboard zur Agenten-Bereitschaft. _Finden mich Agenten?_ ist jetzt im Verwaltungsbereich verfügbar. Es vergleicht, was Ihr Shop ankündigt, mit dem, was er tatsächlich antwortet, in 16 Prüfungen und zeigt alle sechzehn, nicht nur die fehlgeschlagenen. Eine Prüfung, die nicht laufen konnte, nennt den Grund (Shop nicht verbunden, noch keine ausgelieferten Bestellungen, diesmal nichts zu vergleichen), statt eine Lücke zu lassen, die wie ein Defekt wirkt. Siehe «Das Dashboard zur Agenten-Bereitschaft» oben.
-- Behoben: die Diagnose wurde innerhalb der API auf Spanisch verfasst und unverändert angezeigt: Wer den Bereich auf Englisch nutzte, las englische Überschriften über spanischen Befunden. Die Prüfungen liefern jetzt sprachneutrale Codes, und der Text wird beim Ausliefern in Ihrer Sprache erzeugt.
-- Behoben: Prüfung C1 («Sie kündigen Werkzeuge an, die Ihr Shop nicht bereitstellt») wertete den gesamten öffentlichen Katalog als bereitgestellt, wenn keine Werkzeugliste konfiguriert war: gemeldet wurden 46 von 48, tatsächlich liefert der Server 12. Der Fehler ging in die schmeichelhafte Richtung, genau die, die dieses Dashboard aufdecken soll.
-- Behoben: Prüfung C6 («Sie kündigen etwas als verfügbar an, das abgeschaltet ist») meldete eine Funktion als abgeschaltet, sobald ihr Schalter nicht gesetzt war, auch bei Schaltern, die standardmäßig aktiv sind. Das war ein Fehlalarm in jedem Shop.
-
-### 2.1.1
-
-- Behoben: das Admin-Panel-Bundle (`views/js/admin-spa.js`) wurde unminifiziert ausgeliefert: 869 KB / 25.064 Zeilen statt der 490 KB / 41 Zeilen, die der dokumentierte Build-Befehl (`pnpm run build:ps`) tatsächlich erzeugt. Die Herkunft ließ sich nicht verifizieren. Neu aus der Quelle gebaut.
-- Behoben: die Regel R047 (Käuferbestätigung ab einem Betrag anfordern) hatte kein Formularfeld im Admin-Panel; ihre Parameter existierten im Schema, konnten aber nur über die API gesetzt werden.
-
-### 2.1.0
-
-- Sicherheitsfix: der Agent-Token-Verifizierer behandelte `exp`, `iat` und `nonce` als optional. Jede darauf aufbauende Schutzmaßnahme (Ablauf, die 330s-Lebensdauergrenze, der Replay-Schutz) hing an einem `isset`, sodass ein Token, das den Claim schlicht wegließ, die Prüfung übersprang: ohne `exp` galt es ewig, ohne `nonce` wurde nichts dedupliziert. Alle drei sind jetzt verpflichtend (`nonce` 16–64 Zeichen), passend zum kanonischen Token-Schema.
-- Sicherheitsfix: ein `iat` in der Zukunft wird nun abgelehnt. Zusammen mit der 330s-Grenze ergab sich ein gleitendes Fenster: ein um eine Stunde vorgezogenes `iat` erkaufte eine Stunde reale Gültigkeit, obwohl `exp - iat` innerhalb der Grenze blieb.
-- Fix: Regel R036 (maximaler Positionswert) las ihre Obergrenze aus einem Parameter namens `maxCents`, von R035 übernommen. Der kanonische Name lautet `maxCentsPerLine` und ist der einzige, den das strikte Schema des Händlerpanels akzeptiert, sodass die Regel nie auslösen konnte.
-- Entfernt: der R007-Zweig des Offline-Evaluators. Er blockierte bei `trustScore < 0.3` unter einem Kommentar, der von einer "Hochrisikoland-Prüfung" sprach: er tat also weder das, was der Kommentar behauptete, noch das, was der kanonische Regelname bedeutet. Das echte Signal von R007 ist händlerübergreifender Missbrauchszustand, der in der Backend-Datenbank liegt und für den Offline-Pfad unerreichbar ist. Hier ALLOW zurückzugeben ist kein Fail-Open über ein verfügbares Signal, weil es dieses Signal in diesem Kontext nicht gibt. Das maßgebliche R007-Urteil liefert der Server. Wer die Vertrauensschwelle wollte, meint R006; wer das Land meinte, R014/R019.
-- Neu: das Modul meldet jetzt, welche Warenkorb-Signale diese Installation projizieren kann (`POST /api/v1/enforcement/capabilities`, HMAC-signiert, einmal pro Modulversion aus einem bereits registrierten Back-Office-Hook). Ohne das liefert eine Regel, deren Signal nie eintrifft, bei jedem Checkout `NO_SIGNAL`: sie passiert stillschweigend, und der Händler sieht eine Regel in ENFORCE, die nichts blockiert.
-
-### 2.0.1
-
-- Fix: Admin-SPA-Bundle neu gebaut (Streitfall-Nachweis Phase A: Die echte Belegliste ist jetzt unter Meine Verkäufe eingebunden, wie bei Magento und WooCommerce).
-- Neu: Paketier-Skript `bin/build-zip.sh`. Die installierbare `.zip` wird jetzt als GitHub-Release-Asset veröffentlicht, sodass Händler sie nicht mehr selbst bauen müssen.
-
-### 2.0.0
-
-**Wichtig:** Dieses Release ersetzt Inhalt, der in diesem Repository fälschlich unter `v1.0.0` veröffentlicht wurde. Statt dieses Moduls für Checkout-Durchsetzung und AgenticTools wurde ein anderes, eigenständiges Modul („Trusteed Trust Center“) ausgeliefert. Dies ist das erste korrekte Release.
-
-- Fix: Die Checkout-Durchsetzung wurde bei organischen Checkouts (ohne Agent) komplett übersprungen. Händlerregeln wie Höchstbetrag, gesperrte Länder und Geschäftszeiten liefen nur, wenn ein Agenten-Token vorhanden war. Diese Regeln gelten jetzt bei jedem Checkout, unabhängig davon, ob ein Agent beteiligt ist.
-- Neu: ein Offline-Sicherheitsventil-Evaluator, der dieselben universellen Händlerregeln lokal durchsetzt, wenn die entfernte API zur Regelauswertung nicht erreichbar ist.
-- Neu: Selbstbedienungs-Auto-Registrierung (Registrierung des Shops mit einem Klick, zusätzlich zum bestehenden manuellen Einfügen der Zugangsdaten).
-- Vollständiges technisches Rebranding von `mcpwebstore`/`Mcpwebstore` zu `trusteed`/`Trusteed`: PSR-4-Namespace, technischer Modulname, Konfigurationskonstanten und die Namen der 5 MCP-Tools, die Agenten aufrufen.
+Vollständiges Änderungsprotokoll: [CHANGELOG.md](CHANGELOG.md).
 
 ## Support
 

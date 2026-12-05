@@ -214,100 +214,13 @@ Investigating the report surfaced something it did not flag: an OAuth scope (`mc
 
 ### 2.3.15
 
-- Changed: branding cleanup. The Composer metadata now uses the Trusteed name. No database or configuration changes in this release.
+- Changed: branding cleanup. The Composer metadata now uses the Trusteed name. No database or configuration changes: there is nothing to run after updating. This release also contains 2.3.14.
 
 ### 2.3.14
 
-- Added: if an agent's browser signs its requests to your store (RFC 9421 / Web Bot Auth) and Trusteed verifies the signature, the module remembers it on the server for 30 minutes (in its own table, never in a cookie), tied to the same cart and the same visitor. If the agent then sends the order without a signature, the module still recognises it. When the order is created, the module records in that table which signature was used and for which order.
-- Changed: with the signature mode set to `enforce`, an order sent without a signature by an agent that signed its browsing is now treated as an agent order. With `observe` (the default) the module only records it and your rules are evaluated as before. With `off` nothing is checked.
-- After updating, use Upgrade in the PrestaShop admin so the new table, hooks and override reach your store.
+- Added: if an agent's browser signs its requests to your store (RFC 9421 / Web Bot Auth) and Trusteed verifies the signature, the module remembers it on the server for 30 minutes and still recognises the agent's order if it is sent without a signature. After updating, use Upgrade in the PrestaShop admin.
 
-### 2.3.5 to 2.3.6
-
-- Added: a browser agent that checks out in your store is recognised by its Web Bot Auth signature, and the checkout exposes WebMCP tools that mark the order as placed by an agent. The signature mode is a new setting (off by default).
-- Changed: when an agent checkout is blocked, the agent always receives the reason, naming the limit, category or product that caused it and, for order limits, the rule, the cap and the order value.
-- Fixed: rules R034, R022 and R014 now reach every checkout surface, including payment-module overrides.
-- Fixed: permission checks of the agent payment tools (ACP, AP2, x402) and detection of an MCP endpoint without authentication were tightened.
-- Fixed: the Pending approvals panel no longer brings back a purchase that was already decided and shows the products of the cart; approving or rejecting leaves a confirmation message.
-
-### 2.3.2 to 2.3.4
-
-- New: an optional, read-only webservice key. A consent block on the module settings page lets you grant Trusteed read access to your catalog; it lists exactly what is created, nothing is created until you click, and you can revoke it from the same page.
-- New: the back-office menu now matches the other platforms, with a "Payment methods" entry of its own.
-- Changed: a human checkout is never blocked by a failure on our side (network error, timeout, unreadable response or missing snapshot), even in strict mode. The fallback mode only decides what happens to agent checkouts. An unexpected internal error is handled the same way.
-- Changed: stronger verification of the rules snapshot and the signing keys (JWKS): bounded response sizes, a retry limit on key refresh, a safer cache format and stricter token checks (maximum age, critical headers).
-- Changed: the module now reports its capabilities again every 7 days, not only on a version change, so a quiet store is not treated as inactive.
-- Fixed: cart line items sent under alternative field names are now recognised, and rule codes are normalised before they are compared.
-- Fixed: upgrading adds a missing index on the agent carts table, so cleaning up expired carts no longer scans the whole table.
-
-### 2.3.1: Security fix
-
-- Fixed: a request with a malformed agent-token signature could make the module skip every checkout rule instead of rejecting the request. Reported responsibly by Salúa Es-sair. See [GHSA-2j2x-5q52-g48m](https://github.com/Trusteedxyz/agentic-commerce-prestashop/security/advisories/GHSA-2j2x-5q52-g48m).
-- Fixed: the same failure could be triggered by any human checkout, not only agents: a wrong PrestaShop API call meant no merchant rule ever ran on a normal storefront order.
-- New: clicking "Upgrade" now actually refreshes the module's core override on disk. Previously only a fresh install did.
-
-### 2.3.0
-
-- New: the top-bar badge now has three states. It used to appear only **after** the module was configured, so installing it and not finishing produced no signal at all. It now warns when setup is unfinished, and warns separately when the store is registered but checkout enforcement is not active.
-- Fixed: auto-registration claimed "credentials configured automatically" after configuring two of the five keys the module uses. It now names what it configured, and warns that enforcement needs two more values auto-registration cannot issue.
-- New: if your store URL was already registered under a different install key, the module can prove it controls the domain and recover the store. That case previously had no way out: it asked for a key you never had.
-
-### 2.2.4
-
-- New: a check that could not run now says why in one of four groups (nothing to do, needs configuration, waiting for data, or one of our own checks failed) instead of one flat list of unexplained grays.
-- New: the panel now shows which of our servers answered your request, a short opaque label. Useful when comparing what you see here with what support sees; it never reveals a hostname or service name.
-
-### 2.2.3
-
-- New: Settings now lets you choose which tools your store serves to agents. If you never saved a list, the panel tells you that what you serve is the basic set the platform ships with, not a choice of yours.
-- New: a button to re-run the readiness check without waiting for the daily sweep, and the panel remembers what changed since the previous run.
-- Changed: our own outages no longer count as your store's mismatches. The panel keeps them separate, because there is nothing you can do about them.
-
-### 2.2.2
-
-- Fixed: the agent readiness page shipped without its stylesheet, so the panel rendered unstyled.
-- Fixed: the panel could show its shell in one language and the diagnosis in another. The resolved language now travels with the texts instead of being detected twice.
-- New: every finding carries a link to where it is fixed, and the merchant's own claims (the delivery promise and the rest) appear with the backing each one has.
-- Changed: a store with no run yet reads as "checking" instead of "checked once a day": opening the panel already triggers the first run in the background.
-
-### 2.2.1
-
-- Fixed: the Agent Readiness page rendered Home instead. `resolveSection()` validates against an allowlist that `agent-readiness` had never been added to, so it fell back silently.
-- Fixed: two admin notices (missing configuration, missing assets) were hardcoded in Spanish and shown to every merchant regardless of their admin language. One of them told the merchant to run a build command from a monorepo, which no merchant can do. Both now go through the module translator.
-
-### 2.2.0
-
-- New: agent readiness dashboard. _Can agents find me?_ now ships in the admin panel. It compares what your store advertises with what it actually answers, in 16 checks, and shows all sixteen, not only the ones that fail. A check that could not run says why (store not connected, no delivered orders yet, nothing to compare this time) instead of leaving a gap that reads like a fault. See "The agent readiness dashboard" above.
-- Fixed: the diagnosis was written in Spanish inside the API and shown verbatim, so a merchant with the panel in English read English headings above Spanish findings. The checks now emit language-neutral codes and the text is composed when served, in the language you are using.
-- Fixed: check C1 ("you advertise tools your store does not serve") counted the full public catalogue as served when no tool list was configured, reporting 46 of 48 answering when the server actually serves 12. It failed in the flattering direction, which is the one this panel exists to catch.
-- Fixed: check C6 ("you advertise as available something that is switched off") reported a capability as off whenever its flag was unset, even for flags that are on by default. It was a false alarm on every store.
-
-### 2.1.1
-
-- Fixed: the admin panel bundle (`views/js/admin-spa.js`) shipped unminified: 869 KB / 25,064 lines instead of the 490 KB / 41 lines the documented build command (`pnpm run build:ps`) actually produces. Provenance could not be verified. Rebuilt from source.
-- Fixed: the R047 (ask the buyer to confirm above a threshold) rule had no form field in the admin panel; its parameters existed in the schema but could only be set via the API.
-
-### 2.1.0
-
-- Security fix: the agent token verifier treated `exp`, `iat` and `nonce` as optional. Every protection below them (expiry, the 330s lifetime cap, anti-replay) hung off an `isset`, so a token that simply omitted the claim skipped the check: without `exp` it was valid forever, and without `nonce` nothing was deduplicated. All three are now mandatory (`nonce` 16–64 chars), matching the canonical token schema.
-- Security fix: an `iat` in the future is now rejected. Combined with the 330s lifetime cap it gave a sliding window: an `iat` an hour ahead bought an hour of wall-clock validity even though `exp - iat` stayed within the cap.
-- Fix: rule R036 (max line-item value) read its cap from a parameter named `maxCents`, copied from R035. The canonical name is `maxCentsPerLine`, and it is the only one the merchant panel's strict schema accepts, so the rule could never fire.
-- Removed: the offline evaluator's R007 branch. It blocked on `trustScore < 0.3` under a comment that said "high-risk country check", so it did neither what the comment claimed nor what the rule's canonical name means. R007's real signal is cross-merchant abuse state that lives in the backend database, which the offline path cannot reach. Returning ALLOW here is not fail-open over an available signal, because the signal does not exist in this context. The authoritative R007 verdict comes from the server. If you wanted the trust threshold, the rule is R006; if you wanted the country, R014/R019.
-- Added: the module now reports which cart signals this installation can project (`POST /api/v1/enforcement/capabilities`, HMAC-signed, sent once per module version from an already-registered back-office hook). Without it, a rule whose signal never arrives returns `NO_SIGNAL` on every checkout: it passes silently, and the merchant sees a rule in ENFORCE that blocks nothing.
-
-### 2.0.1
-
-- Fix: admin SPA bundle rebuilt (dispute-evidence Phase A: the real receipt list is now mounted under My Sales, matching Magento and WooCommerce).
-- Added: `bin/build-zip.sh` packaging script. The installable `.zip` is now published as a GitHub Release asset, so merchants no longer have to build it themselves.
-
-### 2.0.0
-
-**Important:** this release replaces content published in error under `v1.0.0` in this repository. A different, standalone module ("Trusteed Trust Center") was shipped instead of this checkout-enforcement and AgenticTools module. This is the first correct release.
-
-- Fix: checkout enforcement was skipped entirely for organic (non-agent) checkouts. Merchant rules such as maximum order amount, blocked countries, and business-hours restrictions never ran unless an agent token was present. These rules now apply to every checkout regardless of agent presence.
-- Added: an offline safety-valve evaluator that enforces the same universal merchant rules locally when the remote rules-evaluation API is unreachable.
-- Added: self-serve auto-registration (one-click store registration, in addition to the existing manual credential-paste flow).
-- Full technical rebrand from `mcpwebstore`/`Mcpwebstore` to `trusteed`/`Trusteed`: PSR-4 namespace, module technical name, config constants, and the 5 MCP tool names agents call.
+Full change history: [CHANGELOG.md](CHANGELOG.md).
 
 ## Support
 

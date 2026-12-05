@@ -206,84 +206,15 @@ que cette page existe pour débusquer.
 
 ## Historique des versions
 
-### 2.3.2 à 2.3.4
+### 2.3.15
 
-- Nouveau : une clé de webservice facultative et en lecture seule. Un bloc de consentement dans la page de configuration permet d'accorder à Trusteed un accès en lecture au catalogue ; il énumère exactement ce qui est créé, rien n'est créé tant que vous ne cliquez pas, et vous pouvez la révoquer depuis la même page.
-- Nouveau : le menu du back-office est désormais aligné sur celui des autres plateformes, avec une entrée « Moyens de paiement » dédiée.
-- Modifié : un checkout humain n'est jamais bloqué par une panne de notre côté (erreur réseau, délai dépassé, réponse illisible ou snapshot absent), même en mode strict. Le mode de repli ne décide que du sort des checkouts d'agents. Une erreur interne inattendue est traitée de la même façon.
-- Modifié : vérification renforcée du snapshot de règles et des clés de signature (JWKS) : tailles de réponse bornées, limite de tentatives lors du rafraîchissement des clés, format de cache plus sûr et contrôles de jeton plus stricts (âge maximal, en-têtes critiques).
-- Modifié : le module annonce de nouveau ses capacités tous les 7 jours, et plus seulement lors d'un changement de version, afin qu'une boutique calme ne soit pas jugée inactive.
-- Corrigé : les lignes de panier envoyées sous d'autres noms de champ sont désormais reconnues, et les codes de règle sont normalisés avant d'être comparés.
-- Corrigé : la mise à jour ajoute un index manquant sur la table des paniers d'agents, si bien que le nettoyage des paniers expirés ne parcourt plus toute la table.
+- Modifié : nettoyage de la marque. Les métadonnées Composer utilisent désormais le nom Trusteed. Aucun changement de base de données ni de configuration : rien à exécuter après la mise à jour. Cette version contient aussi la 2.3.14.
 
-### 2.3.1 : Correctif de sécurité
+### 2.3.14
 
-- Corrigé : une requête avec une signature de jeton d'agent malformée pouvait faire que le module ignore toutes les règles du checkout au lieu de rejeter la requête. Signalé de manière responsable par Salúa Es-sair. Voir [GHSA-2j2x-5q52-g48m](https://github.com/Trusteedxyz/agentic-commerce-prestashop/security/advisories/GHSA-2j2x-5q52-g48m).
-- Corrigé : la même faille pouvait être déclenchée par n'importe quel checkout humain, pas seulement par des agents : un appel incorrect à l'API PrestaShop faisait qu'aucune règle du commerçant n'était jamais évaluée sur une commande normale de la boutique.
-- Nouveau : cliquer sur « Mettre à jour » actualise désormais réellement l'override principal du module sur le disque. Auparavant, seule une nouvelle installation le faisait.
+- Ajouté : si le navigateur d'un agent signe ses requêtes vers votre boutique (RFC 9421 / Web Bot Auth) et que Trusteed vérifie la signature, le module la mémorise sur le serveur pendant 30 minutes et reconnaît encore la commande de l'agent si elle est envoyée sans signature. Après la mise à jour, utilisez Mettre à jour dans l'administration de PrestaShop.
 
-### 2.3.0
-
-- Nouveau : le badge de la barre supérieure a désormais trois états. Il n'apparaissait qu'**après** la configuration du module : installer sans terminer ne produisait aucun signal. Il alerte maintenant si la configuration est inachevée, et séparément si la boutique est enregistrée mais que l'application au checkout n'est pas active.
-- Corrigé : l'auto-enregistrement annonçait « identifiants configurés automatiquement » après en avoir configuré deux sur les cinq que le module utilise. Il indique maintenant ce qu'il a configuré et signale que l'application nécessite deux valeurs de plus que l'auto-enregistrement ne peut pas émettre.
-- Nouveau : si l'URL de votre boutique était déjà enregistrée sous une autre clé d'installation, le module peut prouver qu'il contrôle le domaine et la récupérer. Ce cas n'avait aucune issue auparavant : il réclamait une clé que vous n'aviez jamais eue.
-
-### 2.2.4
-
-- Nouveau : lorsqu'une vérification n'a pas pu s'exécuter, le panneau explique désormais ce qui la débloquerait (rien à faire, configuration nécessaire, en attente de données, ou l'une de nos propres vérifications a échoué) au lieu d'une liste plate de gris inexpliqués.
-- Nouveau : le panneau indique désormais quel serveur a répondu à votre requête, une étiquette courte et opaque. Utile pour comparer ce que vous voyez ici avec ce que voit le support ; elle ne révèle jamais un nom d'hôte ou de service.
-
-### 2.2.3
-
-- Nouveau : les Réglages vous permettent désormais de choisir les outils que votre boutique propose aux agents. Si vous n'avez jamais enregistré de liste, le panneau vous indique que ce qui est proposé est l'ensemble de base fourni par la plateforme, et non votre choix.
-- Nouveau : un bouton pour relancer la vérification sans attendre le balayage quotidien, et le panneau retient ce qui a changé depuis la vérification précédente.
-- Modifié : nos propres pannes ne comptent plus comme des incohérences de votre boutique. Le panneau les sépare, car vous n'y pouvez rien.
-
-### 2.2.2
-
-- Corrigé : la page de disponibilité pour les agents était publiée sans sa feuille de style, le panneau s'affichait donc sans mise en forme.
-- Corrigé : le panneau pouvait afficher son interface dans une langue et le diagnostic dans une autre. La langue résolue accompagne désormais les textes au lieu d'être détectée deux fois.
-- Nouveau : chaque constat renvoie vers l'endroit où le corriger, et les affirmations du marchand (le délai de livraison et les autres) apparaissent avec les éléments qui les étayent.
-- Modifié : une boutique sans aucune vérification affiche « vérification en cours » au lieu de « vérifié une fois par jour » : ouvrir le panneau déclenche déjà la première vérification en arrière-plan.
-
-### 2.2.1
-
-- Corrigé : la page « Agent Readiness » affichait l'accueil. `resolveSection()` valide contre une liste blanche où `agent-readiness` n'avait jamais été ajouté, d'où un repli silencieux.
-- Corrigé : deux avis d'administration (configuration manquante, ressources manquantes) étaient écrits en dur en espagnol et affichés à tous les marchands quelle que soit la langue de leur back-office. L'un demandait au marchand d'exécuter une commande de build depuis un monorepo, ce qu'aucun marchand ne peut faire. Les deux passent désormais par le traducteur du module.
-
-### 2.2.0
-
-- Nouveau : tableau de bord de préparation agentique. _Les agents me trouvent-ils ?_ arrive dans le panneau d'administration. Il confronte ce que votre boutique annonce à ce qu'elle répond réellement, en 16 vérifications, et les affiche toutes les seize, pas seulement celles qui échouent. Une vérification impossible indique pourquoi (boutique non connectée, aucune commande livrée pour l'instant, rien à comparer cette fois) au lieu de laisser un vide qui ressemble à une panne. Voir « Le tableau de bord de préparation agentique » ci-dessus.
-- Corrigé : le diagnostic était rédigé en espagnol dans l'API et affiché tel quel : un marchand utilisant le panneau en anglais lisait des titres anglais au-dessus de constats espagnols. Les vérifications émettent désormais des codes neutres et le texte est composé au moment de servir, dans votre langue.
-- Corrigé : la vérification C1 (« vous annoncez des outils que votre boutique ne sert pas ») considérait tout le catalogue public comme servi en l'absence de liste configurée : elle annonçait 46 sur 48 alors que le serveur en sert 12. L'erreur allait dans le sens flatteur, précisément celui que ce tableau de bord doit débusquer.
-- Corrigé : la vérification C6 (« vous annoncez comme disponible quelque chose qui est désactivé ») signalait une capacité comme désactivée dès que son indicateur n'était pas défini, y compris pour ceux activés par défaut. C'était une fausse alerte sur toutes les boutiques.
-
-### 2.1.1
-
-- Corrigé : le bundle du panneau d'administration (`views/js/admin-spa.js`) était distribué non minifié : 869 Ko / 25 064 lignes au lieu des 490 Ko / 41 lignes que produit réellement la commande de build documentée (`pnpm run build:ps`). Sa provenance ne pouvait pas être vérifiée. Reconstruit depuis la source.
-- Corrigé : la règle R047 (demander confirmation à l'acheteur à partir d'un montant) n'avait pas de champ de formulaire dans le panneau d'administration ; ses paramètres existaient dans le schéma mais ne pouvaient être définis que via l'API.
-
-### 2.1.0
-
-- Correctif de sécurité : le vérificateur de jetons d'agent traitait `exp`, `iat` et `nonce` comme facultatifs. Toutes les protections qui en dépendent (expiration, plafond de durée de vie de 330s, anti-rejeu) reposaient sur un `isset`, si bien qu'un jeton omettant simplement le claim échappait au contrôle : sans `exp` il était valable indéfiniment, et sans `nonce` rien n'était dédupliqué. Les trois sont désormais obligatoires (`nonce` de 16 à 64 caractères), conformément au schéma canonique du jeton.
-- Correctif de sécurité : un `iat` dans le futur est désormais rejeté. Combiné au plafond de 330s, il donnait une fenêtre glissante : un `iat` avancé d'une heure achetait une heure de validité en temps réel alors même que `exp - iat` restait dans le plafond.
-- Correctif : la règle R036 (valeur maximale par ligne) lisait son plafond dans un paramètre nommé `maxCents`, copié de R035. Le nom canonique est `maxCentsPerLine`, seul accepté par le schéma strict du panneau marchand : la règle ne pouvait jamais se déclencher.
-- Supprimé : la branche R007 de l'évaluateur hors ligne. Elle bloquait sur `trustScore < 0.3` sous un commentaire annonçant un « contrôle de pays à risque » : elle ne faisait donc ni ce que disait le commentaire, ni ce que signifie le nom canonique de la règle. Le vrai signal de R007 est l'état d'abus inter-marchands, qui vit dans la base de données du backend et reste hors de portée du chemin hors ligne. Renvoyer ALLOW ici n'est pas un fail-open sur un signal disponible, puisque ce signal n'existe pas dans ce contexte. Le verdict faisant autorité pour R007 vient du serveur. Si vous vouliez le seuil de confiance, la règle est R006 ; si vous vouliez le pays, R014/R019.
-- Nouveauté : le module déclare désormais quels signaux de panier cette installation sait projeter (`POST /api/v1/enforcement/capabilities`, signé en HMAC, envoyé une fois par version du module depuis un hook back-office déjà enregistré). Sans cela, une règle dont le signal n'arrive jamais renvoie `NO_SIGNAL` à chaque paiement : elle passe en silence, et le marchand voit une règle en ENFORCE qui ne bloque rien.
-
-### 2.0.1
-
-- Correctif : bundle SPA d'administration reconstruit (preuve de litige Phase A : la vraie liste de reçus est désormais montée dans Mes Ventes, comme sur Magento et WooCommerce).
-- Ajout : script d'empaquetage `bin/build-zip.sh`. Le `.zip` installable est désormais publié comme asset de Release GitHub, si bien que les marchands n'ont plus à le compiler eux-mêmes.
-
-### 2.0.0
-
-**Important :** cette version remplace un contenu publié par erreur sous `v1.0.0` dans ce dépôt. Un autre module, autonome (« Trusteed Trust Center »), avait été livré à la place de ce module d'application des règles au checkout et d'AgenticTools. C'est la première version correcte.
-
-- Correctif : l'application des règles au checkout était entièrement ignorée pour les checkouts organiques (sans agent). Les règles du marchand, comme le montant maximal, les pays bloqués et les horaires d'ouverture, ne s'exécutaient que si un jeton d'agent était présent. Ces règles s'appliquent désormais à chaque checkout, qu'un agent soit présent ou non.
-- Ajout : un évaluateur de soupape de sécurité hors ligne qui applique localement les mêmes règles universelles du marchand lorsque l'API distante d'évaluation des règles est inaccessible.
-- Ajout : auto-enregistrement en libre-service (enregistrement de la boutique en un clic, en plus de la saisie manuelle des identifiants déjà disponible).
-- Rebranding technique complet de `mcpwebstore`/`Mcpwebstore` vers `trusteed`/`Trusteed` : espace de noms PSR-4, nom technique du module, constantes de configuration et noms des 5 outils MCP que les agents appellent.
+Historique complet des changements : [CHANGELOG.md](CHANGELOG.md).
 
 ## Support
 

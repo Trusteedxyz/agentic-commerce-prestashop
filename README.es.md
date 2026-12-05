@@ -206,84 +206,15 @@ existe para cazar.
 
 ## Historial de cambios
 
-### 2.3.2 a 2.3.4
+### 2.3.15
 
-- Nuevo: una clave de webservice opcional y de solo lectura. Un bloque de consentimiento en la página de configuración permite dar a Trusteed acceso de lectura al catálogo; enumera exactamente lo que se crea, no se crea nada hasta que pulsas el botón y puedes revocarla desde la misma página.
-- Nuevo: el menú del back-office coincide ahora con el de las otras plataformas, con una entrada propia de «Métodos de pago».
-- Cambiado: una compra humana nunca se bloquea por un fallo de nuestro lado (error de red, timeout, respuesta ilegible o snapshot ausente), tampoco en modo estricto. El modo de contingencia solo decide qué pasa con las compras de agentes. Un error interno inesperado se trata igual.
-- Cambiado: verificación más estricta del snapshot de reglas y de las claves de firma (JWKS): tamaños de respuesta acotados, límite de reintentos al refrescar claves, formato de caché más seguro y comprobaciones más estrictas del token (edad máxima, cabeceras críticas).
-- Cambiado: el módulo vuelve a informar de sus capacidades cada 7 días, no solo al cambiar de versión, para que una tienda tranquila no se dé por inactiva.
-- Corregido: las líneas del carrito enviadas con nombres de campo alternativos ahora se reconocen, y los códigos de regla se normalizan antes de compararlos.
-- Corregido: al actualizar se añade un índice que faltaba en la tabla de carritos de agentes, así que limpiar los carritos caducados ya no recorre toda la tabla.
+- Cambiado: limpieza de marca. Los metadatos de Composer usan ahora el nombre Trusteed. Sin cambios en la base de datos ni en la configuración: no hay nada que ejecutar tras actualizar. Esta versión incluye también la 2.3.14.
 
-### 2.3.1: Corrección de seguridad
+### 2.3.14
 
-- Corregido: una petición con una firma de token de agente malformada podía hacer que el módulo se saltara todas las reglas del checkout en vez de rechazar la petición. Reportado de forma responsable por Salúa Es-sair. Ver [GHSA-2j2x-5q52-g48m](https://github.com/Trusteedxyz/agentic-commerce-prestashop/security/advisories/GHSA-2j2x-5q52-g48m).
-- Corregido: el mismo fallo lo podía disparar cualquier compra humana, no solo agentes: una llamada incorrecta a la API de PrestaShop hacía que ninguna regla del comercio se evaluara nunca en un pedido normal del escaparate.
-- Nuevo: pulsar «Actualizar» ahora sí refresca el override del núcleo del módulo en disco. Antes sólo lo hacía una instalación nueva.
+- Añadido: si el navegador de un agente firma sus peticiones a tu tienda (RFC 9421 / Web Bot Auth) y Trusteed verifica la firma, el módulo la recuerda en el servidor durante 30 minutos y sigue reconociendo el pedido del agente aunque se envíe sin firma. Tras actualizar, usa Actualizar en el administrador de PrestaShop.
 
-### 2.3.0
-
-- Nuevo: el indicador de la barra superior ahora tiene tres estados. Antes sólo aparecía **después** de configurar el módulo, así que instalarlo y no terminar no producía ninguna señal. Ahora avisa si falta configurarlo, y avisa aparte si la tienda está registrada pero el enforcement de checkout no está activo.
-- Corregido: el auto-registro decía «credenciales configuradas automáticamente» habiendo configurado dos de las cinco claves que el módulo usa. Ahora dice cuáles configura, y avisa de que el enforcement necesita dos valores más que el auto-registro no puede emitir.
-- Nuevo: si la URL de tu tienda ya estaba registrada con otra clave de instalación, el módulo puede demostrar que controla el dominio y recuperarla. Antes ese caso no tenía salida: pedía una clave que nunca habías tenido.
-
-### 2.2.4
-
-- Nuevo: cuando una comprobación no se pudo ejecutar, el panel ahora explica qué la desbloquearía (nada que hacer, hay que configurar algo, falta esperar datos, o ha fallado una comprobación nuestra) en vez de una lista plana de grises sin explicar.
-- Nuevo: el panel ahora muestra qué servidor nuestro respondió a tu petición, una etiqueta corta y opaca. Útil para comparar lo que ves aquí con lo que ve soporte; nunca revela un nombre de host o de servicio.
-
-### 2.2.3
-
-- Nuevo: en Ajustes puedes elegir qué herramientas sirve tu tienda a los agentes. Si nunca has guardado una lista, el panel te dice que lo que sirve es el conjunto básico que trae la plataforma, y no una elección tuya.
-- Nuevo: un botón para volver a comprobar sin esperar al barrido diario, y el panel recuerda qué ha cambiado desde la comprobación anterior.
-- Cambiado: nuestras propias averías dejan de contarse como incoherencias de tu tienda. El panel las separa, porque no puedes hacer nada con ellas.
-
-### 2.2.2
-
-- Corregido: la página de disponibilidad para agentes se publicaba sin su hoja de estilos, así que el panel salía sin formato.
-- Corregido: el panel podía mostrar la carcasa en un idioma y el diagnóstico en otro. El idioma resuelto viaja ahora junto a los textos, en vez de detectarse dos veces por separado.
-- Nuevo: cada hallazgo lleva un enlace a donde se corrige, y las afirmaciones del comercio (el plazo de entrega y las demás) aparecen con el respaldo que tiene cada una.
-- Cambiado: una tienda sin ninguna comprobación todavía se lee como «comprobando» en lugar de «se comprueba una vez al día»: abrir el panel ya lanza la primera comprobación en segundo plano.
-
-### 2.2.1
-
-- Corregido: la página «Agent Readiness» enseñaba Inicio. `resolveSection()` valida contra una lista blanca en la que `agent-readiness` nunca se añadió, así que caía en silencio.
-- Corregido: dos avisos del panel (falta configuración, faltan los recursos) estaban escritos en castellano duro y se enseñaban a todos los comerciantes fuera cual fuera el idioma de su back office. Uno de ellos le pedía al comerciante ejecutar un comando de compilación desde un monorepo, cosa que ningún comerciante puede hacer. Los dos pasan ahora por el traductor del módulo.
-
-### 2.2.0
-
-- Nuevo: panel de preparación agéntica. _¿Me encuentran los agentes?_ llega al panel de administración. Contrasta lo que tu tienda anuncia con lo que responde de verdad, en 16 comprobaciones, y las enseña las dieciséis, no solo las que fallan. Una comprobación que no se ha podido hacer dice por qué (tienda sin conectar, todavía sin pedidos entregados, nada que comparar esta vez) en vez de dejar un hueco que se lee como avería. Ver «El panel de preparación agéntica» más arriba.
-- Corregido: el diagnóstico se escribía en castellano dentro de la API y se mostraba tal cual, así que un comerciante con el panel en inglés leía encabezados en inglés y hallazgos en castellano. Las comprobaciones emiten ahora códigos neutros de idioma y el texto se compone al servirlo, en el idioma que estés usando.
-- Corregido: la comprobación C1 («anuncias herramientas que tu tienda no sirve») daba por servido el catálogo público entero cuando no había lista de herramientas configurada: informaba de 46 de 48 respondiendo cuando el servidor sirve 12. Fallaba en la dirección aduladora, que es justo la que este panel existe para cazar.
-- Corregido: la comprobación C6 («anuncias como disponible algo que está apagado») daba una capacidad por apagada siempre que su bandera no estuviera puesta, incluso en banderas que están encendidas por defecto. Era una falsa alarma en todas las tiendas.
-
-### 2.1.1
-
-- Corregido: el bundle del panel de administración (`views/js/admin-spa.js`) se distribuía sin minificar: 869 KB / 25.064 líneas en vez de los 490 KB / 41 líneas que produce el comando de build documentado (`pnpm run build:ps`). Su procedencia no se podía verificar. Reconstruido desde la fuente.
-- Corregido: la regla R047 (pedir confirmación al comprador a partir de un importe) no tenía campo en el panel de administración: sus parámetros existían en el esquema pero solo se podían configurar por API.
-
-### 2.1.0
-
-- Corrección de seguridad: el verificador de tokens de agente trataba `exp`, `iat` y `nonce` como opcionales. Todas las protecciones que dependen de ellos (caducidad, el tope de vida de 330s, el anti-replay) colgaban de un `isset`, así que un token que simplemente OMITÍA el claim se saltaba la comprobación: sin `exp` era válido para siempre, y sin `nonce` no se deduplicaba nada. Los tres son ahora obligatorios (`nonce` de 16 a 64 caracteres), igual que en el esquema canónico del token.
-- Corrección de seguridad: un `iat` en el futuro se rechaza. Combinado con el tope de vida de 330s daba una ventana deslizante: un `iat` una hora por delante compraba una hora de validez de reloj de pared aunque `exp - iat` siguiera dentro del tope.
-- Corrección: la regla R036 (valor máximo por línea) leía su tope de un parámetro llamado `maxCents`, copiado de R035. El nombre canónico es `maxCentsPerLine`, y es el único que acepta el esquema estricto del panel del comerciante, así que la regla no podía dispararse nunca.
-- Eliminado: la rama R007 del evaluador offline. Bloqueaba con `trustScore < 0.3` bajo un comentario que decía "comprobación de país de alto riesgo", así que ni hacía lo que afirmaba el comentario ni lo que significa el nombre canónico de la regla. La señal real de R007 es el estado de abuso entre comercios, que vive en la base de datos del backend y a la que el camino offline no llega. Devolver ALLOW aquí no es fallar abierto sobre una señal disponible, porque la señal no existe en este contexto. El veredicto autoritativo de R007 lo da el servidor. Si lo que se quería era el umbral de confianza, la regla es R006; si era el país, R014/R019.
-- Novedad: el módulo informa ahora de qué señales de carrito sabe proyectar esta instalación (`POST /api/v1/enforcement/capabilities`, firmado con HMAC, una vez por versión del módulo desde un hook de back-office ya registrado). Sin eso, una regla cuya señal no llega devuelve `NO_SIGNAL` en cada compra: pasa en silencio, y el comerciante ve una regla en ENFORCE que no bloquea nada.
-
-### 2.0.1
-
-- Corrección: bundle del SPA de administración reconstruido (Fase A de evidencia de disputas: la lista real de recibos ahora se monta en Mis Ventas, igual que en Magento y WooCommerce).
-- Añadido: script de empaquetado `bin/build-zip.sh`. El `.zip` instalable ahora se publica como asset del Release de GitHub, así que el comercio ya no tiene que compilarlo por su cuenta.
-
-### 2.0.0
-
-**Importante:** este release reemplaza el contenido publicado por error bajo `v1.0.0` en este repositorio. Se había publicado un módulo distinto e independiente («Trusteed Trust Center») en lugar de este módulo de enforcement de checkout y AgenticTools. Este es el primer release correcto.
-
-- Corrección: el enforcement de checkout se saltaba por completo en checkouts orgánicos (sin agente). Reglas del comercio como el importe máximo, países bloqueados y horario comercial nunca se ejecutaban salvo que hubiera un token de agente presente. Estas reglas ahora se aplican en todos los checkouts, con o sin agente.
-- Añadido: un evaluador offline de respaldo que aplica las mismas reglas universales localmente cuando la API remota de evaluación de reglas no está disponible.
-- Añadido: auto-registro self-serve (registro de la tienda en un clic, además del flujo manual de pegar credenciales que ya existía).
-- Rebrand técnico completo de `mcpwebstore`/`Mcpwebstore` a `trusteed`/`Trusteed`: namespace PSR-4, nombre técnico del módulo, constantes de configuración y los nombres de las 5 herramientas MCP que invocan los agentes.
+Historial completo de cambios: [CHANGELOG.md](CHANGELOG.md).
 
 ## Soporte
 
