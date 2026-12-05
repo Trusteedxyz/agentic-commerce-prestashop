@@ -59,6 +59,7 @@
             <file>tests/enforcement/TokenVerifierCritFlowTest.php</file>
             <file>tests/enforcement/TokenVerifierMaxAgeTest.php</file>
             <file>tests/enforcement/BrowserAgentSignatureTest.php</file>
+            <file>tests/enforcement/BrowserSignatureSessionTest.php</file>
             <file>tests/enforcement/WebmcpCheckoutControllerTest.php</file>
             <file>tests/enforcement/WebmcpChannelMarkTest.php</file>
         </testsuite>

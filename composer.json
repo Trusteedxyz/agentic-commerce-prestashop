@@ -1,6 +1,6 @@
 {
   "name": "trusteed/agentic-commerce-prestashop",
-  "description": "Trusteed Agentic MCP Stores PrestaShop module — AgenticTools integration",
+  "description": "Trusteed module for PrestaShop",
   "type": "prestashop-module",
   "license": "MIT",
   "require": {

@@ -54,7 +54,7 @@ class Trusteed extends Module
     {
         $this->name             = 'trusteed';
         $this->tab              = 'administration';
-        $this->version          = '2.3.13';
+        $this->version          = '2.3.15';
         $this->author           = 'Trusteed';
         $this->need_instance    = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.99.99'];
@@ -161,6 +161,12 @@ class Trusteed extends Module
             \Trusteed\Storage\CartAgentStorage::createTable();
         }
 
+        // Firma de navegador verificada, arrastrada por sesión y carrito (tabla propia, no cookie).
+        if (class_exists('Trusteed\\Enforcement\\DbBrowserSignatureStore')) {
+            \Trusteed\Enforcement\DbBrowserSignatureStore::migrate();
+        }
+        $this->registerHook('actionFrontControllerInitAfter');
+
         $this->invalidateMcpCache();
 
         return true;
@@ -251,6 +257,10 @@ class Trusteed extends Module
         if (class_exists('Trusteed\\Storage\\CartAgentStorage')) {
             \Trusteed\Storage\CartAgentStorage::dropTable();
         }
+        if (class_exists('Trusteed\\Enforcement\\DbBrowserSignatureStore')) {
+            \Trusteed\Enforcement\DbBrowserSignatureStore::dropTable();
+        }
+        $this->unregisterHook('actionFrontControllerInitAfter');
 
         // Symmetry with install(): unregister the directly-registered hooks.
         $this->unregisterHook('moduleRoutes');
@@ -668,6 +678,23 @@ class Trusteed extends Module
         );
     }
 
+    /**
+     * Corre en cada petición de front, pero solo trabaja si trae Signature, Signature-Input y Signature-Agent
+     * (y con tope por carrito): verifica y guarda en el servidor para que el pedido conserve la atribución.
+     */
+    public function hookActionFrontControllerInitAfter(array $params): void
+    {
+        if (!class_exists('Trusteed\\Enforcement\\BrowserSignatureSession') || !\Trusteed\Enforcement\BrowserSignatureSession::hasSignatureHeaders($_SERVER)) {
+            return;
+        }
+        try {
+            $shopId = isset($this->context->shop) ? (int) $this->context->shop->id : 0;
+            (new \Trusteed\Enforcement\BrowserSignatureSession())->observe($_SERVER, $this->context->cart ?? null, $shopId, new \Trusteed\Enforcement\BrowserAgentSignature());
+        } catch (\Throwable $e) {
+            \PrestaShopLogger::addLog('[trusteed.browser_signature.session_failed] ' . get_class($e), 2);
+        }
+    }
+
     // ─── CEL Hook dispatchers ──────────────────────────────────────────────────
 
     /**
@@ -692,6 +719,15 @@ class Trusteed extends Module
      */
     public function hookActionValidateOrder(array $params): void
     {
+        // Enlaza carrito→pedido si la firma de navegador de ese carrito se usó (rastro de la atribución).
+        try {
+            if (class_exists('Trusteed\\Enforcement\\BrowserSignatureSession')) {
+                (new \Trusteed\Enforcement\BrowserSignatureSession())->linkOrderFromHook($params);
+            }
+        } catch (\Throwable $e) {
+            \PrestaShopLogger::addLog('[trusteed.browser_signature.link_failed] ' . get_class($e), 2);
+        }
+
         if (!class_exists('Trusteed\\Enforcement\\CouponFailureEmitter')) {
             return;
         }

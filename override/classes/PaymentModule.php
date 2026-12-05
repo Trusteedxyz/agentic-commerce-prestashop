@@ -207,6 +207,9 @@ class PaymentModule extends PaymentModuleCore
             'Trusteed\\Enforcement\\OfflineSafetyValveEvaluator' => 'Enforcement/OfflineSafetyValveEvaluator.php',
             // Firma RFC 9421 del agente de navegador (verificación con el cliente S2S del módulo).
             'Trusteed\\Enforcement\\BrowserAgentSignature'  => 'Enforcement/BrowserAgentSignature.php',
+            'Trusteed\\Enforcement\\BrowserSignatureStore'  => 'Enforcement/BrowserSignatureStore.php',
+            'Trusteed\\Enforcement\\DbBrowserSignatureStore' => 'Enforcement/DbBrowserSignatureStore.php',
+            'Trusteed\\Enforcement\\BrowserSignatureSession' => 'Enforcement/BrowserSignatureSession.php',
             'Trusteed\\AgenticTools\\McpToolException'      => 'AgenticTools/McpToolException.php',
             'Trusteed\\AgenticTools\\BackendApiClientInterface' => 'AgenticTools/BackendApiClientInterface.php',
             'Trusteed\\AgenticTools\\BackendApiClient'      => 'AgenticTools/BackendApiClient.php',

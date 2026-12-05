@@ -52,34 +52,81 @@ class ValidateOrderHook
     /** Firma RFC 9421 del agente de navegador; null = la del módulo (se crea al usarla). */
     private ?BrowserAgentSignature $browserSignature;
 
-    public function __construct(?\Closure $snapshotClientFactory = null, ?BrowserAgentSignature $browserSignature = null)
+    /** Firma ya verificada en una petición anterior de la sesión; null = la del módulo (tabla propia). */
+    private ?BrowserSignatureSession $browserSession;
+
+    public function __construct(?\Closure $snapshotClientFactory = null, ?BrowserAgentSignature $browserSignature = null, ?BrowserSignatureSession $browserSession = null)
     {
         $this->snapshotClientFactory = $snapshotClientFactory;
         $this->browserSignature      = $browserSignature;
+        $this->browserSession        = $browserSession;
     }
 
     /**
      * Agente de navegador firmado (RFC 9421). Sólo en `enforce` cambia la clasificación, y sólo con
      * verified/spoofed: unverified, error o timeout dejan todo como estaba (fail-open). Nunca lanza.
      *
-     * @return array{agentic:bool, identity:?string} identity = `wba:…` sólo si verified.
+     * Si la petición del pedido no trae firma, usa la que se verificó antes en la MISMA sesión y carrito
+     * ({@see BrowserSignatureSession}); `source` dice de dónde sale.
+     *
+     * @return array{agentic:bool, identity:?string, source:?string, verifiedAt:?string} identity = `wba:…` sólo si verified.
      */
-    private function resolveBrowserSignature(int $shopId): array
+    private function resolveBrowserSignature(int $shopId, \Cart $cart): array
     {
-        $none = ['agentic' => false, 'identity' => null];
+        $none = ['agentic' => false, 'identity' => null, 'source' => null, 'verifiedAt' => null];
         try {
             $this->browserSignature ??= new BrowserAgentSignature();
+            $mode   = $this->browserSignature->mode($shopId);
             $result = $this->browserSignature->resolveFromServer($_SERVER, $shopId);
-            if ($result === null || $this->browserSignature->mode($shopId) !== 'enforce') {
+            if ($result !== null && $result['status'] !== 'error') {
+                $result['source']     = BrowserSignatureSession::SOURCE_ORDER;
+                $result['verifiedAt'] = null;
+                $this->withSession(static fn (BrowserSignatureSession $s) => $s->apply($result, $cart, $shopId));
+            } elseif ($mode !== 'off') {
+                // Sin firma en el pedido, o una avería nuestra (error/timeout): se consulta lo guardado.
+                $carried = $this->withSession(static fn (BrowserSignatureSession $s) => $s->recall($cart, $shopId));
+                $result  = $carried ?? $result;
+            }
+            if ($result === null) {
                 return $none;
             }
-            if ($result['status'] === 'verified' && $result['identity'] !== '') {
-                return ['agentic' => true, 'identity' => $result['identity']];
+            $verified = $result['status'] === 'verified' && $result['identity'] !== '';
+            if ($verified) {
+                // Rastro en la fila (observe y enforce): qué firma se usó; el id de pedido lo enlaza actionValidateOrder.
+                $this->withSession(static fn (BrowserSignatureSession $s) => $s->markUsed($cart, $shopId, (string) $result['source']));
+                if ($result['source'] === BrowserSignatureSession::SOURCE_EARLIER) {
+                    \PrestaShopLogger::addLog('[trusteed.browser_signature.carried] mode=' . $mode . ' source=' . $result['source'], 1);
+                }
+            }
+            if ($mode !== 'enforce') {
+                return $none;
+            }
+            if ($verified) {
+                return ['agentic' => true, 'identity' => $result['identity'], 'source' => $result['source'], 'verifiedAt' => $result['verifiedAt']];
             }
 
-            return $result['status'] === 'spoofed' ? ['agentic' => true, 'identity' => null] : $none;
+            return $result['status'] === 'spoofed' ? ['agentic' => true, 'identity' => null, 'source' => $result['source'], 'verifiedAt' => null] : $none;
         } catch (\Throwable $e) {
             return $none;
+        }
+    }
+
+    /**
+     * La sesión se crea y se usa aparte: si su clase no carga (override desactualizado, `validateOrder` desde
+     * cron o admin) o la BD falla, la firma de la propia petición del pedido se sigue usando. null si falla.
+     *
+     * @template T
+     * @param \Closure(BrowserSignatureSession): T $fn
+     * @return T|null
+     */
+    private function withSession(\Closure $fn)
+    {
+        try {
+            $this->browserSession ??= new BrowserSignatureSession();
+
+            return $fn($this->browserSession);
+        } catch (\Throwable $e) {
+            return null;
         }
     }
 
@@ -245,7 +292,7 @@ class ValidateOrderHook
         // Marca de servidor de las tools WebMCP del checkout (CartAgentStorage, no cookie): cuenta como agente.
         $isAgentic = FailurePolicy::isAgentic(null, $agentToken !== '', $this->hasWebmcpMark($cart));
         // Agente de navegador con firma RFC 9421 (sólo `enforce`): verified ⇒ identidad wba; spoofed ⇒ anónimo.
-        $browser   = $this->resolveBrowserSignature($shopId);
+        $browser   = $this->resolveBrowserSignature($shopId, $cart);
         $isAgentic = $isAgentic || $browser['agentic'];
 
         $snapshotClient = $this->snapshotClientFactory !== null

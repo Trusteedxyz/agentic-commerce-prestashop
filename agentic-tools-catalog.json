@@ -146,7 +146,7 @@
       "routing": {
         "backendStatus": "implemented",
         "kind": "mcp-tool",
-        "notes": "Routed through POST /:storeSlug/mcp (checkout bucket). process_agent_payment is registered in tool-bucket-registry.ts (checkout, requiresAuth + idempotency). There is no dedicated /api/v1/protocols/acp/dispatch REST endpoint — the MCP checkout bucket is the real surface.",
+        "notes": "Routed through POST /:storeSlug/mcp/checkout (checkout bucket). process_agent_payment is registered in tool-bucket-registry.ts (checkout, requiresAuth + idempotency). There is no dedicated /api/v1/protocols/acp/dispatch REST endpoint — the MCP checkout bucket is the real surface.",
         "target": "process_agent_payment"
       }
     },

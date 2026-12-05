@@ -212,6 +212,16 @@ Investigating the report surfaced something it did not flag: an OAuth scope (`mc
 
 ## Changelog
 
+### 2.3.15
+
+- Changed: branding cleanup. The Composer metadata now uses the Trusteed name. No database or configuration changes in this release.
+
+### 2.3.14
+
+- Added: if an agent's browser signs its requests to your store (RFC 9421 / Web Bot Auth) and Trusteed verifies the signature, the module remembers it on the server for 30 minutes (in its own table, never in a cookie), tied to the same cart and the same visitor. If the agent then sends the order without a signature, the module still recognises it. When the order is created, the module records in that table which signature was used and for which order.
+- Changed: with the signature mode set to `enforce`, an order sent without a signature by an agent that signed its browsing is now treated as an agent order. With `observe` (the default) the module only records it and your rules are evaluated as before. With `off` nothing is checked.
+- After updating, use Upgrade in the PrestaShop admin so the new table, hooks and override reach your store.
+
 ### 2.3.5 to 2.3.6
 
 - Added: a browser agent that checks out in your store is recognised by its Web Bot Auth signature, and the checkout exposes WebMCP tools that mark the order as placed by an agent. The signature mode is a new setting (off by default).
