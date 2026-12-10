@@ -212,6 +212,16 @@ Investigating the report surfaced something it did not flag: an OAuth scope (`mc
 
 ## Changelog
 
+### 2.3.16
+
+- Added: new "Agencies with access" tab in the panel Settings: you see which agencies can view your store's data, when each one last accessed it and its access log. You can confirm a pending access or withdraw it whenever you want.
+- Added: "Sales by agent": the sales agents made in the last 30 days, by agent and by channel. It appears when Trusteed has the data.
+- Added: a selector for the trust step of your rules for agents, and the option to block or allow a specific agent.
+- Changed: rule amounts are shown in the store currency instead of cents, and the "required field" warning appears only when the field is missing.
+- Changed: when a figure cannot be measured, the panel says "not measured" instead of showing 0.
+- Changed: clearer wording of agent actions in receipts and in the trust-step and agents screens.
+- No database or settings changes: there is nothing to run after updating.
+
 ### 2.3.15
 
 - Changed: branding cleanup. The Composer metadata now uses the Trusteed name. No database or configuration changes: there is nothing to run after updating. This release also contains 2.3.14.

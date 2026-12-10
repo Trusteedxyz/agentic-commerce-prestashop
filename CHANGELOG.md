@@ -2,6 +2,22 @@
 
 All notable changes to the Trusteed module for PrestaShop are recorded here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are release dates; where a version has no GitHub release, the date of its tag or the release that contains it is given instead.
 
+## [2.3.16] - 2026-12-10
+
+### Added
+
+- New "Agencies with access" tab in the panel Settings: you see which agencies can view your store's data, when each one last accessed it and its access log. You can confirm a pending access or withdraw it whenever you want.
+- "Sales by agent": the sales agents made in the last 30 days, by agent and by channel. It appears when Trusteed has the data.
+- A selector for the trust step of your rules for agents, and the option to block or allow a specific agent.
+
+### Changed
+
+- Rule amounts are shown in the store currency instead of cents, and the "required field" warning appears only when the field is missing.
+- When a figure cannot be measured, the panel says "not measured" instead of showing 0.
+- Clearer wording of agent actions in receipts and in the trust-step and agents screens.
+
+No database or settings changes: there is nothing to run after updating.
+
 ## [2.3.15] - 2026-12-05
 
 This release also contains 2.3.14, which was not published as a separate release (the previous public release was 2.3.13).

@@ -206,6 +206,16 @@ existe para cazar.
 
 ## Historial de cambios
 
+### 2.3.16
+
+- Añadido: nueva pestaña «Agencias con acceso» en Ajustes del panel: ves qué agencias pueden consultar los datos de tu tienda, cuándo accedió cada una por última vez y su registro de accesos. Puedes confirmar un acceso pendiente o retirarlo cuando quieras.
+- Añadido: «Ventas por agente»: las ventas que hicieron agentes en los últimos 30 días, por agente y por canal. Aparece cuando Trusteed tiene los datos.
+- Añadido: un selector del peldaño de confianza de tus reglas para agentes y la opción de bloquear o permitir un agente concreto.
+- Cambiado: los importes de las reglas se muestran en la moneda de la tienda y no en céntimos, y el aviso de campo obligatorio sale solo si el campo falta.
+- Cambiado: cuando una cifra no se puede medir, el panel dice «no medido» en lugar de mostrar un 0.
+- Cambiado: textos más claros de las acciones de agentes en los recibos y en las pantallas de peldaños y de agentes.
+- Sin cambios en la base de datos ni en los ajustes: no hay nada que ejecutar tras actualizar.
+
 ### 2.3.15
 
 - Cambiado: limpieza de marca. Los metadatos de Composer usan ahora el nombre Trusteed. Sin cambios en la base de datos ni en la configuración: no hay nada que ejecutar tras actualizar. Esta versión incluye también la 2.3.14.

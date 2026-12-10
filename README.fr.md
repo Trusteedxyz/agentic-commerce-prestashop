@@ -206,6 +206,16 @@ que cette page existe pour débusquer.
 
 ## Historique des versions
 
+### 2.3.16
+
+- Ajouté : onglet « Agences avec accès » dans les Réglages du panneau : vous voyez quelles agences peuvent consulter les données de votre boutique, quand chacune y a accédé pour la dernière fois et son journal d'accès. Vous pouvez confirmer un accès en attente ou le retirer à tout moment.
+- Ajouté : « Ventes par agent » : les ventes réalisées par des agents ces 30 derniers jours, par agent et par canal. Affiché lorsque Trusteed dispose des données.
+- Ajouté : un sélecteur du niveau de confiance de vos règles pour les agents, et la possibilité de bloquer ou d'autoriser un agent précis.
+- Modifié : les montants des règles s'affichent dans la devise de la boutique et non en centimes ; l'avertissement de champ obligatoire n'apparaît que si le champ manque.
+- Modifié : lorsqu'un chiffre ne peut pas être mesuré, le panneau affiche « non mesuré » au lieu de 0.
+- Modifié : textes plus clairs pour les actions des agents dans les reçus et dans les écrans de niveaux de confiance et d'agents.
+- Aucun changement de base de données ni de réglages : rien à exécuter après la mise à jour.
+
 ### 2.3.15
 
 - Modifié : nettoyage de la marque. Les métadonnées Composer utilisent désormais le nom Trusteed. Aucun changement de base de données ni de configuration : rien à exécuter après la mise à jour. Cette version contient aussi la 2.3.14.
