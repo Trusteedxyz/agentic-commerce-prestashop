@@ -124,8 +124,11 @@ final class CartAgentStorage
     public static function ensureIndexes(): bool
     {
         $db  = \Db::getInstance();
-        $row = $db->getRow(
-            'SHOW INDEX FROM `' . self::TABLE . '` WHERE `Key_name` = \'idx_created_at\''
+        // executeS(): getRow() añade `LIMIT 1` y SHOW no lo admite.
+        $row = $db->executeS(
+            'SHOW INDEX FROM `' . self::TABLE . '` WHERE `Key_name` = \'idx_created_at\'',
+            true,
+            false
         );
         if (is_array($row) && $row !== []) {
             return true;
@@ -140,7 +143,7 @@ final class CartAgentStorage
     public static function ensureChannelColumn(): bool
     {
         $db  = \Db::getInstance();
-        $row = $db->getRow('SHOW COLUMNS FROM `' . self::TABLE . '` LIKE \'channel\'');
+        $row = $db->executeS('SHOW COLUMNS FROM `' . self::TABLE . '` LIKE \'channel\'', true, false);
         if (is_array($row) && $row !== []) {
             return true;
         }

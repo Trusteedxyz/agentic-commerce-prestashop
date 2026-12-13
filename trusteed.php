@@ -54,7 +54,7 @@ class Trusteed extends Module
     {
         $this->name             = 'trusteed';
         $this->tab              = 'administration';
-        $this->version          = '2.3.16';
+        $this->version          = '2.3.17';
         $this->author           = 'Trusteed';
         $this->need_instance    = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.99.99'];
@@ -471,7 +471,7 @@ class Trusteed extends Module
     /**
      * Deja los tabs hijos como los declara ADMIN_TABS: crea los que faltan y, en los
      * que ya existen, renombra por idioma, fija `active` y reordena. Idempotente, y
-     * es lo que usa tanto install() como upgrade/2.3.3.php, para que una tienda
+     * es lo que usa tanto install() como upgrade/upgrade-2.3.3.php, para que una tienda
      * actualizada y una instalada de cero acaben con el mismo menú. No toca
      * `class_name` ni el padre.
      *

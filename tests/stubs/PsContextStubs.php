@@ -64,6 +64,12 @@ namespace {
                 TestPsState::$config[$key] = $values;
                 return true;
             }
+
+            public static function deleteByName(string $key): bool
+            {
+                unset(TestPsState::$config[$key]);
+                return true;
+            }
         }
     }
 

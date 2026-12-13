@@ -207,6 +207,13 @@ genau die Selbsttäuschung, die diese Seite aufdecken soll.
 
 ## Änderungsprotokoll
 
+### 2.3.17
+
+- Sicherheit: Das Upgrade ersetzt jetzt den Zahlungs-Override, den frühere Aktualisierungen unverändert gelassen haben (GHSA-2j2x-5q52-g48m).
+- Wenn Checkout oder Upgrade mit `Declaration of PaymentModule::validateOrder(...) must be compatible` abbrechen (Override aus 2.3.6 oder älter), löschen Sie zuerst `override/classes/PaymentModule.php` (falls andere Module die Datei nutzen, nur die Methoden mit `module: trusteed`) und `var/cache/*/class_index.php`.
+- Behoben: Die Neuinstallation von 2.3.15 und 2.3.16 brach mit einem SQL-Fehler ab.
+- Nach dem Aktualisieren der Moduldateien im PrestaShop-Backoffice auf Upgrade klicken und anschließend die Protokolle unter Erweiterte Einstellungen prüfen.
+
 ### 2.3.16
 
 - Hinzugefügt: neuer Tab „Agenturen mit Zugriff“ in den Einstellungen des Panels: Sie sehen, welche Agenturen die Daten Ihres Shops einsehen können, wann jede zuletzt zugegriffen hat und deren Zugriffsprotokoll. Einen ausstehenden Zugriff können Sie bestätigen oder jederzeit entziehen.

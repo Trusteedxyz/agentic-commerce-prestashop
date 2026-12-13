@@ -64,6 +64,13 @@ namespace {
             /** Simula que execute() falla (columna ausente, error de BD). */
             public static bool $executeFails = false;
 
+            public static int $valueToReturn = 0;
+
+            public function getValue($sql): int
+            {
+                return self::$valueToReturn;
+            }
+
             public static function getInstance(): self
             {
                 return new self();
@@ -75,9 +82,20 @@ namespace {
                 return !self::$executeFails;
             }
 
+            /** @return list<array<string,mixed>> */
+            public function executeS($sql, $array = true, $useCache = true): array
+            {
+                self::$queried[] = (string) $sql;
+                return self::$rowToReturn === null ? [] : [self::$rowToReturn];
+            }
+
             /** @return array<string,mixed>|false */
             public function getRow($sql)
             {
+                // El getRow() real añade `LIMIT 1`, que SHOW no admite.
+                if (str_starts_with((string) $sql, 'SHOW ')) {
+                    throw new \RuntimeException('1064 syntax error near LIMIT 1');
+                }
                 self::$queried[] = (string) $sql;
                 return self::$rowToReturn ?? false;
             }

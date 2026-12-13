@@ -2,6 +2,22 @@
 
 All notable changes to the Trusteed module for PrestaShop are recorded here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are release dates; where a version has no GitHub release, the date of its tag or the release that contains it is given instead.
 
+## [2.3.17] - 2026-12-13
+
+Security release. Update and then press Upgrade in the PrestaShop admin.
+
+### Security
+
+- Stores that updated the module files from 2.3.13 or earlier kept the payment override of the version they first installed, because PrestaShop never ran our upgrade scripts (wrong file name). This includes the override fixed in 2.3.1 ([GHSA-2j2x-5q52-g48m](https://github.com/Trusteedxyz/agentic-commerce-prestashop/security/advisories/GHSA-2j2x-5q52-g48m)). The upgrade now replaces it and leaves other modules' overrides in place. If it cannot, it keeps the previous file and records an error under Advanced parameters > Logs.
+
+### Fixed
+
+- A clean installation of 2.3.15 or 2.3.16 stopped with a SQL error (`near 'LIMIT 1'`) and left the module half installed. The upgrade completes it.
+
+### Manual step for stores still on the override of 2.3.6 or earlier
+
+That override does not match PrestaShop 8: payment modules fail with `Declaration of PaymentModule::validateOrder(...) must be compatible`, and Upgrade stops on the same error before running. First delete `override/classes/PaymentModule.php` (if other modules use that file, remove only the methods marked `module: trusteed`) and `var/cache/prod/class_index.php` (and `var/cache/dev/class_index.php` if it exists), then press Upgrade.
+
 ## [2.3.16] - 2026-12-10
 
 ### Added

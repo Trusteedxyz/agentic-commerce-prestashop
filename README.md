@@ -212,6 +212,13 @@ Investigating the report surfaced something it did not flag: an OAuth scope (`mc
 
 ## Changelog
 
+### 2.3.17
+
+- Security: the upgrade now replaces the payment override that earlier updates left in place (GHSA-2j2x-5q52-g48m).
+- If checkout or Upgrade fails with `Declaration of PaymentModule::validateOrder(...) must be compatible` (override of 2.3.6 or earlier), first delete `override/classes/PaymentModule.php` (if other modules use it, only the methods marked `module: trusteed`) and `var/cache/*/class_index.php`.
+- Fixed: clean installation of 2.3.15 and 2.3.16 stopped with a SQL error.
+- After updating the module files, press Upgrade in the PrestaShop admin, then check Advanced parameters > Logs.
+
 ### 2.3.16
 
 - Added: new "Agencies with access" tab in the panel Settings: you see which agencies can view your store's data, when each one last accessed it and its access log. You can confirm a pending access or withdraw it whenever you want.

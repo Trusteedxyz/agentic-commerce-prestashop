@@ -22,7 +22,7 @@ declare(strict_types=1);
  * on a store that already installed 2.3.3 from scratch — changes nothing. It never
  * renames a `class_name`: that is PrestaShop's permission key.
  *
- * Defensive on purpose, like upgrade/2.3.1.php: a failure here must not abort the
+ * Defensive on purpose: a failure here must not abort the
  * module's upgrade; the worst case is the old menu staying as it was.
  *
  * Not verified against a real PrestaShop "Upgrade" flow (no PS runtime here); unit

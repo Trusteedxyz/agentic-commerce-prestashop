@@ -6,7 +6,7 @@ namespace Trusteed\Tests\Upgrade;
 
 require_once __DIR__ . '/../enforcement/ValidateOrderHookFlowHarness.php';
 require_once __DIR__ . '/../../src/Storage/CartAgentStorage.php';
-require_once __DIR__ . '/../../upgrade/2.3.4.php';
+require_once __DIR__ . '/../../upgrade/upgrade-2.3.4.php';
 
 use PHPUnit\Framework\TestCase;
 

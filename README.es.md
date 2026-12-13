@@ -206,6 +206,13 @@ existe para cazar.
 
 ## Historial de cambios
 
+### 2.3.17
+
+- Seguridad: la actualización sustituye ahora el override de pagos que las actualizaciones anteriores dejaban sin cambiar (GHSA-2j2x-5q52-g48m).
+- Si el checkout o la actualización fallan con `Declaration of PaymentModule::validateOrder(...) must be compatible` (override de 2.3.6 o anterior), borre antes `override/classes/PaymentModule.php` (si otros módulos lo usan, solo los métodos marcados `module: trusteed`) y `var/cache/*/class_index.php`.
+- Corregido: la instalación limpia de 2.3.15 y 2.3.16 se detenía con un error de SQL.
+- Después de actualizar los ficheros del módulo, pulse Actualizar en el panel de PrestaShop y revise Parámetros avanzados > Registros.
+
 ### 2.3.16
 
 - Añadido: nueva pestaña «Agencias con acceso» en Ajustes del panel: ves qué agencias pueden consultar los datos de tu tienda, cuándo accedió cada una por última vez y su registro de accesos. Puedes confirmar un acceso pendiente o retirarlo cuando quieras.

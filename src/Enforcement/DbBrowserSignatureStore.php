@@ -42,13 +42,14 @@ final class DbBrowserSignatureStore implements BrowserSignatureStore
     {
         $db = \Db::getInstance();
         $ok = self::createTable();
+        // SHOW con executeS(): getRow() añade `LIMIT 1` y SHOW no lo admite (rompía la instalación).
         foreach (['id_order' => 'INT UNSIGNED NULL', 'used_source' => 'VARCHAR(32) NULL', 'used_at' => 'INT UNSIGNED NULL'] as $col => $def) {
-            $row = $db->getRow('SHOW COLUMNS FROM `' . self::TABLE . '` LIKE \'' . $col . '\'');
+            $row = $db->executeS('SHOW COLUMNS FROM `' . self::TABLE . '` LIKE \'' . $col . '\'', true, false);
             if (!is_array($row) || $row === []) {
                 $ok = (bool) $db->execute('ALTER TABLE `' . self::TABLE . '` ADD COLUMN `' . $col . '` ' . $def) && $ok;
             }
         }
-        $idx = $db->getRow('SHOW INDEX FROM `' . self::TABLE . '` WHERE Key_name = \'idx_window_start\'');
+        $idx = $db->executeS('SHOW INDEX FROM `' . self::TABLE . '` WHERE Key_name = \'idx_window_start\'', true, false);
         if (!is_array($idx) || $idx === []) {
             $ok = (bool) $db->execute('ALTER TABLE `' . self::TABLE . '` ADD KEY `idx_window_start` (`window_start`)') && $ok;
         }

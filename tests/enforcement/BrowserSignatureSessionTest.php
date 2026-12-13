@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace Trusteed\Tests\Enforcement;
 
 require_once __DIR__ . '/ValidateOrderHookFlowHarness.php';
-require_once __DIR__ . '/../../upgrade/2.3.14.php';
+require_once __DIR__ . '/../../upgrade/upgrade-2.3.14.php';
 
 use TestPsState;
 use Trusteed\AgenticTools\BackendApiClientInterface;
@@ -374,7 +374,7 @@ final class BrowserSignatureSessionTest extends ValidateOrderHookFlowTestCase
 
     // ── migración y almacén ──────────────────────────────────────────────
 
-    public function testUpgradeMigratesTheTableRegistersHooksAndReinstallsOverrides(): void
+    public function testUpgradeMigratesTheTableAndRegistersHooksButLeavesTheOverrideTo2317(): void
     {
         \Db::$executed = [];
         \Db::$rowToReturn = null;
@@ -389,7 +389,7 @@ final class BrowserSignatureSessionTest extends ValidateOrderHookFlowTestCase
         self::assertStringContainsString('CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'trusteed_browser_signature`', \Db::$executed[0]);
         self::assertStringContainsString('PRIMARY KEY (`id_cart`, `id_shop`)', \Db::$executed[0]);
         self::assertSame(['actionFrontControllerInitAfter', 'actionValidateOrder'], $module->hooks);
-        self::assertSame(1, $module->overrides);
+        self::assertSame(0, $module->overrides);
     }
 
     public function testMigrateAddsMissingColumnsAndIndexOnlyWhenAbsent(): void

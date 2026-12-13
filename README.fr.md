@@ -206,6 +206,13 @@ que cette page existe pour débusquer.
 
 ## Historique des versions
 
+### 2.3.17
+
+- Sécurité : la mise à niveau remplace désormais la surcharge de paiement que les mises à jour précédentes laissaient inchangée (GHSA-2j2x-5q52-g48m).
+- Si le paiement ou la mise à niveau échoue avec `Declaration of PaymentModule::validateOrder(...) must be compatible` (surcharge de la 2.3.6 ou antérieure), supprimez d'abord `override/classes/PaymentModule.php` (si d'autres modules l'utilisent, seulement les méthodes marquées `module: trusteed`) et `var/cache/*/class_index.php`.
+- Corrigé : l'installation neuve des versions 2.3.15 et 2.3.16 s'arrêtait sur une erreur SQL.
+- Après avoir mis à jour les fichiers du module, cliquez sur Mettre à niveau dans le back-office PrestaShop, puis consultez Paramètres avancés > Logs.
+
 ### 2.3.16
 
 - Ajouté : onglet « Agences avec accès » dans les Réglages du panneau : vous voyez quelles agences peuvent consulter les données de votre boutique, quand chacune y a accédé pour la dernière fois et son journal d'accès. Vous pouvez confirmer un accès en attente ou le retirer à tout moment.

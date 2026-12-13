@@ -11,7 +11,7 @@ declare(strict_types=1);
  * alta agéntica. Este script lo crea si falta (aditivo e idempotente: comprueba
  * `SHOW INDEX` antes del `ALTER`).
  *
- * Defensivo, como upgrade/2.3.1.php y 2.3.3.php: un fallo aquí no debe abortar la
+ * Defensivo, como upgrade/upgrade-2.3.3.php: un fallo aquí no debe abortar la
  * actualización del módulo; el peor caso es el estado anterior (tabla sin índice).
  *
  * @param \Trusteed $module
