@@ -120,6 +120,15 @@ Then upload the resulting `trusteed/` folder as a `.zip` as described above. Pro
 | `TRUSTEED_CEL_HMAC_SECRET`     | _(empty)_                  | HMAC secret for snapshot and rules-evaluate calls                                                                                                                   |
 | `TRUSTEED_CEL_FALLBACK_MODE`   | `balanced`                 | Behaviour when the rules API is unreachable and no cached snapshot exists: `balanced` and `permissive` allow the checkout and log the fail-open, `strict` blocks it |
 
+Added in 2.3.18, all off by default:
+
+| Key                                | Default | Purpose                                                                                                           |
+| ---------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
+| `TRUSTEED_AGENT_QUOTE_ENABLED`     | `0`     | Signed shipping quote for agents                                                                                  |
+| `TRUSTEED_AGENT_DISCOVERY_ENABLED` | `0`     | Discovery documents and `/llms.txt` on your domain (needs friendly URLs and `/.well-known/` routed to PrestaShop) |
+| `TRUSTEED_WEBMCP_STOREFRONT_TOOLS` | `0`     | Read-only WebMCP tools on the home and product pages                                                              |
+| `TRUSTEED_STORE_SLUG`              | —       | Short store name, filled in by Trusteed                                                                           |
+
 Enforcement stays fully inert until `TRUSTEED_CEL_ENABLED` is `1` **and** all three of `TRUSTEED_CEL_MERCHANT_ID`, `TRUSTEED_CEL_INSTALLATION_ID` and `TRUSTEED_CEL_HMAC_SECRET` are set. With any of them missing, the module allows every checkout through without evaluating a single rule.
 
 ## Admin pages
@@ -211,6 +220,14 @@ The report's central claim is accurate: our OAuth dynamic client registration en
 Investigating the report surfaced something it did not flag: an OAuth scope (`mcp:admin`) was published across our discovery documents and offered on the consent screen, but no code enforced it — a token holding it carried the exact same privileges as `mcp:read`. That scope has been retired platform-wide. The fix lives in our private API and dashboard, not in this module, but we record the credit here as agreed with the reporter.
 
 ## Changelog
+
+### 2.3.18
+
+- Added, off by default: signed shipping quote for agents, discovery documents on your domain and read-only WebMCP tools on the home and product pages.
+- Discovery is turned on in the module settings, under "Discovery by AI agents".
+- Changed: the read-only Webservice key can also read your shop languages (`languages`, GET only); the upgrade adds that permission to an existing key.
+- Fixed: `/.well-known/ucp` now finds your store.
+- After updating, use Upgrade in the PrestaShop admin.
 
 ### 2.3.17
 

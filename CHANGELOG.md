@@ -2,6 +2,27 @@
 
 All notable changes to the Trusteed module for PrestaShop are recorded here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are release dates; where a version has no GitHub release, the date of its tag or the release that contains it is given instead.
 
+## [2.3.18] - 2026-12-14
+
+Everything new is switched off by default: updating changes nothing in your store until a setting is turned on.
+
+### Added
+
+- Real shipping quote for agents (`TRUSTEED_AGENT_QUOTE_ENABLED`): Trusteed can ask your store, with a signed request, what a cart would cost with shipping and taxes. The temporary cart and address used for the calculation are deleted.
+- Discovery documents on your own domain (`TRUSTEED_AGENT_DISCOVERY_ENABLED`): `/.well-known/ucp`, `/.well-known/ucp-capabilities.json`, `/.well-known/agent-card.json` and `/llms.txt`. Turn it on in the module settings, under "Discovery by AI agents". Friendly URLs must be enabled, your web server must send `/.well-known/` requests to PrestaShop and the store must be connected to Trusteed; while something is missing, the settings page says what and nothing is published.
+- Read-only WebMCP tools on the home and product pages (`TRUSTEED_WEBMCP_STOREFRONT_TOOLS`): product search and product details, with no writes.
+
+### Changed
+
+- The read-only Webservice key also reads the list of shop languages (`languages`, GET only). If you had already created the key, the upgrade adds that permission to it; the key itself does not change.
+
+### Fixed
+
+- `/.well-known/ucp` (`TRUSTEED_UCP_WELLKNOWN_ENABLED`) asked Trusteed for the store by its identifier instead of its short name, so it could not find it. It now uses the short name, which the module receives from Trusteed after updating.
+- Shipping quotes work for countries that require a tax ID (such as Spain) and accept province codes without the country prefix.
+
+After updating the module, use Upgrade in the PrestaShop admin.
+
 ## [2.3.17] - 2026-12-13
 
 Security release. Update and then press Upgrade in the PrestaShop admin.

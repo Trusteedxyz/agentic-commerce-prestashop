@@ -21,7 +21,7 @@ final class ReadOnlyWebserviceKey
      * Lo mínimo que lee el conector de PrestaShop para contrastar el catálogo
      * que ven los agentes (precio, stock, variantes, marca, categoría, moneda,
      * impuestos). Ni clientes, ni direcciones, ni pedidos, ni carritos.
-     * Los trece existen en `WebserviceRequest::getResources()` de 1.7.8 y 8.1.
+     * Los catorce existen en `WebserviceRequest::getResources()` de 1.7.8 y 8.1.
      */
     public const RESOURCES = [
         'products',
@@ -37,6 +37,7 @@ final class ReadOnlyWebserviceKey
         'tax_rules',
         'tax_rule_groups',
         'shops',
+        'languages',
     ];
 
     private const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';

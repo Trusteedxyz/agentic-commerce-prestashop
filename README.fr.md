@@ -121,6 +121,15 @@ Téléversez ensuite le dossier `trusteed/` obtenu sous forme de `.zip`, comme d
 | `TRUSTEED_CEL_HMAC_SECRET`     | _(vide)_                   | Secret HMAC pour les appels d'instantané et d'évaluation des règles                                                                                                                                               |
 | `TRUSTEED_CEL_FALLBACK_MODE`   | `balanced`                 | Comportement lorsque l'API de règles est injoignable et qu'aucun instantané local n'existe : `balanced` et `permissive` laissent passer le checkout et journalisent l'autorisation par défaut, `strict` le bloque |
 
+Ajoutés dans la 2.3.18, tous désactivés par défaut :
+
+| Clé                                | Par défaut | Rôle                                                                                                                                |
+| ---------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `TRUSTEED_AGENT_QUOTE_ENABLED`     | `0`        | Devis de livraison signé pour les agents                                                                                            |
+| `TRUSTEED_AGENT_DISCOVERY_ENABLED` | `0`        | Documents de découverte et `/llms.txt` sur votre domaine (nécessite les URL simplifiées et que `/.well-known/` arrive à PrestaShop) |
+| `TRUSTEED_WEBMCP_STOREFRONT_TOOLS` | `0`        | Outils WebMCP en lecture seule sur la page d’accueil et la fiche produit                                                            |
+| `TRUSTEED_STORE_SLUG`              | —          | Nom court de la boutique, renseigné par Trusteed                                                                                    |
+
 L'application des règles reste totalement inerte jusqu'à ce que `TRUSTEED_CEL_ENABLED` vaille `1` **et** que les trois clés `TRUSTEED_CEL_MERCHANT_ID`, `TRUSTEED_CEL_INSTALLATION_ID` et `TRUSTEED_CEL_HMAC_SECRET` soient renseignées. S'il en manque une, le module laisse passer tous les checkouts sans évaluer une seule règle.
 
 ## Pages d'administration
@@ -205,6 +214,14 @@ bien » mis en cache et présenté comme actuel serait exactement l'auto-illusio
 que cette page existe pour débusquer.
 
 ## Historique des versions
+
+### 2.3.18
+
+- Ajouté, désactivé par défaut : devis de livraison signé pour les agents, documents de découverte sur votre domaine et outils WebMCP en lecture seule sur la page d’accueil et la fiche produit.
+- La découverte s’active dans les réglages du module, sous « Discovery by AI agents ».
+- Modifié : la clé Webservice en lecture seule lit aussi les langues de la boutique (`languages`, GET uniquement) ; la mise à niveau ajoute cette permission à une clé existante.
+- Corrigé : `/.well-known/ucp` trouve désormais votre boutique.
+- Après la mise à jour, utilisez « Mettre à niveau » dans l’administration PrestaShop.
 
 ### 2.3.17
 

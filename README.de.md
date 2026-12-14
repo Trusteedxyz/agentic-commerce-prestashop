@@ -121,6 +121,15 @@ Laden Sie anschließend den entstandenen Ordner `trusteed/` wie oben beschrieben
 | `TRUSTEED_CEL_HMAC_SECRET`     | _(leer)_                   | HMAC-Secret für Snapshot- und Regelauswertungs-Aufrufe                                                                                                                                      |
 | `TRUSTEED_CEL_FALLBACK_MODE`   | `balanced`                 | Verhalten, wenn die Regel-API nicht erreichbar ist und kein lokaler Snapshot vorliegt: `balanced` und `permissive` lassen den Checkout durch und protokollieren das, `strict` blockiert ihn |
 
+Neu in 2.3.18, alle standardmäßig ausgeschaltet:
+
+| Schlüssel                          | Standard | Zweck                                                                                                                               |
+| ---------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `TRUSTEED_AGENT_QUOTE_ENABLED`     | `0`      | Signiertes Versandangebot für Agenten                                                                                               |
+| `TRUSTEED_AGENT_DISCOVERY_ENABLED` | `0`      | Discovery-Dokumente und `/llms.txt` auf Ihrer Domain (erfordert Friendly URLs und dass `/.well-known/` an PrestaShop geleitet wird) |
+| `TRUSTEED_WEBMCP_STOREFRONT_TOOLS` | `0`      | Nur lesende WebMCP-Tools auf Startseite und Produktseite                                                                            |
+| `TRUSTEED_STORE_SLUG`              | —        | Kurzname des Shops, wird von Trusteed ausgefüllt                                                                                    |
+
 Das Enforcement bleibt vollständig inaktiv, bis `TRUSTEED_CEL_ENABLED` den Wert `1` hat **und** alle drei Schlüssel `TRUSTEED_CEL_MERCHANT_ID`, `TRUSTEED_CEL_INSTALLATION_ID` und `TRUSTEED_CEL_HMAC_SECRET` gesetzt sind. Fehlt einer davon, lässt das Modul jeden Checkout durch, ohne eine einzige Regel auszuwerten.
 
 ## Admin-Seiten
@@ -206,6 +215,14 @@ Ein gespeichertes «alles in Ordnung», das als aktuell dargestellt wird, wäre
 genau die Selbsttäuschung, die diese Seite aufdecken soll.
 
 ## Änderungsprotokoll
+
+### 2.3.18
+
+- Hinzugefügt, standardmäßig ausgeschaltet: signiertes Versandangebot für Agenten, Discovery-Dokumente auf Ihrer Domain und nur lesende WebMCP-Tools auf Startseite und Produktseite.
+- Discovery wird in den Moduleinstellungen unter „Discovery by AI agents“ eingeschaltet.
+- Geändert: Der nur lesende Webservice-Schlüssel liest jetzt auch die Shopsprachen (`languages`, nur GET); das Upgrade fügt diese Berechtigung einem vorhandenen Schlüssel hinzu.
+- Behoben: `/.well-known/ucp` findet Ihren Shop jetzt.
+- Nach dem Update im PrestaShop-Backoffice „Upgrade“ ausführen.
 
 ### 2.3.17
 

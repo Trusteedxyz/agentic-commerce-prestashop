@@ -112,6 +112,13 @@
         <testsuite name="policy-pages">
             <directory>tests/PolicyPages</directory>
         </testsuite>
+        <!-- Cotización firmada (POST quote) y lectura de catálogo para agentes: lógica pura, sin stubs de PS. -->
+        <testsuite name="agent-quote">
+            <directory>tests/agentquote</directory>
+        </testsuite>
+        <testsuite name="storefront">
+            <directory>tests/storefront</directory>
+        </testsuite>
         <testsuite name="meta">
             <directory>tests/meta</directory>
         </testsuite>

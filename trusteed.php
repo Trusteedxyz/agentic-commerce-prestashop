@@ -54,7 +54,7 @@ class Trusteed extends Module
     {
         $this->name             = 'trusteed';
         $this->tab              = 'administration';
-        $this->version          = '2.3.17';
+        $this->version          = '2.3.18';
         $this->author           = 'Trusteed';
         $this->need_instance    = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.99.99'];
@@ -93,6 +93,8 @@ class Trusteed extends Module
         // Gap 2: canonical S2S secret key (legacy TRUSTEED_BOOTSTRAP_TOKEN kept for upgrade compat).
         Configuration::updateValue('TRUSTEED_EMBED_S2S_SECRET', '');
 
+        \Trusteed\Service\AgentSurfaceFlags::installDefaults();
+
         // FR-018b: persist per-tool toggle defaults (sign+verify ON, ACP/x402/AP2 OFF).
         if (class_exists('Trusteed\\AgenticTools\\ToolToggleSettings')) {
             \Trusteed\AgenticTools\ToolToggleSettings::installDefaults();
@@ -111,9 +113,7 @@ class Trusteed extends Module
         // ADR-077: UCP `.well-known` discovery redirect is OPT-IN, default OFF.
         Configuration::updateValue('TRUSTEED_UCP_WELLKNOWN_ENABLED', '0');
 
-        // FriendlyURL route for /.well-known/ucp → ucpwellknown front controller.
-        // The hook handler self-gates on the flag, so registering it is inert
-        // until the merchant opts in.
+        // Rutas bonitas de descubrimiento; el hook se autogatea, registrarlo es inerte.
         $this->registerHook('moduleRoutes');
 
         // Hook badge en el back office header
@@ -203,6 +203,8 @@ class Trusteed extends Module
         Configuration::deleteByName('TRUSTEED_EMBED_S2S_SECRET');
         Configuration::deleteByName('TRUSTEED_BOOTSTRAP_TOKEN');
         Configuration::deleteByName('TRUSTEED_INSTALL_KEY');
+
+        \Trusteed\Service\AgentSurfaceFlags::delete();
 
         // FR-018b: remove per-tool toggle config keys.
         if (class_exists('Trusteed\\AgenticTools\\ToolToggleSettings')) {
@@ -604,35 +606,21 @@ class Trusteed extends Module
             . '</a>';
     }
 
-    // ─── Hook: FriendlyURL route for /.well-known/ucp (ADR-077) ────────────────
+    // ─── Hook: FriendlyURL routes (ADR-077) ────────────────────────────────────
 
     /**
-     * Maps `/.well-known/ucp` to the `ucpwellknown` front controller, which
-     * serves the centrally generated per-store UCP profile (relayed, HTTP 200).
-     *
-     * Self-gated: returns an empty route set when the opt-in flag
-     * (`TRUSTEED_UCP_WELLKNOWN_ENABLED`) is OFF, so no pretty route is added and
-     * behavior stays byte-for-byte unchanged. The front controller re-checks the
-     * gate as defense in depth.
+     * Rutas de descubrimiento (vacías con las banderas apagadas o sin slug) y el reto de dominio.
      *
      * @param array<string,mixed> $params
      * @return array<string,array<string,mixed>>
      */
     public function hookModuleRoutes(array $params): array
     {
-        $routes = [];
-
-        if (\Trusteed\Discovery\UcpWellknownResolver::isEnabled()) {
-            $routes['module-trusteed-ucpwellknown'] = [
-                'controller' => 'ucpwellknown',
-                'rule'       => '.well-known/ucp',
-                'keywords'   => [],
-                'params'     => [
-                    'fc'     => 'module',
-                    'module' => 'trusteed',
-                ],
-            ];
-        }
+        $routes = \Trusteed\Discovery\AgentDiscoveryRoutes::routes(
+            \Trusteed\Discovery\AgentDiscoveryRoutes::isOn(),
+            \Trusteed\Discovery\UcpWellknownResolver::isEnabled(),
+            (string) Configuration::get('TRUSTEED_STORE_SLUG')
+        );
 
         // Reto de propiedad de dominio — auditoría de onboarding 2026-09-09,
         // hueco A3. NO va detrás del gate de UCP: son cosas distintas y ligarlas
@@ -657,9 +645,8 @@ class Trusteed extends Module
     }
 
     /**
-     * Tools WebMCP del checkout (`views/js/checkout-tools.iife.js`) y su configuración, sólo en la página
-     * `order` y sólo con `TRUSTEED_WEBMCP_CHECKOUT_TOOLS = on` (defecto off). El token y la URL se
-     * incrustan con JSON_HEX_* (ver WebmcpCheckout::headerHtml).
+     * Tools WebMCP del checkout (`order`) y de lectura (portada y ficha), más el `<link>` a llms.txt.
+     * Cada bloque tiene su bandera, apagada por defecto, y devuelve '' fuera de su página.
      */
     public function hookDisplayHeader(array $params): string
     {
@@ -675,6 +662,17 @@ class Trusteed extends Module
             (string) $this->context->link->getModuleLink($this->name, 'webmcpcheckout', [], true),
             (string) Tools::getToken(false),
             (string) $this->_path . 'views/js/checkout-tools.iife.js'
+        ) . \Trusteed\Storefront\ReadToolsHeader::headerHtml(
+            Configuration::get('TRUSTEED_WEBMCP_STOREFRONT_TOOLS') === '1',
+            $phpSelf,
+            (int) Tools::getValue('id_product'),
+            (string) $this->context->link->getModuleLink($this->name, 'webmcpcatalog', [], true),
+            (string) $this->_path . 'views/js/storefront-read-tools.iife.js'
+        ) . \Trusteed\Discovery\AgentDiscoveryRoutes::headLink(
+            \Trusteed\Discovery\AgentDiscoveryRoutes::isOn(),
+            (string) Configuration::get('TRUSTEED_STORE_SLUG'),
+            (string) Configuration::get('TRUSTEED_API_BASE'),
+            (string) $this->context->link->getBaseLink()
         );
     }
 
@@ -906,6 +904,12 @@ class Trusteed extends Module
         if (Tools::isSubmit('submitTrusteedToggles')) {
             $output .= $this->saveToolToggles();
         }
+
+        if (Tools::isSubmit('submitTrusteedDiscovery')) {
+            \Trusteed\Service\AgentSurfaceFlags::saveDiscovery(Tools::getValue('TRUSTEED_AGENT_DISCOVERY_ENABLED'));
+            $output .= $this->displayConfirmation($this->l('Settings saved.'));
+        }
+        $output .= $this->discoveryWarning();
 
         // CEL settings section
         if (class_exists('Trusteed\\Enforcement\\AdminSettings')) {
@@ -1260,6 +1264,30 @@ class Trusteed extends Module
             ],
         ];
 
+        $discovery = [
+            'form' => [
+                'legend' => ['title' => $this->l('Discovery by AI agents')],
+                'description' => $this->l(
+                    'When it is on, your store publishes on its own domain /llms.txt (your store name, the Trusteed MCP addresses of your store for searching and buying, and instructions for buying agents) '
+                    . 'and the files /.well-known/ucp, /.well-known/ucp-capabilities.json and /.well-known/agent-card.json (copies of what Trusteed generates for your store). Your pages also link to llms.txt. '
+                    . 'It needs the store connected to Trusteed, friendly URLs turned on and your web server sending /.well-known/ requests to PrestaShop.'
+                ) . (\Trusteed\Discovery\AgentDiscoveryRoutes::legacyUcpServing()
+                    ? ' ' . $this->l('Right now /.well-known/ucp is published by an older setting (TRUSTEED_UCP_WELLKNOWN_ENABLED), even if this switch is off.')
+                    : ''),
+                'input' => [[
+                    'type'    => 'switch',
+                    'label'   => $this->l('Publish discovery documents'),
+                    'name'    => 'TRUSTEED_AGENT_DISCOVERY_ENABLED',
+                    'is_bool' => true,
+                    'values'  => [
+                        ['id' => 'trusteed_discovery_on', 'value' => 1, 'label' => $this->l('On')],
+                        ['id' => 'trusteed_discovery_off', 'value' => 0, 'label' => $this->l('Off')],
+                    ],
+                ]],
+                'submit' => ['title' => $this->l('Save discovery setting'), 'name' => 'submitTrusteedDiscovery'],
+            ],
+        ];
+
         $helper = new HelperForm();
         $helper->module          = $this;
         $helper->name_controller = $this->name;
@@ -1271,9 +1299,30 @@ class Trusteed extends Module
             'TRUSTEED_API_BASE'           => Configuration::get('TRUSTEED_API_BASE'),
             'TRUSTEED_CEL_MERCHANT_ID'       => Configuration::get('TRUSTEED_CEL_MERCHANT_ID'),
             'TRUSTEED_EMBED_S2S_SECRET'   => '', // never echo the secret back to the browser
+            'TRUSTEED_AGENT_DISCOVERY_ENABLED' => Configuration::get('TRUSTEED_AGENT_DISCOVERY_ENABLED') === '1' ? 1 : 0,
         ];
 
-        return $helper->generateForm([$fieldsForm]);
+        return $helper->generateForm([$fieldsForm, $discovery]);
+    }
+
+    /** Aviso mientras el interruptor está encendido y falta algún requisito. */
+    private function discoveryWarning(): string
+    {
+        $missing = \Trusteed\Discovery\AgentDiscoveryRoutes::missing();
+        if ($missing === [] || Configuration::get('TRUSTEED_AGENT_DISCOVERY_ENABLED') !== '1') {
+            return '';
+        }
+        $reasons = [
+            'slug'          => $this->l('Trusteed has not sent the short name of your store yet: connect the store with checkout protection active and it arrives on its own.'),
+            'api_base'      => $this->l('The Trusteed server address is empty or not allowed.'),
+            'friendly_urls' => $this->l('Friendly URLs are off: turn them on under Shop Parameters > Traffic & SEO.'),
+        ];
+
+        $headline = \Trusteed\Discovery\AgentDiscoveryRoutes::legacyUcpServing()
+            ? $this->l('Discovery is on, but llms.txt and the other new documents are not published yet.')
+            : $this->l('Discovery is on, but nothing is published yet.');
+
+        return $this->displayWarning($headline . ' ' . implode(' ', array_intersect_key($reasons, array_flip($missing))));
     }
 
     // ─── Helpers ───────────────────────────────────────────────────────────────

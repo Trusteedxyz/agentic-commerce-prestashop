@@ -121,6 +121,15 @@ Después sube la carpeta `trusteed/` resultante como `.zip` según lo descrito a
 | `TRUSTEED_CEL_HMAC_SECRET`     | _(vacío)_                  | Secreto HMAC para las llamadas de copia de reglas y de evaluación                                                                                                                   |
 | `TRUSTEED_CEL_FALLBACK_MODE`   | `balanced`                 | Comportamiento cuando la API de reglas no responde y no hay copia local: `balanced` y `permissive` dejan pasar el checkout y registran el permitir-por-defecto, `strict` lo bloquea |
 
+Añadidos en la 2.3.18, todos apagados por defecto:
+
+| Clave                              | Por defecto | Propósito                                                                                                                   |
+| ---------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `TRUSTEED_AGENT_QUOTE_ENABLED`     | `0`         | Cotización de envío firmada para agentes                                                                                    |
+| `TRUSTEED_AGENT_DISCOVERY_ENABLED` | `0`         | Documentos de descubrimiento y `/llms.txt` en tu dominio (requiere URL amigables y que `/.well-known/` llegue a PrestaShop) |
+| `TRUSTEED_WEBMCP_STOREFRONT_TOOLS` | `0`         | Herramientas WebMCP de solo lectura en la portada y la ficha de producto                                                    |
+| `TRUSTEED_STORE_SLUG`              | —           | Nombre corto de la tienda; lo rellena Trusteed                                                                              |
+
 El enforcement permanece completamente inerte hasta que `TRUSTEED_CEL_ENABLED` valga `1` **y** estén puestas las tres claves `TRUSTEED_CEL_MERCHANT_ID`, `TRUSTEED_CEL_INSTALLATION_ID` y `TRUSTEED_CEL_HMAC_SECRET`. Si falta cualquiera de ellas, el módulo deja pasar todos los checkouts sin evaluar una sola regla.
 
 ## Páginas de administración
@@ -205,6 +214,14 @@ como actual un «todo bien» guardado sería justo el autoengaño que esta pági
 existe para cazar.
 
 ## Historial de cambios
+
+### 2.3.18
+
+- Añadido, apagado por defecto: cotización de envío firmada para agentes, documentos de descubrimiento en tu dominio y herramientas WebMCP de solo lectura en la portada y la ficha de producto.
+- El descubrimiento se enciende en los ajustes del módulo, en «Descubrimiento por agentes de IA».
+- Cambiado: la clave de Webservice de solo lectura también lee los idiomas de la tienda (`languages`, solo GET); la actualización añade ese permiso a una clave ya creada.
+- Corregido: `/.well-known/ucp` ya encuentra tu tienda.
+- Tras actualizar, usa «Actualizar» en la administración de PrestaShop.
 
 ### 2.3.17
 

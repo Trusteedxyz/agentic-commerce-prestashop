@@ -36,6 +36,7 @@ final class ReadOnlyWebserviceKeyTest extends TestCase
                 'tax_rules',
                 'tax_rule_groups',
                 'shops',
+                'languages',
             ],
             array_keys($permissions)
         );

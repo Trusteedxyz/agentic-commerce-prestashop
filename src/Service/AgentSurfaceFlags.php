@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Trusteed\Service;
+
+if (!defined('_PS_VERSION_')) {
+    exit;
+}
+
+/** Ajustes de 2.3.18 (cotización, descubrimiento y tools de lectura): todos apagados. */
+final class AgentSurfaceFlags
+{
+    public const DEFAULTS = [
+        'TRUSTEED_AGENT_QUOTE_ENABLED'     => '0',
+        'TRUSTEED_AGENT_DISCOVERY_ENABLED' => '0',
+        'TRUSTEED_WEBMCP_STOREFRONT_TOOLS' => '0',
+    ];
+
+    /** Sólo crea lo que falta: reinstalar o actualizar no pisa lo que el comercio encendió. */
+    public static function installDefaults(): void
+    {
+        foreach (self::DEFAULTS as $key => $value) {
+            if (\Configuration::get($key) === false) {
+                \Configuration::updateValue($key, $value);
+            }
+        }
+    }
+
+    /** Guardado del interruptor del back office: sólo el `'1'` exacto enciende. @param mixed $posted */
+    public static function saveDiscovery($posted): void
+    {
+        \Configuration::updateValue('TRUSTEED_AGENT_DISCOVERY_ENABLED', $posted === '1' ? '1' : '0');
+    }
+
+    /** Desinstalación: los ajustes y el slug que dejó el reporte de capacidades. */
+    public static function delete(): void
+    {
+        foreach ([...array_keys(self::DEFAULTS), 'TRUSTEED_STORE_SLUG', 'TRUSTEED_UCP_WELLKNOWN_CACHE'] as $key) {
+            \Configuration::deleteByName($key);
+        }
+    }
+}

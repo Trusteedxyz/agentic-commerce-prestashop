@@ -172,11 +172,30 @@ class CapabilitiesReporter
         curl_setopt($ch, CURLOPT_TIMEOUT_MS, 3000);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT_MS, 1000);
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
-        @curl_exec($ch);
+        $response = @curl_exec($ch);
         $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         curl_close($ch);
 
-        return $status === 202;
+        if ($status !== 202) {
+            return false;
+        }
+        self::rememberStoreSlug(is_string($response) ? $response : '');
+
+        return true;
+    }
+
+    /** El slug (para el descubrimiento en el dominio) es el único campo de la respuesta que se usa. */
+    private static function rememberStoreSlug(string $response): void
+    {
+        $data = json_decode($response, true);
+        $slug = is_array($data) ? ($data['storeSlug'] ?? null) : null;
+        if (
+            is_string($slug)
+            && \Trusteed\Discovery\WellKnownMirror::isSlug($slug)
+            && $slug !== (string) \Configuration::get(\Trusteed\Discovery\AgentDiscoveryRoutes::OPTION_SLUG)
+        ) {
+            \Configuration::updateValue(\Trusteed\Discovery\AgentDiscoveryRoutes::OPTION_SLUG, $slug);
+        }
     }
 
     private static function hmacSign(array $body, string $secret): string
