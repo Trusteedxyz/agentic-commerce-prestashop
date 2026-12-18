@@ -2,6 +2,8 @@
 
 # Trusteed AgenticTools for PrestaShop
 
+[![CI](https://github.com/Trusteedxyz/agentic-commerce-prestashop/actions/workflows/ci.yml/badge.svg)](https://github.com/Trusteedxyz/agentic-commerce-prestashop/actions/workflows/ci.yml)
+
 Check your store first: <https://trusteed.xyz/en/audit> · Agencies and integrators: <https://trusteed.xyz/en/partners>
 
 AI agents are starting to shop for people. This module lets you decide what an agent may do in your PrestaShop store, and keeps a record of what it did.
