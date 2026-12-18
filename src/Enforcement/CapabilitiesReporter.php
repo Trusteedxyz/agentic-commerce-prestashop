@@ -123,22 +123,34 @@ class CapabilitiesReporter
     public static function reportNow(string $moduleVersion): void
     {
         try {
-            self::attempt($moduleVersion);
+            if (!self::attempt($moduleVersion)) {
+                self::retryInAnHour();
+            }
         } catch (\Throwable $e) {
+            self::retryInAnHour();
             if (class_exists('\\PrestaShopLogger')) {
                 \PrestaShopLogger::addLog('[trusteed/CapabilitiesReporter] report on save failed: ' . get_class($e), 2, null, 'Module', 0, true);
             }
         }
     }
 
-    private static function attempt(string $moduleVersion): void
+    /** Un guardado que no llegó no debe esperar 24 h: con REPORTED_AT en 0 el reintento lo gobierna solo la ventana de 1 h. */
+    private static function retryInAnHour(): void
+    {
+        \Configuration::updateValue(self::CONFIG_REPORTED_AT, '0');
+    }
+
+    private static function attempt(string $moduleVersion): bool
     {
         // Antes de la petición: si el servidor tarda o cae, no se reintenta en cada carga.
         \Configuration::updateValue(self::CONFIG_ATTEMPT_AT, (string) time());
-        if (self::report($moduleVersion)) {
-            \Configuration::updateValue(self::CONFIG_REPORTED_VERSION, $moduleVersion);
-            \Configuration::updateValue(self::CONFIG_REPORTED_AT, (string) time());
+        if (!self::report($moduleVersion)) {
+            return false;
         }
+        \Configuration::updateValue(self::CONFIG_REPORTED_VERSION, $moduleVersion);
+        \Configuration::updateValue(self::CONFIG_REPORTED_AT, (string) time());
+
+        return true;
     }
 
     /**

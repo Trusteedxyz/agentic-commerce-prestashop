@@ -66,7 +66,8 @@ final class CapabilitiesReporterNetworkToolsTest extends TestCase
         yield 'solo puente' => ['0', '1', false];
         yield 'ausentes' => [false, false, false];
         yield 'valores raros' => ['true', 'yes', false];
-        yield 'espacio' => [' 1', '1 ', false];
+        yield 'espacio red' => ['1 ', '1', false];
+        yield 'espacio puente' => ['1', ' 1', false];
     }
 
     /** @dataProvider flagCombos */
@@ -80,6 +81,34 @@ final class CapabilitiesReporterNetworkToolsTest extends TestCase
         }
         self::assertTrue(CapabilitiesReporter::report('2.3.21'));
         self::assertSame($expected, $this->lastBody()['networkToolsEnabled']);
+    }
+
+    public function testBodyHasExactlyTheExpectedKeys(): void
+    {
+        CapabilitiesReporter::report('2.3.21');
+        $k = array_keys($this->lastBody());
+        sort($k);
+        self::assertSame(['installationId', 'merchantId', 'networkToolsEnabled', 'platform', 'pluginVersion', 'sentAt', 'signalsProvided', 'signature'], $k);
+    }
+
+    public function testAFailedSaveReportIsRetriedWithinAnHourEvenIfReportedRecently(): void
+    {
+        \Configuration::updateValue('TRUSTEED_CEL_CAPS_REPORTED_VERSION', '2.3.21');
+        \Configuration::updateValue('TRUSTEED_CEL_CAPS_REPORTED_AT', (string) time());
+        CapabilitiesReporter::setTransport(static fn (): array => [500, '{}']);
+        CapabilitiesReporter::reportNow('2.3.21');
+        self::assertSame('0', (string) \Configuration::get('TRUSTEED_CEL_CAPS_REPORTED_AT'));
+        $attempt = (int) \Configuration::get('TRUSTEED_CEL_CAPS_ATTEMPT_AT');
+        self::assertTrue(CapabilitiesReporter::isDue('2.3.21', '2.3.21', 0, $attempt, $attempt + 3600));
+        self::assertFalse(CapabilitiesReporter::isDue('2.3.21', '2.3.21', 0, $attempt, $attempt + 3599));
+    }
+
+    public function testASuccessfulSaveReportWaitsTwentyFourHours(): void
+    {
+        CapabilitiesReporter::reportNow('2.3.21');
+        $at = (int) \Configuration::get('TRUSTEED_CEL_CAPS_REPORTED_AT');
+        self::assertGreaterThan(0, $at);
+        self::assertFalse(CapabilitiesReporter::isDue('2.3.21', '2.3.21', $at, $at, $at + 86399));
     }
 
     public function testBodyCarriesSentAtIso8601WithZone(): void
