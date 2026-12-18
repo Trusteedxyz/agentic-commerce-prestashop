@@ -25,6 +25,8 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           tools: composer
+          # tests cover the in-memory cache path; APCu path covered separately
+          extensions: :apcu
       - name: Syntax check (php -l)
         run: |
           out=$(find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l 2>&1 | grep -v '^No syntax errors detected' || true)
