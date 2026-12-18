@@ -2,6 +2,8 @@
 
 # Trusteed AgenticTools für PrestaShop
 
+Prüfen Sie zuerst Ihren Shop: <https://trusteed.xyz/en/audit> · Agenturen und Integratoren: <https://trusteed.xyz/en/partners> (auf Englisch)
+
 KI-Agenten beginnen, für Menschen einzukaufen. Mit diesem Modul legen Sie fest, was ein Agent in Ihrem PrestaShop-Shop tun darf, und behalten eine Aufzeichnung dessen, was er getan hat.
 
 - **Sie setzen die Grenzen.** Aktivieren Sie die Checkout-Regeln, die zu Ihrem Shop passen: maximaler Bestellwert, Länder, Geschäftszeiten, gesperrte Kategorien oder Produkte, Käufe, die auf Ihre Freigabe warten, und mehr.

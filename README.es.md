@@ -2,6 +2,8 @@
 
 # Trusteed AgenticTools para PrestaShop
 
+Comprueba primero tu tienda: <https://trusteed.xyz/es/audit> · Agencias e integradores: <https://trusteed.xyz/es/partners>
+
 Los agentes de IA empiezan a comprar por las personas. Este módulo te permite decidir qué puede hacer un agente en tu tienda PrestaShop y guarda un registro de lo que hizo.
 
 - **Tú pones los límites.** Activa las reglas de checkout que encajen con tu tienda: importe máximo de pedido, países, horario comercial, categorías o productos bloqueados, compras que esperan tu aprobación y más.

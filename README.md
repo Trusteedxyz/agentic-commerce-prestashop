@@ -2,6 +2,8 @@
 
 # Trusteed AgenticTools for PrestaShop
 
+Check your store first: <https://trusteed.xyz/en/audit> · Agencies and integrators: <https://trusteed.xyz/en/partners>
+
 AI agents are starting to shop for people. This module lets you decide what an agent may do in your PrestaShop store, and keeps a record of what it did.
 
 - **You set the limits.** Turn on the checkout rules that fit your store: maximum order amount, countries, business hours, blocked categories or products, purchases that wait for your approval, and more.
