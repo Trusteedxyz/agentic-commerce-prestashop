@@ -88,10 +88,10 @@ El panel y la protección del checkout funcionan sin él. Si instalas el add-on 
 
 | Componente | Rango declarado                                              | Verificado contra                                |
 | ---------- | ------------------------------------------------------------ | ------------------------------------------------ |
-| PrestaShop | 8.0.0 – 9.99.99 (`ps_versions_compliancy` en `trusteed.php`) | 8.2.0 (todas las capturas de este README)        |
+| PrestaShop | 8.0.0 – 9.99.99 (`ps_versions_compliancy` en `trusteed.php`) | 8.2.0 (de extremo a extremo; todas las capturas de este README) y 9.2.2 (2026-12-18: instalación, activación, ganchos, checkout por pasos y modo de caída; aún no el flujo de aprobación del agente) |
 | PHP        | 8.1+                                                         | 8.1, 8.2                                         |
 
-El rango 8.0.0–9.99.99 es lo que el módulo _declara_ al gestor de módulos de PrestaShop. Las comprobaciones de extremo a extremo hechas hasta ahora se ejecutaron en 8.2.0.
+El rango 8.0.0–9.99.99 es lo que el módulo _declara_ al gestor de módulos de PrestaShop. Las comprobaciones de extremo a extremo hechas hasta ahora se ejecutaron en 8.2.0; en 9.2.2 el módulo se instala y se activa en una tienda limpia y el checkout se completa con el módulo activo (probado el 2026-12-18).
 
 ## Requisitos
 

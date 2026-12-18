@@ -88,10 +88,10 @@ Le panneau et la protection du checkout fonctionnent sans lui. Si vous installez
 
 | Composant  | Plage déclarée                                               | Vérifié sur                                      |
 | ---------- | ------------------------------------------------------------ | ------------------------------------------------ |
-| PrestaShop | 8.0.0 – 9.99.99 (`ps_versions_compliancy` dans `trusteed.php`) | 8.2.0 (toutes les captures de ce README)         |
+| PrestaShop | 8.0.0 – 9.99.99 (`ps_versions_compliancy` dans `trusteed.php`) | 8.2.0 (de bout en bout ; toutes les captures de ce README) et 9.2.2 (2026-12-18 : installation, activation, hooks, checkout par étapes et mode panne ; pas encore le flux d'approbation de l'agent) |
 | PHP        | 8.1+                                                         | 8.1, 8.2                                         |
 
-La plage 8.0.0–9.99.99 est ce que le module _déclare_ au gestionnaire de modules de PrestaShop. Les vérifications de bout en bout réalisées jusqu'ici l'ont été sur 8.2.0.
+La plage 8.0.0–9.99.99 est ce que le module _déclare_ au gestionnaire de modules de PrestaShop. Les vérifications de bout en bout réalisées jusqu'ici l'ont été sur 8.2.0 ; sur 9.2.2, le module s'installe et s'active sur une boutique vierge et le checkout se termine avec le module actif (testé le 2026-12-18).
 
 ## Prérequis
 

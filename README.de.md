@@ -88,10 +88,10 @@ Das Panel und der Checkout-Schutz funktionieren auch ohne ihn. Wenn Sie das offi
 
 | Komponente | Deklarierter Bereich                                         | Geprüft mit                                      |
 | ---------- | ------------------------------------------------------------ | ------------------------------------------------ |
-| PrestaShop | 8.0.0 – 9.99.99 (`ps_versions_compliancy` in `trusteed.php`) | 8.2.0 (alle Screenshots in dieser README)        |
+| PrestaShop | 8.0.0 – 9.99.99 (`ps_versions_compliancy` in `trusteed.php`) | 8.2.0 (End-to-End; alle Screenshots in dieser README) und 9.2.2 (2026-12-18: Installation, Aktivierung, Hooks, Checkout in Schritten und Ausfallmodus; noch nicht der Freigabe-Ablauf des Agenten) |
 | PHP        | 8.1+                                                         | 8.1, 8.2                                         |
 
-Der Bereich 8.0.0–9.99.99 ist das, was das Modul gegenüber dem Modulmanager von PrestaShop _deklariert_. Die bisherigen End-to-End-Prüfungen liefen auf 8.2.0.
+Der Bereich 8.0.0–9.99.99 ist das, was das Modul gegenüber dem Modulmanager von PrestaShop _deklariert_. Die bisherigen End-to-End-Prüfungen liefen auf 8.2.0; auf 9.2.2 wird das Modul in einem frischen Shop installiert und aktiviert, und der Checkout läuft mit aktivem Modul durch (getestet am 2026-12-18).
 
 ## Voraussetzungen
 
