@@ -36,6 +36,12 @@ final class AgentSurfaceFlags
         \Configuration::updateValue('TRUSTEED_AGENT_DISCOVERY_ENABLED', $posted === '1' ? '1' : '0');
     }
 
+    /** Interruptor «Puente WebMCP»: sólo el `'1'` exacto enciende. @param mixed $posted */
+    public static function saveBridge($posted): void
+    {
+        \Configuration::updateValue('TRUSTEED_WEBMCP_BRIDGE_ENABLED', $posted === '1' ? '1' : '0');
+    }
+
     /** Interruptor «Catálogo y puntuación para agentes de navegador»: sólo el `'1'` exacto enciende. @param mixed $posted */
     public static function saveNetworkTools($posted): void
     {

@@ -916,6 +916,10 @@ class Trusteed extends Module
             \Trusteed\Service\AgentSurfaceFlags::saveDiscovery(Tools::getValue('TRUSTEED_AGENT_DISCOVERY_ENABLED'));
             $output .= $this->displayConfirmation($this->l('Settings saved.'));
         }
+        if (Tools::isSubmit('submitTrusteedBridge')) {
+            \Trusteed\Service\AgentSurfaceFlags::saveBridge(Tools::getValue('TRUSTEED_WEBMCP_BRIDGE_ENABLED'));
+            $output .= $this->displayConfirmation($this->l('Settings saved.'));
+        }
         if (Tools::isSubmit('submitTrusteedNetworkTools')) {
             \Trusteed\Service\AgentSurfaceFlags::saveNetworkTools(Tools::getValue('TRUSTEED_WEBMCP_NETWORK_TOOLS'));
             $output .= $this->displayConfirmation($this->l('Settings saved.'));
@@ -1299,11 +1303,31 @@ class Trusteed extends Module
             ],
         ];
 
+        $bridge = [
+            'form' => [
+                'legend' => ['title' => $this->l('WebMCP bridge')],
+                'description' => $this->l('Loads the Trusteed WebMCP bridge on your storefront so AI agents that browse your shop can use its tools. Off by default.'),
+                'input' => [[
+                    'type'    => 'switch',
+                    'label'   => $this->l('WebMCP bridge'),
+                    'name'    => 'TRUSTEED_WEBMCP_BRIDGE_ENABLED',
+                    'is_bool' => true,
+                    'values'  => [
+                        ['id' => 'trusteed_bridge_on', 'value' => 1, 'label' => $this->l('On')],
+                        ['id' => 'trusteed_bridge_off', 'value' => 0, 'label' => $this->l('Off')],
+                    ],
+                ]],
+                'submit' => ['title' => $this->l('Save WebMCP bridge setting'), 'name' => 'submitTrusteedBridge'],
+            ],
+        ];
+
         $networkTools = [
             'form' => [
                 'legend' => ['title' => $this->l('Catalog and score for browser agents')],
                 'description' => $this->l(
-                    'Off by default. If you turn it on, AI agents that browse your store will be able to search products, see product pages, categories and stock, and check your trust score. '
+                    'Off by default. Only has an effect while the WebMCP bridge (setting above) is on. '
+                    . 'Requires the WebMCP bridge to be enabled and Trusteed service support for your store; until then agents\' requests to Trusteed will fail. '
+                    . 'If you turn it on, AI agents that browse your store will be able to search products, see product pages, categories and stock, and check your trust score. '
                     . 'To answer them, the visitor\'s browser connects directly to Trusteed (trusteed.xyz): Trusteed receives the visitor\'s IP address and browser, your store address and what the agent searches for. '
                     . 'No cookies, cart data or visitor account data are sent. The answers only contain your public catalog and your public score.'
                 ),
@@ -1333,10 +1357,11 @@ class Trusteed extends Module
             'TRUSTEED_CEL_MERCHANT_ID'       => Configuration::get('TRUSTEED_CEL_MERCHANT_ID'),
             'TRUSTEED_EMBED_S2S_SECRET'   => '', // never echo the secret back to the browser
             'TRUSTEED_AGENT_DISCOVERY_ENABLED' => Configuration::get('TRUSTEED_AGENT_DISCOVERY_ENABLED') === '1' ? 1 : 0,
+            'TRUSTEED_WEBMCP_BRIDGE_ENABLED'   => Configuration::get('TRUSTEED_WEBMCP_BRIDGE_ENABLED') === '1' ? 1 : 0,
             'TRUSTEED_WEBMCP_NETWORK_TOOLS'    => Configuration::get('TRUSTEED_WEBMCP_NETWORK_TOOLS') === '1' ? 1 : 0,
         ];
 
-        return $helper->generateForm([$fieldsForm, $discovery, $networkTools]);
+        return $helper->generateForm([$fieldsForm, $discovery, $bridge, $networkTools]);
     }
 
     /** Aviso mientras el interruptor está encendido y falta algún requisito. */

@@ -143,4 +143,47 @@ final class BridgeHeaderTest extends TestCase
         // El formulario va con el token del back office (HelperForm), igual que el de descubrimiento.
         self::assertGreaterThanOrEqual(1, substr_count($module, "\$helper->token           = Tools::getAdminTokenLite('AdminModules');"));
     }
+
+    public function testBridgeSwitchIsOffByDefaultSavedStrictlyAndNeverWrittenByUpgrades(): void
+    {
+        $key = BridgeHeader::CONFIG;
+        self::assertSame('0', \Trusteed\Service\AgentSurfaceFlags::DEFAULTS[$key]);
+        self::assertSame('', BridgeHeader::headerHtml(BridgeHeader::isOn(false), true, 'demo-store'));
+        self::assertStringContainsString('<script', BridgeHeader::headerHtml(BridgeHeader::isOn('1'), true, 'demo-store'));
+
+        foreach (['1' => '1', '0' => '0', 'true' => '0', '2' => '0', '' => '0', '1 ' => '0', 'on' => '0'] as $posted => $stored) {
+            \Trusteed\Service\AgentSurfaceFlags::saveBridge((string) $posted);
+            self::assertSame($stored, \Configuration::get($key), var_export($posted, true));
+        }
+        foreach ([null, false, ['1'], 1, true] as $posted) {
+            \Configuration::updateValue($key, '1');
+            \Trusteed\Service\AgentSurfaceFlags::saveBridge($posted);
+            self::assertSame('0', \Configuration::get($key), var_export($posted, true));
+        }
+
+        // Ningún script de upgrade ni otra ruta escribe '1' en esa clave.
+        $root = dirname(__DIR__, 2);
+        foreach (glob($root . '/upgrade/*.php') ?: [] as $file) {
+            self::assertStringNotContainsString($key, (string) file_get_contents($file), basename($file));
+        }
+        \Trusteed\Service\AgentSurfaceFlags::delete();
+        self::assertFalse(\Configuration::get($key));
+    }
+
+    public function testBridgeSwitchIsWiredIntoTheSettingsFormAboveTheNetworkSetting(): void
+    {
+        $module = (string) file_get_contents(dirname(__DIR__, 2) . '/trusteed.php');
+        foreach ([
+            'submitTrusteedBridge',
+            'AgentSurfaceFlags::saveBridge(Tools::getValue(\'TRUSTEED_WEBMCP_BRIDGE_ENABLED\'))',
+            "'name'    => 'TRUSTEED_WEBMCP_BRIDGE_ENABLED'",
+            'Loads the Trusteed WebMCP bridge on your storefront so AI agents that browse your shop can use its tools. Off by default.',
+            'Only has an effect while the WebMCP bridge (setting above) is on.',
+            "Requires the WebMCP bridge to be enabled and Trusteed service support for your store; until then agents\' requests to Trusteed will fail.",
+        ] as $piece) {
+            self::assertStringContainsString($piece, $module, $piece);
+        }
+        self::assertLessThan(strpos($module, '$networkTools = ['), strpos($module, '$bridge = ['));
+        self::assertStringContainsString('[$fieldsForm, $discovery, $bridge, $networkTools]', $module);
+    }
 }
