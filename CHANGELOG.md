@@ -11,6 +11,7 @@ All notable changes to the Trusteed module for PrestaShop are recorded here, new
 
 ### Changed
 
+- Updated the WebMCP bridge the storefront loads to 0.3.6 (version and integrity hash pinned in the module). Without the «Catalog and score for browser agents» setting the bridge makes no new requests and its tools are the same as in 0.3.5. With it on, the bridge also reads your store's manifest at Trusteed and registers the purchase guide tool (`get_purchase_guide`) if the manifest offers it.
 - The module reports to Trusteed (signed capabilities report, daily and when you save these settings) whether this setting is on; Trusteed turns the catalog service on for your store only while it is on and the report is fresh (72 h). The report now also goes out every 24 hours instead of every 7 days, and when you save the WebMCP bridge or this setting; it carries `networkToolsEnabled` and a `sentAt` timestamp inside the signed body. Draft text, pending approval.
 
 ## [2.3.20] - 2026-12-18

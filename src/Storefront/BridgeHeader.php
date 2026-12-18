@@ -23,8 +23,8 @@ final class BridgeHeader
     public const CONFIG    = 'TRUSTEED_WEBMCP_BRIDGE_ENABLED';
     /** Ajuste aparte, apagado por defecto: añade `data-network-tools="true"` al `<script>` (no cambia el JS ni su SRI). */
     public const NETWORK_CONFIG = 'TRUSTEED_WEBMCP_NETWORK_TOOLS';
-    public const VERSION   = '0.3.5';
-    public const INTEGRITY = 'sha384-/zTVb/4hJGz2fBNTnSGwJW+FcQtImF3JezWnRXZXZy2pDEQiut1HmruU+If6J1Na';
+    public const VERSION   = '0.3.6';
+    public const INTEGRITY = 'sha384-nTiOA82juFeoExdF0/DDnSFiaIE9h3c0zN3Uef+yGGQ2Mg3hU2gzHHI+ibzLGPiF';
 
     private const URL = 'https://trusteed.xyz/cdn/webmcp-bridge-prestashop@%1$s/webmcp-bridge-prestashop.iife.min.js';
 

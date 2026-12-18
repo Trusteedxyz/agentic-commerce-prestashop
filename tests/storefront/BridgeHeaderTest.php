@@ -41,10 +41,10 @@ final class BridgeHeaderTest extends TestCase
         $attrs = array_column($pairs, 2, 1);
 
         self::assertSame(
-            'https://trusteed.xyz/cdn/webmcp-bridge-prestashop@0.3.5/webmcp-bridge-prestashop.iife.min.js',
+            'https://trusteed.xyz/cdn/webmcp-bridge-prestashop@0.3.6/webmcp-bridge-prestashop.iife.min.js',
             $attrs['src']
         );
-        self::assertSame('sha384-/zTVb/4hJGz2fBNTnSGwJW+FcQtImF3JezWnRXZXZy2pDEQiut1HmruU+If6J1Na', $attrs['integrity']);
+        self::assertSame('sha384-nTiOA82juFeoExdF0/DDnSFiaIE9h3c0zN3Uef+yGGQ2Mg3hU2gzHHI+ibzLGPiF', $attrs['integrity']);
         self::assertSame('anonymous', $attrs['crossorigin']);
         self::assertSame('demo-store', $attrs['data-store']);
         self::assertSame('prestashop', $attrs['data-platform']);
