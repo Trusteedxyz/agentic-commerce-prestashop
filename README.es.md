@@ -2,15 +2,14 @@
 
 # Trusteed AgenticTools para PrestaShop
 
-Los agentes de IA son un tipo nuevo de comprador online. Con Trusteed, la red que conecta a negocios y agentes, pueden comprar en tu tienda con las condiciones que tú fijes.
+Los agentes de IA empiezan a comprar por las personas. Este módulo te permite decidir qué puede hacer un agente en tu tienda PrestaShop y guarda un registro de lo que hizo.
 
-- Define tus reglas de negocio: a quién dejas comprar, hasta qué importe, qué categorías no quieres ofrecer a los agentes, límites de precio, niveles de stock que te protejan de agentes fraudulentos, y más.
-- Recibe recibos firmados. Cada compra que un agente hace por MCP a través de Trusteed genera un recibo firmado criptográficamente y verificable, en el que cualquier cambio posterior en su contenido se detecta. Registra lo que hizo el agente; por sí solo no es una firma ni un sello de tiempo electrónicos cualificados, así que no sirve como evidencia de disputa lista para un banco o un tribunal.
-- Consulta lo que hacen los agentes: cuánto gastan, qué productos compran y con qué frecuencia.
-- Bloquea a los agentes que parezcan peligrosos o den problemas.
-- Los pagos en divisas digitales mediante el protocolo x402 están en sandbox (solo valor de prueba); no están disponibles para compras reales.
-- Deja que agentes y comercios comercien directamente entre pares (peer-to-peer).
-- Comprueba si los agentes pueden comprar hoy en tu tienda: el panel de preparación para agentes muestra tres vistas independientes (lo que dicen otros, lo que prometes frente a lo que haces y lo que hemos observado) y nunca las fusiona en una sola puntuación.
+- **Tú pones los límites.** Activa las reglas de checkout que encajen con tu tienda: importe máximo de pedido, países, horario comercial, categorías o productos bloqueados, compras que esperan tu aprobación y más.
+- **Tú guardas el registro.** Las compras de agentes completadas por los endpoints MCP de Trusteed pueden generar un recibo firmado de lo que hizo el agente. Lo ves y lo descargas desde tu back office.
+- **Ves quién actúa.** El panel muestra qué agentes interactúan con tu tienda y puedes bloquear o permitir a uno concreto.
+- **Tus demás clientes no quedan en medio.** Si no se puede contactar con Trusteed, un cliente que compra sin agente no se bloquea por ello.
+
+Trusteed no gestiona tu dinero y nunca recibe números de tarjeta: los pagos siguen pasando por tu propio proveedor de pago.
 
 ## Guía en vídeo
 
@@ -38,31 +37,59 @@ Recorrido por el módulo: instalación, conexión de tu tienda y uso de todos lo
 | ------------------------------------------------------------------------ | ------------------------------------------------------ |
 | ![Descarga de comprobante](screenshots/08-my-sales-receipt-download.png) | ![Agent Readiness](screenshots/09-agent-readiness.png) |
 
-Cada compra que un agente hace por MCP a través de Trusteed genera un recibo de confianza firmado, un registro en el que cualquier cambio posterior se detecta, que aparece en **Mis Ventas → Ventas IA**. Haz clic en una fila para ver el detalle: ID del agente, herramienta invocada, hashes de entrada y salida, JWS. También puedes descargar el recibo como ZIP y conservarlo como tu propia evidencia de lo que hizo el agente. El recibo se firma con un JWS Ed25519, así que cualquier cambio posterior en su contenido se puede detectar. No es una firma ni un sello electrónico cualificado: hoy no hay detrás ningún certificado emitido por un QTSP ni un sello de tiempo cualificado, por lo que por sí solo no tiene presunción de validez legal. Las demás vías de compra (ACP REST, WebMCP, pago en navegador) se miden por separado. La cobertura medida se publica en /status y /api/v1/health (`trust_receipt_coverage`).
+Las compras de agentes completadas por los endpoints MCP de Trusteed pueden generar un recibo de confianza firmado, un registro en el que cualquier cambio posterior se detecta, que aparece en **Mis Ventas → Ventas IA**. Haz clic en una fila para ver el detalle: ID del agente, herramienta llamada, hashes de entrada y salida, JWS. También puedes descargar el recibo como ZIP y guardarlo como tu propio registro de lo que hizo el agente. El recibo está firmado con un JWS Ed25519, así que cualquier cambio posterior en su contenido puede detectarse. No es una firma ni un sello electrónicos cualificados: hoy no hay detrás un certificado emitido por un QTSP ni un sello de tiempo cualificado, así que por sí solo no goza de presunción de validez legal. Otras vías de compra (ACP REST, WebMCP, pago en navegador) se miden aparte. La cobertura se mide y se publica en [https://trusteed.xyz/status](https://trusteed.xyz/status) y [https://api.trusteed.xyz/api/v1/health](https://api.trusteed.xyz/api/v1/health) (`trust_receipt_coverage`).
 
 ## Funcionalidades
 
-Trusteed AgenticTools reúne Trust Center, Merchant Center, herramientas agénticas MCP y enforcement de checkout en un único módulo de PrestaShop.
+Trusteed AgenticTools reúne reglas de checkout, gestión de agentes, recibos firmados y herramientas opcionales para agentes en un único módulo de PrestaShop.
 
-- Trust Center: recibos de confianza firmados, claves de firma, registro de auditoría, desglose de la puntuación de confianza.
-- Merchant Center: pedidos, métodos de pago, agentes, reglas de checkout, estado de certificación y de NLWeb.
-- 2 herramientas MCP nativas para el add-on PrestaShop MCP Server (marketplace ID 96617): `trusteed_sign_trust_receipt` y `trusteed_verify_agent_signature`. Los agentes (Claude Desktop y otros) pueden firmar recibos y verificar firmas de agente directamente desde PrestaShop. El módulo incluye además herramientas de despacho de pago para ACP, AP2 y x402, pero no se ofrecen como disponibles: ACP y x402 están en sandbox (solo valor de prueba) y AP2 está planificado.
-- Enforcement de checkout: las reglas del comercio (importe máximo, países bloqueados, horario comercial y más) se aplican en cada checkout, con o sin agente.
-- Evaluador offline de respaldo: aplica las mismas reglas universales en local cuando la API remota de reglas no está disponible, en lugar de un permitir/bloquear genérico por defecto.
-- Auto-registro self-serve: registro de la tienda en Trusteed con un clic. También puedes pegar las credenciales a mano.
-- Comportamiento configurable ante caídas: cuando la API de reglas no responde y no hay una copia local reciente, el módulo viene en modo `balanced`. Deja pasar el checkout y registra esa decisión. Pon `TRUSTEED_CEL_FALLBACK_MODE` en `strict` si prefieres que lo bloquee.
+### Disponible en cuanto conectas tu tienda
+
+- **Panel en el back office**: Inicio, Mis ventas (pedidos y recibos firmados, descargables en ZIP), Agentes (bloquear o permitir a un agente concreto), Mis reglas, Métodos de pago, Confianza (puntuación de confianza, claves de firma, registro de auditoría) y Ajustes.
+- **Auto-registro self-serve**: un clic conecta tu tienda con Trusteed y rellena el Merchant ID, la clave servidor-a-servidor, el Installation ID y la clave de firma. Si la dirección de tu tienda ya estaba registrada, el módulo demuestra por sí solo que controlas el dominio, con un fichero de un solo uso. También puedes pegar tus credenciales a mano.
+- **Eventos de pedido para tu registro**: los envíos, las entregas y los reembolsos se envían firmados a Trusteed.
+- **Válvula de seguridad offline**: cuando Trusteed no responde, el módulo aplica en local tus reglas universales (importe máximo de pedido, países bloqueados, horario comercial, direcciones de apartado de correos, tope de tarjetas regalo) a partir de la última copia firmada de tus reglas.
+- **Avisos, no bloqueos**: el panel te avisa si el add-on oficial PrestaShop MCP Server funciona sin autenticación o si se escribe un pedido por el Webservice sin pasar por Trusteed.
+
+### Reglas de checkout (apagadas hasta que las enciendas)
+
+| Ajuste | Qué hace | Por defecto |
+| --- | --- | --- |
+| **Protect my checkout** (Proteger mi checkout) | Aplica tus reglas en el checkout. Las reglas para agentes se aplican a agentes; las marcadas para todos o para personas se aplican también a tus demás clientes. Requiere que la tienda esté conectada. | Apagado |
+| **Requerir tu aprobación para checkouts de agente** (regla en Mis reglas) | Una compra de agente queda retenida hasta que la apruebas. La encuentras en Mis ventas → Por aprobar. | Apagado |
+| **If Trusteed does not answer** (Si Trusteed no responde) | Solo para checkouts de agentes: *Strict* los bloquea, *Balanced* los deja pasar y lanza una alerta, *Permissive* los deja pasar. A un cliente sin agente nunca se le bloquea porque Trusteed no esté disponible, en ningún modo. En todos los modos, un checkout de agente se retiene si no se pueden cargar tus reglas firmadas o su firma no cuadra. | Balanced |
+| **Signature of browser agents** (Firma de agentes de navegador) | Comprueba la firma (Web Bot Auth, RFC 9421) que puede adjuntar el navegador de un agente. *Observe* solo la comprueba y la registra. *Enforce* además reconoce a un agente verificado y trata una firma falsificada como un agente anónimo. | Observe |
+| **Checkout tools for browser agents** (Herramientas de checkout para agentes de navegador) | Desde la página de pedido, un agente que navega por tu tienda puede leer y actualizar el carrito y pedir que se complete el checkout. Nunca hace el pedido: lo confirma el comprador. Un carrito tratado así cuenta como checkout de agente para tus reglas. | Apagado |
+
+### Descubrimiento y datos que puedes compartir (apagados hasta que los enciendas)
+
+| Ajuste | Qué hace | Por defecto |
+| --- | --- | --- |
+| **Discovery by AI agents** (Descubrimiento por agentes de IA) | Publica `/llms.txt` y los ficheros de descubrimiento bajo `/.well-known/` en tu propio dominio para que los agentes sepan cómo comprar contigo. Requiere URL amigables, que `/.well-known/` llegue a PrestaShop y la tienda conectada. | Apagado |
+| **Let Trusteed read your catalogue** (Dejar que Trusteed lea tu catálogo) | Crea una clave de Webservice de solo lectura (un botón, revocable) para que Trusteed compare lo que se cuenta a los agentes con tu catálogo real (precios, stock, variantes, impuestos). | Nada hasta que pulses el botón |
+| **PayPal** | En Métodos de pago puedes conectar tu propia cuenta de PayPal o enviar a Trusteed la cuenta del módulo PayPal de PrestaShop. Trusteed recibe entonces el Client ID y el Secret de esa app de PayPal. Los pagos van a tu propia cuenta de PayPal. | Apagado hasta que lo conectes |
+| **Returns and withdrawal page** (Página de devoluciones y desistimiento) | Indica a Trusteed la dirección de la página con tu política de devoluciones, junto con la de tus condiciones. | Nada si no eliges página |
+
+### Con acompañamiento (aún sin interruptor en el panel)
+
+Estas funciones quedan apagadas tras instalar o actualizar. Trusteed las enciende contigo durante la puesta en marcha.
+
+- **Cotización real de envío e impuestos para agentes**: Trusteed pregunta a tu tienda, con una petición firmada, cuánto costaría un carrito con envío e impuestos. El carrito y la dirección temporales usados para el cálculo se borran.
+- **Herramientas de compra de solo lectura en tu escaparate**: búsqueda de productos y detalle de producto (WebMCP) en la portada, las categorías y la ficha de producto. Sin escrituras.
+- **Puente WebMCP de Trusteed**: permite que los agentes de navegador sin WebMCP nativo usen esas herramientas. El módulo carga desde `trusteed.xyz` una versión fijada y con comprobación de integridad; mira la nota de las claves de configuración sobre lo que envía.
+
+### Opcional: add-on PrestaShop MCP Server
+
+El panel y la protección del checkout funcionan sin él. Si instalas el add-on oficial (marketplace ID 96617), el módulo añade para los agentes la herramienta `verify_agent_signature`. También se incluye una herramienta de pago x402: está en pruebas (sin dinero real) y apagada por defecto.
 
 ## Compatibilidad
 
-| Componente | Rango declarado                                              | Verificado de verdad contra                                                            |
-| ---------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| PrestaShop | 8.0.0 – 9.99.99 (`ps_versions_compliancy` en `trusteed.php`) | 8.2.0 (todas las capturas de este README; sin E2E automatizado en otras versiones aún) |
-| PHP        | 8.1+                                                         | 8.1, 8.2                                                                               |
+| Componente | Rango declarado                                              | Verificado contra                                |
+| ---------- | ------------------------------------------------------------ | ------------------------------------------------ |
+| PrestaShop | 8.0.0 – 9.99.99 (`ps_versions_compliancy` en `trusteed.php`) | 8.2.0 (todas las capturas de este README)        |
+| PHP        | 8.1+                                                         | 8.1, 8.2                                         |
 
-El rango 8.0.0–9.99.99 es lo que el módulo _declara_ al gestor de módulos de PrestaShop.
-No se ha probado de extremo a extremo fuera de 8.2.0. Todavía no hay CI corriendo PHPUnit
-contra varias versiones de PrestaShop; trata el soporte de 9.x como no verificado hasta que
-exista.
+El rango 8.0.0–9.99.99 es lo que el módulo _declara_ al gestor de módulos de PrestaShop. Las comprobaciones de extremo a extremo hechas hasta ahora se ejecutaron en 8.2.0.
 
 ## Requisitos
 
@@ -105,32 +132,47 @@ Después sube la carpeta `trusteed/` resultante como `.zip` según lo descrito a
 
 1. Inicia sesión en tu **Back Office** de PrestaShop.
 2. Ve a **Módulos → Trusteed AgenticTools → Configurar**.
-3. Haz clic en **Auto-registrar esta tienda** (registro en un clic que rellena automáticamente el Merchant ID y el secreto), o pega manualmente tu **Merchant ID** y **S2S secret** desde [trusteed.xyz/dashboard/settings](https://trusteed.xyz/dashboard/settings).
-4. Guarda. Se validan los valores (endpoint HTTPS, secreto de 64 caracteres hex) y se almacenan. Guardar **no** contacta con Trusteed; solo **Auto-registrar esta tienda** hace una llamada real.
+3. Haz clic en **Auto-registrar esta tienda** (Auto-register this store). Conecta tu tienda con Trusteed y rellena el Merchant ID, el secreto servidor-a-servidor, el Installation ID y la clave de firma. O pega manualmente tu **Store ID in Trusteed** (Merchant ID) y **S2S secret** desde [trusteed.xyz/dashboard/settings](https://trusteed.xyz/dashboard/settings).
+4. Enciende **Protect my checkout** y elige tus reglas en **Mis reglas**.
+5. Guarda. Se validan los valores (endpoint HTTPS, secreto de 64 caracteres hex) y se almacenan. Guardar **no** contacta con Trusteed; sí lo hacen **Auto-registrar esta tienda** y los demás botones de la página de ajustes.
+
+Al actualizar, sube el nuevo zip y pulsa **Actualizar** en el gestor de módulos.
 
 ### Claves de configuración
 
-| Clave                          | Por defecto                | Propósito                                                                                                                                                                           |
-| ------------------------------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `TRUSTEED_API_BASE`            | `https://api.trusteed.xyz` | Endpoint del backend de Trusteed                                                                                                                                                    |
-| `TRUSTEED_CEL_MERCHANT_ID`     | _(vacío)_                  | Merchant ID emitido por Trusteed                                                                                                                                                    |
-| `TRUSTEED_EMBED_S2S_SECRET`    | _(vacío)_                  | Secreto servidor-a-servidor para la API de embed/enforcement                                                                                                                        |
-| `TRUSTEED_BOOTSTRAP_TOKEN`     | _(vacío)_                  | Token embed-bootstrap heredado (reemplazado por el auto-registro)                                                                                                                   |
-| `TRUSTEED_CEL_ENABLED`         | `0`                        | Interruptor general del enforcement de checkout. Mientras valga `0`, no se evalúa ninguna regla en ningún checkout                                                                  |
-| `TRUSTEED_CEL_INSTALLATION_ID` | _(vacío)_                  | ID de instalación para la copia firmada de reglas                                                                                                                                   |
-| `TRUSTEED_CEL_HMAC_SECRET`     | _(vacío)_                  | Secreto HMAC para las llamadas de copia de reglas y de evaluación                                                                                                                   |
-| `TRUSTEED_CEL_FALLBACK_MODE`   | `balanced`                 | Comportamiento cuando la API de reglas no responde y no hay copia local: `balanced` y `permissive` dejan pasar el checkout y registran el permitir-por-defecto, `strict` lo bloquea |
+| Clave | Por defecto | Propósito |
+| --- | --- | --- |
+| `TRUSTEED_API_BASE` | `https://api.trusteed.xyz` | Endpoint del backend de Trusteed |
+| `TRUSTEED_CEL_MERCHANT_ID` | _(vacío)_ | Merchant ID emitido por Trusteed |
+| `TRUSTEED_EMBED_S2S_SECRET` | _(vacío)_ | Secreto servidor-a-servidor para la API de embed/enforcement |
+| `TRUSTEED_BOOTSTRAP_TOKEN` | _(vacío)_ | Token embed-bootstrap heredado (reemplazado por el auto-registro) |
+| `TRUSTEED_CEL_ENABLED` | `0` | Interruptor general del enforcement de checkout («Protect my checkout»). Mientras valga `0`, no se evalúa ninguna regla en ningún checkout |
+| `TRUSTEED_CEL_INSTALLATION_ID` | _(vacío)_ | ID de instalación para la copia firmada de reglas |
+| `TRUSTEED_CEL_HMAC_SECRET` | _(vacío)_ | Secreto HMAC para las llamadas de copia de reglas y de evaluación |
+| `TRUSTEED_CEL_FALLBACK_MODE` | `balanced` | Qué pasa con un checkout de AGENTE cuando Trusteed no responde pero existe una copia verificada de tus reglas: `strict` lo bloquea, `balanced` lo deja pasar y te avisa, `permissive` lo deja pasar. A un cliente sin agente nunca se le bloquea por una caída |
 
 Añadidos en la 2.3.18, todos apagados por defecto:
 
-| Clave                              | Por defecto | Propósito                                                                                                                   |
-| ---------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `TRUSTEED_AGENT_QUOTE_ENABLED`     | `0`         | Cotización de envío firmada para agentes                                                                                    |
-| `TRUSTEED_AGENT_DISCOVERY_ENABLED` | `0`         | Documentos de descubrimiento y `/llms.txt` en tu dominio (requiere URL amigables y que `/.well-known/` llegue a PrestaShop) |
-| `TRUSTEED_WEBMCP_STOREFRONT_TOOLS` | `0`         | Herramientas WebMCP de solo lectura en la portada, las categorías y la ficha de producto                                                    |
-| `TRUSTEED_STORE_SLUG`              | —           | Nombre corto de la tienda; lo rellena Trusteed                                                                              |
+| Clave | Por defecto | Propósito |
+| --- | --- | --- |
+| `TRUSTEED_AGENT_QUOTE_ENABLED` | `0` | Cotización de envío firmada para agentes (responde 404 mientras está apagada) |
+| `TRUSTEED_AGENT_DISCOVERY_ENABLED` | `0` | Documentos de descubrimiento y `/llms.txt` en tu dominio (requiere URL amigables y que `/.well-known/` llegue a PrestaShop) |
+| `TRUSTEED_WEBMCP_STOREFRONT_TOOLS` | `0` | Herramientas WebMCP de solo lectura en la portada, las categorías y la ficha de producto |
+| `TRUSTEED_STORE_SLUG` | — | Nombre corto de la tienda; lo rellena Trusteed |
 
-Añadido en la 2.3.19, apagado por defecto: `TRUSTEED_WEBMCP_BRIDGE_ENABLED` (`0`). Con `1`, el escaparate carga desde `trusteed.xyz` el puente WebMCP de Trusteed (versión 0.3.5, con su hash de integridad fijado): los navegadores de los visitantes piden ese script externo, que envía eventos de uso (nombre de la herramienta, modo de registro, versión del puente, tiempo o código de error, user agent y nombre corto de la tienda; sin cuenta, carrito ni contenido de la página) a `trusteed.xyz`, salvo que el navegador envíe Do Not Track o Global Privacy Control. No hay un interruptor aparte para esa telemetría. Para encenderlo, pon `1` en la tabla `configuration` y vacía la caché; en esta versión no hay interruptor en la página de ajustes del módulo.
+Otros ajustes:
+
+| Clave | Por defecto | Propósito |
+| --- | --- | --- |
+| `TRUSTEED_WEBMCP_CHECKOUT_TOOLS` | `off` | Herramientas de checkout para agentes de navegador (`off` u `on`) |
+| `TRUSTEED_BROWSER_SIGNATURE_MODE` | `observe` | Firma de agentes de navegador: `off`, `observe` o `enforce` |
+| `TRUSTEED_UCP_WELLKNOWN_ENABLED` | `0` | Interruptor antiguo que publica solo `/.well-known/ucp` |
+| `TRUSTEED_POLICY_RETURNS_CMS_ID` | _(vacío)_ | Página que elegiste como política de devoluciones y desistimiento |
+| `TRUSTEED_PAYPAL_SYNC_ENABLED` | _(vacío)_ | Se activa al conectar con Trusteed la cuenta del módulo PayPal de PrestaShop |
+| `TRUSTEED_TOOL_VERIFY_SIG` | on | Herramienta `verify_agent_signature` (solo con el add-on MCP Server) |
+| `TRUSTEED_TOOL_PAY_X402` | off | Herramienta de pago x402, en pruebas (sin dinero real) |
+
+Añadido en la 2.3.19, apagado por defecto: `TRUSTEED_WEBMCP_BRIDGE_ENABLED` (`0`). Con `1` y la tienda conectada, el escaparate carga desde `trusteed.xyz` el puente WebMCP de Trusteed (versión 0.3.5, con su hash de integridad fijado): los navegadores de los visitantes piden ese script externo, que envía eventos de uso (nombre de la herramienta, modo de registro, versión del puente, tiempo o código de error, user agent y nombre corto de la tienda; sin cuenta, carrito ni contenido de la página) a `trusteed.xyz`, salvo que el navegador envíe Do Not Track o Global Privacy Control. Como en cualquier petición, `trusteed.xyz` recibe la dirección IP del visitante. No hay un interruptor aparte para esa telemetría. Para encenderlo, pon `1` en la tabla `configuration` y vacía la caché; en esta versión no hay interruptor en la página de ajustes del módulo.
 
 El enforcement permanece completamente inerte hasta que `TRUSTEED_CEL_ENABLED` valga `1` **y** estén puestas las tres claves `TRUSTEED_CEL_MERCHANT_ID`, `TRUSTEED_CEL_INSTALLATION_ID` y `TRUSTEED_CEL_HMAC_SECRET`. Si falta cualquiera de ellas, el módulo deja pasar todos los checkouts sin evaluar una sola regla.
 
@@ -140,7 +182,7 @@ Tras la instalación aparece un menú **Trusteed** en la barra lateral del Back 
 
 | Página                       | Descripción                                                                       |
 | ---------------------------- | --------------------------------------------------------------------------------- |
-| Inicio                       | Resumen de reputación y ventas recientes                                          |
+| Inicio                       | Resumen de reputación y actividad reciente                                          |
 | Mis ventas                   | Lista de pedidos y recibos de confianza IA                                        |
 | Agentes                      | Identidades de agentes conectados                                                 |
 | Mis reglas                   | Reglas de enforcement de checkout                                                 |
@@ -153,67 +195,27 @@ Tras la instalación aparece un menú **Trusteed** en la barra lateral del Back 
 
 ## Preguntas frecuentes
 
-**¿Qué datos se envían?** Solo lo que requieren las reglas de enforcement y los recibos de confianza: importes de pedido, país e identidad del agente. Ningún dato de tarjeta de pago pasa por Trusteed. Toda la comunicación usa HTTPS.
+**¿Qué datos se envían?** Solo lo que requieren el registro, las reglas y los recibos. Al registrarte: la URL de tu tienda, su nombre, el email del administrador y las versiones de PrestaShop y del módulo. En el checkout, con la protección encendida: los productos del carrito (ID, precios, cantidades, categorías), importes, códigos de descuento, método de pago, país e información sobre el agente. Eventos de pedido (enviado, entregado, reembolsado: referencia del pedido, importe, moneda, fechas). Pagos fallidos y códigos de descuento rechazados (el código y el motivo). Cada 7 días y al cambiar la versión del módulo: la versión del módulo y qué señales de carrito puede aportar tu tienda. Solo si los enciendes: tu catálogo (clave de solo lectura), las direcciones de tus páginas de condiciones y las credenciales de tu app de PayPal. Ningún dato de tarjeta de pago pasa por Trusteed. Toda la comunicación usa HTTPS.
 
-**¿Qué agentes son compatibles?** Cualquier agente conectado a través del add-on PrestaShop MCP Server (marketplace ID 96617), incluidos Claude Desktop y otros clientes compatibles con MCP.
+**¿Qué agentes son compatibles?** Los agentes llegan a tu tienda por los endpoints MCP de Trusteed y, si los enciendes, por las herramientas WebMCP de tu escaparate. El add-on PrestaShop MCP Server (marketplace ID 96617) es opcional: solo añade la herramienta extra `verify_agent_signature`.
 
-**¿Ralentiza mi tienda?** No. El enforcement de checkout se ejecuta de forma síncrona solo en la validación del pedido, con un respaldo local offline cuando la API remota no está disponible.
+**¿Cuándo contacta el módulo con Trusteed?** Al guardar un carrito, al validar un pedido, cuando un pedido se envía, se entrega o se reembolsa, cuando falla un pago o se rechaza un código de descuento, cuando una petición trae cabeceras de firma de agente (con un tope de 1,5 segundos), cuando pulsas un botón de la página de ajustes y para el aviso periódico descrito arriba. Si Trusteed no responde, se aplica el respaldo local descrito en Funcionalidades.
+
+**¿Qué pasa si lo desinstalo?** El módulo borra la clave de Webservice de solo lectura que creó y pide a Trusteed que la olvide, avisa a Trusteed de la desinstalación y elimina sus ajustes de conexión.
 
 ## El panel de preparación agéntica
 
-**¿Me encuentran los agentes?** es una página de tu panel de administración.
-Responde a una sola pregunta: cuando un agente de compra con IA visita tu
-tienda, ¿encuentra lo que tú crees que encuentra?
+**¿Pueden comprar aquí los agentes de IA?** es una página de tu panel de administración. Responde a una sola pregunta: cuando un agente de compra con IA visita tu tienda, ¿encuentra lo que crees que encuentra?
 
-La página nunca enseña una nota única. Tiene tres columnas y no las promedia,
-porque responden a preguntas distintas y pueden contradecirse entre sí:
+La página nunca muestra una única puntuación. Tiene tres vistas y jamás las promedia, porque responden a preguntas distintas y pueden contradecirse:
 
-| Columna                                      | Qué es                                                                                                                                                                              |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Lo que dice un tercero**                   | El veredicto de un escáner externo, citado tal cual. Nunca lo convertimos a una escala nuestra, porque reescalar la nota de otro sería corregir nuestro propio examen             |
-| **¿Coincide lo que dices con lo que haces?** | 16 comprobaciones que contrastan lo que tu tienda **anuncia** con lo que **responde de verdad**. Ningún escáner externo puede hacer esta parte, porque necesita tus credenciales |
-| **Lo que hemos visto pasar**                 | Tráfico agéntico real en la ventana elegida: qué agentes llegaron, qué herramientas usaron, hasta dónde llegaron y dónde fallaron                                                   |
+| Vista | Qué es |
+| --- | --- |
+| **Lo que dicen otros** | El análisis de herramientas independientes como Cloudflare o isagentready.com, tal como lo publican, con su fecha y un enlace a la fuente. Nunca lo convertimos a una escala nuestra |
+| **Lo que afirma tu tienda** | Cada promesa que haces a un agente, comparada con lo que tu tienda responde de verdad. Lo que no se pudo verificar se marca como tal y no cuenta como aprobado |
+| **Lo que hemos observado** | Tráfico real de agentes en la ventana elegida: qué agentes llegaron, qué herramientas usaron y dónde fallaron |
 
-Si una comprobación no se ha podido hacer, la página la marca como **sin
-comprobar** y da el motivo. Nunca se descarta ni cuenta como aprobada. «No hemos
-podido mirar» y «hemos mirado y está bien» son respuestas distintas, y la página
-te dice cuál estás leyendo.
-
-### Qué mira cada comprobación
-
-| Comprobación | Qué detecta                                                          |
-| ------------ | -------------------------------------------------------------------- |
-| C1           | Anuncias herramientas que tu tienda no sirve                         |
-| C2           | Anuncias un protocolo de compra cuyo endpoint no responde            |
-| C3           | El precio del catálogo no es el que se cobra                         |
-| C4           | Se anuncia disponible lo que no lo está                              |
-| C5           | Tu política de devoluciones dice cosas distintas según dónde se mire |
-| C6           | Anuncias como disponible algo que está apagado                       |
-| C7           | Reglas activadas que no pueden actuar por falta de datos             |
-| C8           | Tus reglas observan pero no bloquean                                 |
-| C9           | La forma de identificarse que anuncias no funciona                   |
-| C10          | Un agente puede comprar cualquier importe sin tu confirmación        |
-| C11          | El punto de venta usa reglas caducadas                               |
-| C12          | Operaciones sin comprobante firmado                                  |
-| C13          | Direcciones anunciadas que no funcionan                              |
-| C14          | Los agentes ven datos desfasados de tu tienda                        |
-| C15          | Credenciales de identidad a punto de caducar                         |
-| C16          | El plazo de entrega que prometes no es el que cumples                |
-
-Algunas comprobaciones necesitan algo más que tu configuración para ejecutarse, y
-la página lo dice en vez de dejar un hueco:
-
-- Necesita tu tienda conectada (C3, C4, C5, C14). Comparan contra tu catálogo
-  real, y sin credenciales no hay con qué comparar.
-- Necesita pedidos entregados (C16). Compara lo que prometes con lo que has
-  cumplido, y eso exige historial.
-- Esta vez no había nada que comparar. C12, por ejemplo, no tiene nada que mirar
-  hasta que un agente completa una compra. Eso no es un suspenso.
-
-Las comprobaciones se ejecutan una vez al día y la página enseña cada resultado
-con su fecha, para que el veredicto de ayer se vea como el de ayer. Presentar
-como actual un «todo bien» guardado sería justo el autoengaño que esta página
-existe para cazar.
+Si algo no se pudo comprobar, la página lo dice y da el motivo. Nunca se omite ni cuenta como aprobado. Las comprobaciones se ejecutan una vez al día y la página muestra cada resultado con su fecha, así que el veredicto de ayer se ve como el de ayer.
 
 ## Historial de cambios
 
@@ -261,8 +263,8 @@ Historial completo de cambios: [CHANGELOG.md](CHANGELOG.md).
 
 ## Soporte
 
-- Email de soporte: support@trusteed.xyz
 - Issues en GitHub: [github.com/Trusteedxyz/agentic-commerce-prestashop/issues](https://github.com/Trusteedxyz/agentic-commerce-prestashop/issues)
+- Más información en [trusteed.xyz](https://trusteed.xyz)
 
 ## Licencia
 
