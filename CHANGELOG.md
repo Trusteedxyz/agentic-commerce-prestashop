@@ -6,7 +6,8 @@ All notable changes to the Trusteed module for PrestaShop are recorded here, new
 
 ### Added
 
-- Optional setting «Catalog and score for browser agents» (`TRUSTEED_WEBMCP_NETWORK_TOOLS`), off by default and with no upgrade step: stores that already have the module stay off. Only when it is on, and the WebMCP bridge is loaded, the bridge script gets `data-network-tools="true"`. The script, its version and its integrity hash do not change. When on, the visitor's browser connects to Trusteed (trusteed.xyz) to answer browser agents; the setting's help text says what is sent (draft, pending approval).
+- New «WebMCP bridge» switch in the module settings page for `TRUSTEED_WEBMCP_BRIDGE_ENABLED` (off by default, no upgrade step; before, it could only be turned on in the `configuration` table). Draft help text, pending approval.
+- Optional setting «Catalog and score for browser agents» (`TRUSTEED_WEBMCP_NETWORK_TOOLS`), off by default and with no upgrade step: stores that already have the module stay off. Only has an effect while the WebMCP bridge is on, and requires Trusteed service support for your store (until then agents' requests to Trusteed will fail). Only when it is on, and the WebMCP bridge is loaded, the bridge script gets `data-network-tools="true"`. The script, its version and its integrity hash do not change. When on, the visitor's browser connects to Trusteed (trusteed.xyz) to answer browser agents; the setting's help text says what is sent (draft, pending approval).
 
 ## [2.3.20] - 2026-12-18
 
