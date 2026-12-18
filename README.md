@@ -88,10 +88,10 @@ The panel and the checkout protection work without it. If you install the offici
 
 | Component  | Declared range                                               | Verified against                                      |
 | ---------- | ------------------------------------------------------------ | ----------------------------------------------------- |
-| PrestaShop | 8.0.0 – 9.99.99 (`ps_versions_compliancy` in `trusteed.php`) | 8.2.0 (all screenshots in this README)                |
+| PrestaShop | 8.0.0 – 9.99.99 (`ps_versions_compliancy` in `trusteed.php`) | 8.2.0 (end to end; all screenshots in this README) and 9.2.2 (2026-12-18: install, activation, hooks, step-by-step checkout and the outage mode; not yet the agent approval flow) |
 | PHP        | 8.1+                                                         | 8.1, 8.2                                              |
 
-The 8.0.0–9.99.99 range is what the module _declares_ to PrestaShop's module manager. End-to-end checks so far were run on 8.2.0.
+The 8.0.0–9.99.99 range is what the module _declares_ to PrestaShop's module manager. End-to-end checks so far were run on 8.2.0; on 9.2.2 the module installs and activates on a clean shop and the checkout completes with the module active (tested 2026-12-18).
 
 ## Requirements
 
