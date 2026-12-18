@@ -16,6 +16,8 @@ final class AgentSurfaceFlags
         'TRUSTEED_AGENT_DISCOVERY_ENABLED' => '0',
         'TRUSTEED_WEBMCP_STOREFRONT_TOOLS' => '0',
         'TRUSTEED_WEBMCP_BRIDGE_ENABLED'   => '0',
+        // 2.3.21: sin script de upgrade; ausente se lee como apagado.
+        'TRUSTEED_WEBMCP_NETWORK_TOOLS'    => '0',
     ];
 
     /** Sólo crea lo que falta: reinstalar o actualizar no pisa lo que el comercio encendió. */
@@ -32,6 +34,12 @@ final class AgentSurfaceFlags
     public static function saveDiscovery($posted): void
     {
         \Configuration::updateValue('TRUSTEED_AGENT_DISCOVERY_ENABLED', $posted === '1' ? '1' : '0');
+    }
+
+    /** Interruptor «Catálogo y puntuación para agentes de navegador»: sólo el `'1'` exacto enciende. @param mixed $posted */
+    public static function saveNetworkTools($posted): void
+    {
+        \Configuration::updateValue('TRUSTEED_WEBMCP_NETWORK_TOOLS', $posted === '1' ? '1' : '0');
     }
 
     /** Desinstalación: los ajustes y el slug que dejó el reporte de capacidades. */

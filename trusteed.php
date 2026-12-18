@@ -666,7 +666,8 @@ class Trusteed extends Module
         ) . \Trusteed\Storefront\BridgeHeader::headerHtml(
             $bridgeOn,
             $controller instanceof \FrontController,
-            (string) Configuration::get('TRUSTEED_STORE_SLUG')
+            (string) Configuration::get('TRUSTEED_STORE_SLUG'),
+            \Trusteed\Storefront\BridgeHeader::isOn(Configuration::get(\Trusteed\Storefront\BridgeHeader::NETWORK_CONFIG))
         ) . \Trusteed\Storefront\ReadToolsHeader::headerHtml(
             Configuration::get('TRUSTEED_WEBMCP_STOREFRONT_TOOLS') === '1',
             $phpSelf,
@@ -913,6 +914,10 @@ class Trusteed extends Module
 
         if (Tools::isSubmit('submitTrusteedDiscovery')) {
             \Trusteed\Service\AgentSurfaceFlags::saveDiscovery(Tools::getValue('TRUSTEED_AGENT_DISCOVERY_ENABLED'));
+            $output .= $this->displayConfirmation($this->l('Settings saved.'));
+        }
+        if (Tools::isSubmit('submitTrusteedNetworkTools')) {
+            \Trusteed\Service\AgentSurfaceFlags::saveNetworkTools(Tools::getValue('TRUSTEED_WEBMCP_NETWORK_TOOLS'));
             $output .= $this->displayConfirmation($this->l('Settings saved.'));
         }
         $output .= $this->discoveryWarning();
@@ -1294,6 +1299,28 @@ class Trusteed extends Module
             ],
         ];
 
+        $networkTools = [
+            'form' => [
+                'legend' => ['title' => $this->l('Catalog and score for browser agents')],
+                'description' => $this->l(
+                    'Off by default. If you turn it on, AI agents that browse your store will be able to search products, see product pages, categories and stock, and check your trust score. '
+                    . 'To answer them, the visitor\'s browser connects directly to Trusteed (trusteed.xyz): Trusteed receives the visitor\'s IP address and browser, your store address and what the agent searches for. '
+                    . 'No cookies, cart data or visitor account data are sent. The answers only contain your public catalog and your public score.'
+                ),
+                'input' => [[
+                    'type'    => 'switch',
+                    'label'   => $this->l('Catalog and score for browser agents'),
+                    'name'    => 'TRUSTEED_WEBMCP_NETWORK_TOOLS',
+                    'is_bool' => true,
+                    'values'  => [
+                        ['id' => 'trusteed_network_tools_on', 'value' => 1, 'label' => $this->l('On')],
+                        ['id' => 'trusteed_network_tools_off', 'value' => 0, 'label' => $this->l('Off')],
+                    ],
+                ]],
+                'submit' => ['title' => $this->l('Save browser agents setting'), 'name' => 'submitTrusteedNetworkTools'],
+            ],
+        ];
+
         $helper = new HelperForm();
         $helper->module          = $this;
         $helper->name_controller = $this->name;
@@ -1306,9 +1333,10 @@ class Trusteed extends Module
             'TRUSTEED_CEL_MERCHANT_ID'       => Configuration::get('TRUSTEED_CEL_MERCHANT_ID'),
             'TRUSTEED_EMBED_S2S_SECRET'   => '', // never echo the secret back to the browser
             'TRUSTEED_AGENT_DISCOVERY_ENABLED' => Configuration::get('TRUSTEED_AGENT_DISCOVERY_ENABLED') === '1' ? 1 : 0,
+            'TRUSTEED_WEBMCP_NETWORK_TOOLS'    => Configuration::get('TRUSTEED_WEBMCP_NETWORK_TOOLS') === '1' ? 1 : 0,
         ];
 
-        return $helper->generateForm([$fieldsForm, $discovery]);
+        return $helper->generateForm([$fieldsForm, $discovery, $networkTools]);
     }
 
     /** Aviso mientras el interruptor está encendido y falta algún requisito. */

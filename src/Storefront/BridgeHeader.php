@@ -21,6 +21,8 @@ if (!defined('_PS_VERSION_')) {
 final class BridgeHeader
 {
     public const CONFIG    = 'TRUSTEED_WEBMCP_BRIDGE_ENABLED';
+    /** Ajuste aparte, apagado por defecto: añade `data-network-tools="true"` al `<script>` (no cambia el JS ni su SRI). */
+    public const NETWORK_CONFIG = 'TRUSTEED_WEBMCP_NETWORK_TOOLS';
     public const VERSION   = '0.3.5';
     public const INTEGRITY = 'sha384-/zTVb/4hJGz2fBNTnSGwJW+FcQtImF3JezWnRXZXZy2pDEQiut1HmruU+If6J1Na';
 
@@ -32,7 +34,7 @@ final class BridgeHeader
         return $value === '1';
     }
 
-    public static function headerHtml(bool $on, bool $isFront, string $slug): string
+    public static function headerHtml(bool $on, bool $isFront, string $slug, bool $network = false): string
     {
         if (!$on || !$isFront || !WellKnownMirror::isSlug($slug)) {
             return '';
@@ -41,6 +43,6 @@ final class BridgeHeader
         return '<script src="' . htmlspecialchars(sprintf(self::URL, self::VERSION), ENT_QUOTES, 'UTF-8') . '"'
             . ' integrity="' . self::INTEGRITY . '" crossorigin="anonymous"'
             . ' data-store="' . htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') . '"'
-            . ' data-platform="prestashop" defer></script>';
+            . ' data-platform="prestashop"' . ($network ? ' data-network-tools="true"' : '') . ' defer></script>';
     }
 }

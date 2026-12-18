@@ -73,4 +73,74 @@ final class BridgeHeaderTest extends TestCase
             self::assertStringContainsString($piece, $module, $piece);
         }
     }
+
+    public function testNetworkToolsAttributeIsAbsentByDefault(): void
+    {
+        $html = BridgeHeader::headerHtml(true, true, 'demo-store');
+        self::assertStringNotContainsString('data-network-tools', $html);
+        self::assertSame($html, BridgeHeader::headerHtml(true, true, 'demo-store', false));
+    }
+
+    public function testNetworkToolsAttributeIsExactlyTrueAndOnlyOnceAndDoesNotTouchTheRest(): void
+    {
+        $off = BridgeHeader::headerHtml(true, true, 'demo-store');
+        $on  = BridgeHeader::headerHtml(true, true, 'demo-store', true);
+
+        self::assertSame(1, substr_count($on, 'data-network-tools'));
+        self::assertSame(1, substr_count($on, ' data-network-tools="true"'));
+        // El atributo es lo único que cambia: src, integrity (SRI), crossorigin, store y platform quedan igual.
+        self::assertSame($off, str_replace(' data-network-tools="true"', '', $on));
+        self::assertStringContainsString('integrity="' . BridgeHeader::INTEGRITY . '"', $on);
+    }
+
+    public function testNetworkToolsNeverEmitsWithoutTheBridge(): void
+    {
+        self::assertSame('', BridgeHeader::headerHtml(false, true, 'demo-store', true));
+        self::assertSame('', BridgeHeader::headerHtml(true, false, 'demo-store', true));
+        self::assertSame('', BridgeHeader::headerHtml(true, true, 'Bad Slug', true));
+    }
+
+    public function testNetworkToolsConfigIsOnlyTheStrictStringOne(): void
+    {
+        self::assertSame('TRUSTEED_WEBMCP_NETWORK_TOOLS', BridgeHeader::NETWORK_CONFIG);
+        self::assertTrue(BridgeHeader::isOn('1'));
+        foreach ([false, null, '', '0', 'true', 'on', '2', '1 ', ' 1', 1, true] as $value) {
+            self::assertFalse(BridgeHeader::isOn($value), var_export($value, true));
+        }
+    }
+
+    public function testNetworkToolsIsOffByDefaultSavedStrictlyAndDeletedOnUninstall(): void
+    {
+        $key = BridgeHeader::NETWORK_CONFIG;
+        self::assertSame('0', \Trusteed\Service\AgentSurfaceFlags::DEFAULTS[$key]);
+
+        foreach (['1' => '1', 'true' => '0', '2' => '0', '' => '0', '1 ' => '0', ' 1' => '0', 'on' => '0'] as $posted => $stored) {
+            \Trusteed\Service\AgentSurfaceFlags::saveNetworkTools((string) $posted);
+            self::assertSame($stored, \Configuration::get($key), var_export($posted, true));
+        }
+        foreach ([null, false, ['1'], 1] as $posted) {
+            \Configuration::updateValue($key, '1');
+            \Trusteed\Service\AgentSurfaceFlags::saveNetworkTools($posted);
+            self::assertSame('0', \Configuration::get($key), var_export($posted, true));
+        }
+
+        \Trusteed\Service\AgentSurfaceFlags::delete();
+        self::assertFalse(\Configuration::get($key));
+    }
+
+    public function testNetworkToolsIsWiredIntoDisplayHeaderAndTheSettingsForm(): void
+    {
+        $module = (string) file_get_contents(dirname(__DIR__, 2) . '/trusteed.php');
+        foreach ([
+            'BridgeHeader::isOn(Configuration::get(\\Trusteed\\Storefront\\BridgeHeader::NETWORK_CONFIG))',
+            'submitTrusteedNetworkTools',
+            'AgentSurfaceFlags::saveNetworkTools(Tools::getValue(',
+            "'name'    => 'TRUSTEED_WEBMCP_NETWORK_TOOLS'",
+            'Catalog and score for browser agents',
+        ] as $piece) {
+            self::assertStringContainsString($piece, $module, $piece);
+        }
+        // El formulario va con el token del back office (HelperForm), igual que el de descubrimiento.
+        self::assertGreaterThanOrEqual(1, substr_count($module, "\$helper->token           = Tools::getAdminTokenLite('AdminModules');"));
+    }
 }
