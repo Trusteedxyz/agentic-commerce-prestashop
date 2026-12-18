@@ -2,6 +2,12 @@
 
 All notable changes to the Trusteed module for PrestaShop are recorded here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are release dates; where a version has no GitHub release, the date of its tag or the release that contains it is given instead.
 
+## [Unreleased]
+
+### Added
+
+- Optional setting «Catalog and score for browser agents» (`TRUSTEED_WEBMCP_NETWORK_TOOLS`), off by default and with no upgrade step: stores that already have the module stay off. Only when it is on, and the WebMCP bridge is loaded, the bridge script gets `data-network-tools="true"`. The script, its version and its integrity hash do not change. When on, the visitor's browser connects to Trusteed (trusteed.xyz) to answer browser agents; the setting's help text says what is sent (draft, pending approval).
+
 ## [2.3.20] - 2026-12-18
 
 Texts, plus a test-only switch in the code: nothing changes in how the module behaves in your store, and there are no new settings.
