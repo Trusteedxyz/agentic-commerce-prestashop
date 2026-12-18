@@ -2,6 +2,22 @@
 
 All notable changes to the Trusteed module for PrestaShop are recorded here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are release dates; where a version has no GitHub release, the date of its tag or the release that contains it is given instead.
 
+## [2.3.19] - 2026-12-18
+
+Everything new is switched off by default, and the one new setting has no switch in the module settings page yet (see below).
+
+### Added
+
+- Optional WebMCP bridge on the storefront (`TRUSTEED_WEBMCP_BRIDGE_ENABLED`, `0` by default): when set to `1` and the store is connected to Trusteed, every storefront page loads version 0.3.5 of the Trusteed WebMCP bridge from `trusteed.xyz`, with the script's integrity hash pinned in the module so the browser rejects any other file. Visitors' browsers then request that script from `trusteed.xyz`. The bridge gives browser agents that have no native WebMCP API a `modelContext`, and the read-only tools of the module register there. As loaded by the module, the bridge itself registers only these tools, which run in the visitor's browser: `bridge_session_read` (whether the visitor is logged in, user tier and language), `bridge_cart_sync` (the local cart), `bridge_wishlist_read` (the wishlist), `bridge_preferences_read` (size, colour and language preferences kept in the browser's local storage) and `bridge_dom_highlight` (highlights a product on the page and needs the visitor's interaction). The bridge's network tools (product search, categories, availability, store information) are not enabled by the module. The bridge also sends usage events to `trusteed.xyz` (tool name, registration mode, bridge version, timing or error code, the browser's user agent and your store's short name). They contain no visitor account, cart or page content; like any request, `trusteed.xyz` receives the visitor's IP address. Not sent when the browser sends Do Not Track or Global Privacy Control; there is no separate switch. To turn it on, set `TRUSTEED_WEBMCP_BRIDGE_ENABLED` to `1` in the `configuration` table (the `ps_configuration` table with the default prefix) and clear the cache: this version has no switch for it in the module settings page. While it is off, the storefront loads nothing from `trusteed.xyz`.
+
+### Changed
+
+- The read-only WebMCP tools (`TRUSTEED_WEBMCP_STOREFRONT_TOOLS`) also run on category pages, where they offer product search; until now they ran only on the home and product pages.
+- The WebMCP tool scripts bundled with the module (checkout and read-only) now register their tools in `window.toolManager` when the browser exposes it, and in `modelContext` otherwise. When a tool script is already switched on in your store, this applies to it whether or not the bridge is on. The read-only script can also wait a few seconds for the bridge to be ready.
+- The `/llms.txt` that the module serves on your domain (only with `TRUSTEED_AGENT_DISCOVERY_ENABLED` on) now describes the steps agents follow to buy: that guest purchases depend on the store, that stores which do not accept them need an OAuth 2.1 client-credentials token registered in advance, that the preview says whether the total is final, how to offer payment options and the approval link to the buyer, and that a preview is a quote and not an order.
+
+After updating the module, use Upgrade in the PrestaShop admin. The upgrade has no database step: with the new setting absent, the bridge stays off.
+
 ## [2.3.18] - 2026-12-14
 
 Everything new is switched off by default: updating changes nothing in your store until a setting is turned on.

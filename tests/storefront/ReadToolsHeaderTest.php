@@ -23,9 +23,21 @@ final class ReadToolsHeaderTest extends TestCase
     public function testNothingWhenOffOrOnOtherPages(): void
     {
         self::assertSame('', ReadToolsHeader::headerHtml(false, 'index', 0, self::ENDPOINT, '/x.js'));
-        foreach (['order', 'cms', 'category', ''] as $page) {
+        foreach (['order', 'cms', ''] as $page) {
             self::assertSame('', ReadToolsHeader::headerHtml(true, $page, 3, self::ENDPOINT, '/x.js'), $page);
         }
+    }
+
+    public function testCategoryPageGetsTheToolsWithoutProductId(): void
+    {
+        $html = ReadToolsHeader::headerHtml(true, 'category', 3, self::ENDPOINT, '/x.js');
+        self::assertSame(['endpoint' => self::ENDPOINT, 'platform' => 'prestashop'], self::config($html));
+    }
+
+    public function testWaitForBridgeOnlyWhenAsked(): void
+    {
+        self::assertArrayNotHasKey('waitForBridge', self::config(ReadToolsHeader::headerHtml(true, 'index', 0, self::ENDPOINT, '/x.js')));
+        self::assertTrue(self::config(ReadToolsHeader::headerHtml(true, 'index', 0, self::ENDPOINT, '/x.js', true))['waitForBridge']);
     }
 
     public function testProductIdOnlyOnTheProductPage(): void

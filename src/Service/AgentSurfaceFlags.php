@@ -15,6 +15,7 @@ final class AgentSurfaceFlags
         'TRUSTEED_AGENT_QUOTE_ENABLED'     => '0',
         'TRUSTEED_AGENT_DISCOVERY_ENABLED' => '0',
         'TRUSTEED_WEBMCP_STOREFRONT_TOOLS' => '0',
+        'TRUSTEED_WEBMCP_BRIDGE_ENABLED'   => '0',
     ];
 
     /** Sólo crea lo que falta: reinstalar o actualizar no pisa lo que el comercio encendió. */

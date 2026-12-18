@@ -9,17 +9,21 @@ if (!defined('_PS_VERSION_')) {
 }
 
 /**
- * HTML de `displayHeader` para las tools WebMCP de lectura: sólo en portada y en
- * ficha de producto, y sólo con `TRUSTEED_WEBMCP_STOREFRONT_TOOLS` encendido.
+ * HTML de `displayHeader` para las tools WebMCP de lectura: sólo en portada, categoría
+ * y ficha de producto, y sólo con `TRUSTEED_WEBMCP_STOREFRONT_TOOLS` encendido.
  */
 final class ReadToolsHeader
 {
-    public static function headerHtml(bool $on, string $phpSelf, int $productId, string $endpoint, string $scriptUrl): string
+    public static function headerHtml(bool $on, string $phpSelf, int $productId, string $endpoint, string $scriptUrl, bool $waitForBridge = false): string
     {
-        if (!$on || !in_array($phpSelf, ['index', 'product'], true)) {
+        if (!$on || !in_array($phpSelf, ['index', 'category', 'product'], true)) {
             return '';
         }
         $config = ['endpoint' => $endpoint, 'platform' => 'prestashop'];
+        if ($waitForBridge) {
+            // El puente de la CDN carga aparte: el script espera (acotado) a su polyfill.
+            $config['waitForBridge'] = true;
+        }
         if ($phpSelf === 'product' && $productId > 0) {
             $config['productId'] = $productId;
         }

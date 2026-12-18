@@ -127,8 +127,10 @@ Neu in 2.3.18, alle standardmäßig ausgeschaltet:
 | ---------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `TRUSTEED_AGENT_QUOTE_ENABLED`     | `0`      | Signiertes Versandangebot für Agenten                                                                                               |
 | `TRUSTEED_AGENT_DISCOVERY_ENABLED` | `0`      | Discovery-Dokumente und `/llms.txt` auf Ihrer Domain (erfordert Friendly URLs und dass `/.well-known/` an PrestaShop geleitet wird) |
-| `TRUSTEED_WEBMCP_STOREFRONT_TOOLS` | `0`      | Nur lesende WebMCP-Tools auf Startseite und Produktseite                                                                            |
+| `TRUSTEED_WEBMCP_STOREFRONT_TOOLS` | `0`      | Nur lesende WebMCP-Tools auf Startseite, Kategorie- und Produktseiten                                                                            |
 | `TRUSTEED_STORE_SLUG`              | —        | Kurzname des Shops, wird von Trusteed ausgefüllt                                                                                    |
+
+Neu in 2.3.19, standardmäßig ausgeschaltet: `TRUSTEED_WEBMCP_BRIDGE_ENABLED` (`0`). Mit `1` lädt der Shop die Trusteed-WebMCP-Bridge (Version 0.3.5, Integritäts-Hash fest hinterlegt) von `trusteed.xyz`: Die Browser der Besucher laden dieses externe Skript, das Nutzungsereignisse (Tool-Name, Registrierungsmodus, Bridge-Version, Dauer oder Fehlercode, User-Agent, Kurzname des Shops; kein Konto, kein Warenkorb, kein Seiteninhalt) an `trusteed.xyz` sendet, außer der Browser sendet Do Not Track oder Global Privacy Control. Für diese Telemetrie gibt es keinen eigenen Schalter. Zum Einschalten setzen Sie ihn in der Tabelle `configuration` auf `1` und leeren den Cache; in dieser Version gibt es dafür keinen Schalter auf der Einstellungsseite.
 
 Das Enforcement bleibt vollständig inaktiv, bis `TRUSTEED_CEL_ENABLED` den Wert `1` hat **und** alle drei Schlüssel `TRUSTEED_CEL_MERCHANT_ID`, `TRUSTEED_CEL_INSTALLATION_ID` und `TRUSTEED_CEL_HMAC_SECRET` gesetzt sind. Fehlt einer davon, lässt das Modul jeden Checkout durch, ohne eine einzige Regel auszuwerten.
 
@@ -215,6 +217,13 @@ Ein gespeichertes «alles in Ordnung», das als aktuell dargestellt wird, wäre
 genau die Selbsttäuschung, die diese Seite aufdecken soll.
 
 ## Änderungsprotokoll
+
+### 2.3.19
+
+- Hinzugefügt, standardmäßig ausgeschaltet: optionale Trusteed-WebMCP-Bridge im Shop (`TRUSTEED_WEBMCP_BRIDGE_ENABLED`, Version 0.3.5, von `trusteed.xyz` geladen, Integritäts-Hash fest hinterlegt). In dieser Version gibt es dafür keinen Schalter auf der Einstellungsseite.
+- Geändert: Die nur lesenden WebMCP-Tools laufen auch auf Kategorieseiten; die mitgelieferten Tool-Skripte registrieren sich in `window.toolManager`, wenn der Browser es bereitstellt, sonst in `modelContext`.
+- Geändert: Die auf Ihrer Domain ausgelieferte `/llms.txt` (bei eingeschaltetem Discovery) beschreibt jetzt die Kaufschritte des Agenten: Gastkauf, Vorschau und ob die Summe endgültig ist, Zahlungsoptionen und Freigabelink für den Käufer.
+- Nach dem Update im PrestaShop-Admin „Upgrade“ verwenden. Es gibt keinen Datenbankschritt.
 
 ### 2.3.18
 

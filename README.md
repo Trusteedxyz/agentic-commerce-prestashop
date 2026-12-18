@@ -126,8 +126,10 @@ Added in 2.3.18, all off by default:
 | ---------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
 | `TRUSTEED_AGENT_QUOTE_ENABLED`     | `0`     | Signed shipping quote for agents                                                                                  |
 | `TRUSTEED_AGENT_DISCOVERY_ENABLED` | `0`     | Discovery documents and `/llms.txt` on your domain (needs friendly URLs and `/.well-known/` routed to PrestaShop) |
-| `TRUSTEED_WEBMCP_STOREFRONT_TOOLS` | `0`     | Read-only WebMCP tools on the home and product pages                                                              |
+| `TRUSTEED_WEBMCP_STOREFRONT_TOOLS` | `0`     | Read-only WebMCP tools on the home, category and product pages                                                              |
 | `TRUSTEED_STORE_SLUG`              | —       | Short store name, filled in by Trusteed                                                                           |
+
+Added in 2.3.19, off by default: `TRUSTEED_WEBMCP_BRIDGE_ENABLED` (`0`). With `1`, the storefront loads the Trusteed WebMCP bridge (version 0.3.5, integrity hash pinned) from `trusteed.xyz`: visitors' browsers request that external script and it sends usage events (tool name, registration mode, bridge version, timing or error code, user agent, store short name; no account, cart or page content) to `trusteed.xyz`, unless the browser sends Do Not Track or Global Privacy Control. There is no separate switch for this telemetry. To turn it on, set it to `1` in the `configuration` table and clear the cache; this version has no switch for it in the module settings page.
 
 Enforcement stays fully inert until `TRUSTEED_CEL_ENABLED` is `1` **and** all three of `TRUSTEED_CEL_MERCHANT_ID`, `TRUSTEED_CEL_INSTALLATION_ID` and `TRUSTEED_CEL_HMAC_SECRET` are set. With any of them missing, the module allows every checkout through without evaluating a single rule.
 
@@ -220,6 +222,13 @@ The report's central claim is accurate: our OAuth dynamic client registration en
 Investigating the report surfaced something it did not flag: an OAuth scope (`mcp:admin`) was published across our discovery documents and offered on the consent screen, but no code enforced it — a token holding it carried the exact same privileges as `mcp:read`. That scope has been retired platform-wide. The fix lives in our private API and dashboard, not in this module, but we record the credit here as agreed with the reporter.
 
 ## Changelog
+
+### 2.3.19
+
+- Added, off by default: optional Trusteed WebMCP bridge on the storefront (`TRUSTEED_WEBMCP_BRIDGE_ENABLED`, version 0.3.5, loaded from `trusteed.xyz` with a pinned integrity hash). No switch in the settings page in this version.
+- Changed: the read-only WebMCP tools also run on category pages; the bundled tool scripts register in `window.toolManager` when the browser exposes it and in `modelContext` otherwise.
+- Changed: the `/llms.txt` served on your domain (with discovery on) now describes the agent purchase steps: guest purchase, preview and whether the total is final, payment options and the buyer approval link.
+- After updating, use Upgrade in the PrestaShop admin. There is no database step.
 
 ### 2.3.18
 

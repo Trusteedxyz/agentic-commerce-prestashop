@@ -54,7 +54,7 @@ class Trusteed extends Module
     {
         $this->name             = 'trusteed';
         $this->tab              = 'administration';
-        $this->version          = '2.3.18';
+        $this->version          = '2.3.19';
         $this->author           = 'Trusteed';
         $this->need_instance    = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.99.99'];
@@ -645,7 +645,7 @@ class Trusteed extends Module
     }
 
     /**
-     * Tools WebMCP del checkout (`order`) y de lectura (portada y ficha), más el `<link>` a llms.txt.
+     * Tools WebMCP del checkout (`order`) y de lectura (portada, categoría y ficha), más el `<link>` a llms.txt.
      * Cada bloque tiene su bandera, apagada por defecto, y devuelve '' fuera de su página.
      */
     public function hookDisplayHeader(array $params): string
@@ -654,6 +654,7 @@ class Trusteed extends Module
             return '';
         }
         $controller = $this->context->controller ?? null;
+        $bridgeOn   = \Trusteed\Storefront\BridgeHeader::isOn(Configuration::get(\Trusteed\Storefront\BridgeHeader::CONFIG));
         $phpSelf    = is_object($controller) && isset($controller->php_self) ? (string) $controller->php_self : '';
 
         return \Trusteed\Enforcement\WebmcpCheckout::headerHtml(
@@ -662,12 +663,17 @@ class Trusteed extends Module
             (string) $this->context->link->getModuleLink($this->name, 'webmcpcheckout', [], true),
             (string) Tools::getToken(false),
             (string) $this->_path . 'views/js/checkout-tools.iife.js'
+        ) . \Trusteed\Storefront\BridgeHeader::headerHtml(
+            $bridgeOn,
+            $controller instanceof \FrontController,
+            (string) Configuration::get('TRUSTEED_STORE_SLUG')
         ) . \Trusteed\Storefront\ReadToolsHeader::headerHtml(
             Configuration::get('TRUSTEED_WEBMCP_STOREFRONT_TOOLS') === '1',
             $phpSelf,
             (int) Tools::getValue('id_product'),
             (string) $this->context->link->getModuleLink($this->name, 'webmcpcatalog', [], true),
-            (string) $this->_path . 'views/js/storefront-read-tools.iife.js'
+            (string) $this->_path . 'views/js/storefront-read-tools.iife.js',
+            $bridgeOn
         ) . \Trusteed\Discovery\AgentDiscoveryRoutes::headLink(
             \Trusteed\Discovery\AgentDiscoveryRoutes::isOn(),
             (string) Configuration::get('TRUSTEED_STORE_SLUG'),
