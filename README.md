@@ -231,6 +231,12 @@ Investigating the report surfaced something it did not flag: an OAuth scope (`mc
 
 ## Changelog
 
+### 2.3.20
+
+- Changed: the texts in the module panel about trust receipts now say the receipt is issued when the purchase goes through Trusteed's checkout with protection switched on; x402 and ACP are labelled as in testing, without real money; fewer technical terms in the rule descriptions.
+- Internal: the circuit breaker test no longer depends on APCu being installed. The module behaves as before.
+- After updating, use Upgrade in the PrestaShop admin. There is no database step.
+
 ### 2.3.19
 
 - Added, off by default: optional Trusteed WebMCP bridge on the storefront (`TRUSTEED_WEBMCP_BRIDGE_ENABLED`, version 0.3.5, loaded from `trusteed.xyz` with a pinned integrity hash). No switch in the settings page in this version.

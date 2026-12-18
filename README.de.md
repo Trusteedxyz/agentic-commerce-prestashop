@@ -221,6 +221,12 @@ Konnte etwas nicht geprüft werden, sagt die Seite das und nennt den Grund. Es w
 
 ## Änderungsprotokoll
 
+### 2.3.20
+
+- Geändert: Die Texte im Modul-Panel zu Belegen sagen jetzt, dass der Beleg ausgestellt wird, wenn der Kauf über den Trusteed-Checkout mit aktiviertem Schutz läuft; x402 und ACP sind als in Erprobung ohne echtes Geld gekennzeichnet; weniger Fachjargon in den Regelbeschreibungen.
+- Intern: Der Test des Leistungsschalters hängt nicht mehr davon ab, ob APCu installiert ist. Das Modul verhält sich wie zuvor.
+- Nach dem Update im PrestaShop-Admin „Upgrade“ verwenden. Es gibt keinen Datenbankschritt.
+
 ### 2.3.19
 
 - Hinzugefügt, standardmäßig ausgeschaltet: optionale Trusteed-WebMCP-Bridge im Shop (`TRUSTEED_WEBMCP_BRIDGE_ENABLED`, Version 0.3.5, von `trusteed.xyz` geladen, Integritäts-Hash fest hinterlegt). In dieser Version gibt es dafür keinen Schalter auf der Einstellungsseite.

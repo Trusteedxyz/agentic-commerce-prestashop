@@ -221,6 +221,12 @@ Si un point n'a pas pu être vérifié, la page le dit et donne le motif. Il n'e
 
 ## Historique des versions
 
+### 2.3.20
+
+- Modifié : les textes du panneau du module sur les reçus indiquent maintenant que le reçu est émis lorsque l’achat passe par le checkout de Trusteed avec la protection activée ; x402 et ACP sont indiqués en test, sans argent réel ; moins de jargon dans les descriptions des règles.
+- Interne : le test du disjoncteur ne dépend plus de la présence d’APCu. Le module se comporte comme avant.
+- Après la mise à jour, utilisez « Mettre à niveau » dans l’administration PrestaShop. Aucune étape de base de données.
+
 ### 2.3.19
 
 - Ajouté, désactivé par défaut : pont WebMCP de Trusteed optionnel sur la boutique (`TRUSTEED_WEBMCP_BRIDGE_ENABLED`, version 0.3.5, chargé depuis `trusteed.xyz` avec une empreinte d’intégrité fixée). Pas d’interrupteur dans la page de réglages dans cette version.

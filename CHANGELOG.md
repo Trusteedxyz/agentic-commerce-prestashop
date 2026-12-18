@@ -2,6 +2,22 @@
 
 All notable changes to the Trusteed module for PrestaShop are recorded here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are release dates; where a version has no GitHub release, the date of its tag or the release that contains it is given instead.
 
+## [2.3.20] - 2026-12-18
+
+Texts and internal tests only: nothing changes in how the module behaves in your store, and there are no new settings.
+
+### Changed
+
+- Module panel: the texts about trust receipts now say that a receipt is issued when the purchase goes through Trusteed's checkout with protection switched on; purchases made on your store's own payment page do not have one.
+- Module panel: x402 and ACP are labelled as being in testing, without real money.
+- Module panel: the descriptions of the rules (for example the estimated shipping and suspended key rules) use plainer language and speak of Trusteed's checkout instead of technical terms.
+
+### Internal
+
+- Improved the module's own tests: the test of the circuit breaker no longer depends on whether the PHP running it has APCu installed. A private switch in the snapshot client lets tests fix the in-memory path; it is on by default, so the module behaves as before.
+
+After updating the module, use Upgrade in the PrestaShop admin. There is no database step.
+
 ## [2.3.19] - 2026-12-18
 
 Everything new is switched off by default, and the one new setting has no switch in the module settings page yet (see below).

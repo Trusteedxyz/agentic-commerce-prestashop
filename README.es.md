@@ -221,6 +221,12 @@ Si algo no se pudo comprobar, la página lo dice y da el motivo. Nunca se omite 
 
 ## Historial de cambios
 
+### 2.3.20
+
+- Cambiado: los textos del panel del módulo sobre recibos dicen ahora que el recibo se emite cuando la compra pasa por el checkout de Trusteed con la protección activada; x402 y ACP figuran en pruebas, sin dinero real; menos jerga en las descripciones de las reglas.
+- Interno: la prueba del cortacircuitos ya no depende de que APCu esté instalado. El módulo se comporta igual que antes.
+- Tras actualizar, usa «Actualizar» en la administración de PrestaShop. No hay paso de base de datos.
+
 ### 2.3.19
 
 - Añadido, apagado por defecto: puente WebMCP de Trusteed opcional en el escaparate (`TRUSTEED_WEBMCP_BRIDGE_ENABLED`, versión 0.3.5, cargado desde `trusteed.xyz` con hash de integridad fijado). En esta versión no hay interruptor en la página de ajustes.

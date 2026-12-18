@@ -38,6 +38,9 @@ class SnapshotClient
     private string $installationId;
     private string $hmacSecret;
 
+    /** Los tests lo apagan para fijar la ruta de memoria y no depender de si el PHP trae APCu. */
+    private static bool $useApcu = true;
+
     /** Static in-process fallback when APCu unavailable */
     private static array $memCache = [];
 
@@ -558,7 +561,7 @@ class SnapshotClient
             }
         }
 
-        if (function_exists('apcu_fetch')) {
+        if (self::$useApcu && function_exists('apcu_fetch')) {
             $success = false;
             $val     = apcu_fetch($key, $success);
 
@@ -576,7 +579,7 @@ class SnapshotClient
             return;
         }
 
-        if (function_exists('apcu_store')) {
+        if (self::$useApcu && function_exists('apcu_store')) {
             apcu_store($key, $value, $ttl);
 
             return;

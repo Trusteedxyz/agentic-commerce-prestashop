@@ -43,8 +43,15 @@ final class SnapshotClientLayer2BreakerTest extends TestCase
 
     protected function setUp(): void
     {
+        // Ruta de memoria fija: con APCu cargado (enable_cli=0 o estado de otro test) el cortacircuitos no se comportaba igual.
+        (new \ReflectionProperty(SnapshotClient::class, 'useApcu'))->setValue(null, false);
         (new \ReflectionProperty(SnapshotClient::class, 'memCache'))->setValue(null, []);
         $this->client = new CountingSnapshotClient('https://api.trusteed.xyz', 'merch-breaker', 'inst-1', 'secret-secret-secret-secret-1234');
+    }
+
+    protected function tearDown(): void
+    {
+        (new \ReflectionProperty(SnapshotClient::class, 'useApcu'))->setValue(null, true);
     }
 
     private function ok(): array
