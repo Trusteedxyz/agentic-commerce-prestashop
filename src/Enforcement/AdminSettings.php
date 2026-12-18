@@ -249,7 +249,7 @@ class AdminSettings
                             . 'because Trusteed is unavailable. '
                             . 'It decides what happens when Trusteed does not answer but a verified copy of your rules is available. '
                             . 'Strict: block the agent checkout. '
-                            . 'Balanced: let it through and raise an alert. '
+                            . 'Balanced: let it through; only a line is written to the store\'s log. '
                             . 'Permissive: let it through. '
                             . 'In every mode, an agent checkout is held if your signed rules cannot be loaded or their signature does not check out.'
                         ),

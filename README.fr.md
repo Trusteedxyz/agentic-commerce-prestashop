@@ -59,7 +59,7 @@ Trusteed AgenticTools réunit règles de checkout, gestion des agents, reçus si
 | --- | --- | --- |
 | **Protect my checkout** (Protéger mon checkout) | Applique vos règles au checkout. Les règles pour agents s'appliquent aux agents ; celles marquées pour tous ou pour les personnes s'appliquent aussi à vos autres clients. Nécessite que la boutique soit connectée. | Désactivé |
 | **Require your approval for agent checkouts** (règle dans Mis reglas : exiger votre approbation pour les checkouts d'agent) | Un achat d'agent est retenu jusqu'à ce que vous l'approuviez. Vous le trouvez sous Mis ventas → To approve (À approuver). | Désactivé |
-| **If Trusteed does not answer** (Si Trusteed ne répond pas) | Uniquement pour les checkouts d'agents : *Strict* les bloque, *Balanced* les laisse passer et déclenche une alerte, *Permissive* les laisse passer. Un client sans agent n'est jamais bloqué parce que Trusteed est indisponible, quel que soit le mode. Dans tous les modes, un checkout d'agent est retenu si vos règles signées ne peuvent pas être chargées ou si leur signature ne correspond pas. | Balanced |
+| **If Trusteed does not answer** (Si Trusteed ne répond pas) | Uniquement pour les checkouts d'agents : *Strict* les bloque, *Balanced* les laisse passer (seule une ligne est écrite dans le journal (log) de la boutique), *Permissive* les laisse passer. Un client sans agent n'est jamais bloqué parce que Trusteed est indisponible, quel que soit le mode. Dans tous les modes, un checkout d'agent est retenu si vos règles signées ne peuvent pas être chargées ou si leur signature ne correspond pas. | Balanced |
 | **Signature of browser agents** (Signature des agents de navigateur) | Vérifie la signature (Web Bot Auth, RFC 9421) que le navigateur d'un agent peut joindre. *Observe* se contente de la vérifier et de l'enregistrer. *Enforce* reconnaît en plus un agent vérifié et traite une signature falsifiée comme un agent anonyme. | Observe |
 | **Checkout tools for browser agents** (Outils de checkout pour agents de navigateur) | Depuis la page de commande, un agent qui parcourt votre boutique peut lire et mettre à jour le panier et demander à finaliser le checkout. Il ne passe jamais la commande : c'est l'acheteur qui la confirme. Un panier traité ainsi compte comme un checkout d'agent pour vos règles. | Désactivé |
 
@@ -151,7 +151,7 @@ Lors d'une mise à jour, téléversez le nouveau zip puis appuyez sur **Mettre �
 | `TRUSTEED_CEL_ENABLED` | `0` | Interrupteur général de l'enforcement du checkout (« Protect my checkout »). Tant qu'il vaut `0`, aucune règle n'est évaluée sur aucun checkout |
 | `TRUSTEED_CEL_INSTALLATION_ID` | _(vide)_ | ID d'installation pour la copie signée des règles |
 | `TRUSTEED_CEL_HMAC_SECRET` | _(vide)_ | Secret HMAC pour les appels de copie des règles et d'évaluation |
-| `TRUSTEED_CEL_FALLBACK_MODE` | `balanced` | Ce qui arrive à un checkout d'AGENT quand Trusteed ne répond pas mais qu'une copie vérifiée de vos règles existe : `strict` le bloque, `balanced` le laisse passer et vous alerte, `permissive` le laisse passer. Un client sans agent n'est jamais bloqué par une panne |
+| `TRUSTEED_CEL_FALLBACK_MODE` | `balanced` | Ce qui arrive à un checkout d'AGENT quand Trusteed ne répond pas mais qu'une copie vérifiée de vos règles existe : `strict` le bloque, `balanced` le laisse passer (seule une ligne est écrite dans le journal (log) de la boutique), `permissive` le laisse passer. Un client sans agent n'est jamais bloqué par une panne |
 
 Ajoutées en 2.3.18, toutes désactivées par défaut :
 

@@ -4,6 +4,10 @@ All notable changes to the Trusteed module for PrestaShop are recorded here, new
 
 ## [Unreleased]
 
+### Fixed
+
+- The Balanced mode help text and READMEs no longer say the merchant is alerted; when Trusteed is unreachable the order goes through and only a line is written to the store's log.
+
 ### Added
 
 - New «WebMCP bridge» switch in the module settings page for `TRUSTEED_WEBMCP_BRIDGE_ENABLED` (off by default, no upgrade step; before, it could only be turned on in the `configuration` table). Draft help text, pending approval.

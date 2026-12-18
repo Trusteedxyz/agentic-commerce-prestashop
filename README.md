@@ -61,7 +61,7 @@ Trusteed AgenticTools brings checkout rules, agent management, signed receipts a
 | --- | --- | --- |
 | **Protect my checkout** | Applies your rules at checkout. Rules for agents apply to agents; rules marked for everyone or for people also apply to your other customers. Needs the store to be connected. | Off |
 | **Require your approval for agent checkouts** (rule under My rules) | An agent purchase is held until you approve it. You find it under My sales → To approve. | Off |
-| **If Trusteed does not answer** | Only for agent checkouts: *Strict* blocks them, *Balanced* lets them through and raises an alert, *Permissive* lets them through. A customer without an agent is never blocked because Trusteed is unavailable, in any mode. In every mode an agent checkout is held if your signed rules cannot be loaded or their signature does not check out. | Balanced |
+| **If Trusteed does not answer** | Only for agent checkouts: *Strict* blocks them, *Balanced* lets them through (only a line is written to the store's log), *Permissive* lets them through. A customer without an agent is never blocked because Trusteed is unavailable, in any mode. In every mode an agent checkout is held if your signed rules cannot be loaded or their signature does not check out. | Balanced |
 | **Signature of browser agents** | Checks the signature (Web Bot Auth, RFC 9421) that an agent's browser can attach. *Observe* only checks and records it. *Enforce* also recognises a verified agent and treats a forged signature as an anonymous agent. | Observe |
 | **Checkout tools for browser agents** | From the checkout page, an agent browsing your store can read and update the cart and ask to complete the checkout. It never places the order: the buyer confirms it. A cart handled this way counts as an agent checkout for your rules. | Off |
 
@@ -153,7 +153,7 @@ When updating, upload the new zip and then press **Upgrade** in the module manag
 | `TRUSTEED_CEL_ENABLED` | `0` | Master switch for checkout enforcement ("Protect my checkout"). While `0`, no rule is evaluated on any checkout |
 | `TRUSTEED_CEL_INSTALLATION_ID` | _(empty)_ | Installation ID for the signed rule snapshot |
 | `TRUSTEED_CEL_HMAC_SECRET` | _(empty)_ | HMAC secret for snapshot and rules-evaluate calls |
-| `TRUSTEED_CEL_FALLBACK_MODE` | `balanced` | What happens to an AGENT checkout when Trusteed does not answer but a verified copy of your rules exists: `strict` blocks it, `balanced` lets it through and alerts you, `permissive` lets it through. A customer without an agent is never blocked by an outage |
+| `TRUSTEED_CEL_FALLBACK_MODE` | `balanced` | What happens to an AGENT checkout when Trusteed does not answer but a verified copy of your rules exists: `strict` blocks it, `balanced` lets it through (only a line is written to the store's log), `permissive` lets it through. A customer without an agent is never blocked by an outage |
 
 Added in 2.3.18, all off by default:
 
