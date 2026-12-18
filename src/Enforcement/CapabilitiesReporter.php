@@ -9,8 +9,10 @@
  * pasa en silencio, y el comerciante ve una regla en ENFORCE que no bloquea
  * nada. Con el reporte, el panel puede avisarle al activarla.
  *
- * CUÁNDO SE MANDA. Al cambiar la versión del módulo y, además, cada 7 días
- * (barrido 2026-10-10, 8b6de3808): el servidor da por muerta una tienda cuyo
+ * CUÁNDO SE MANDA. Al cambiar la versión del módulo, al guardar los ajustes del
+ * puente WebMCP y de las herramientas de red ({@see reportNow()}) y, además, cada
+ * 24 horas (antes 7 días; el servidor caduca el aviso de herramientas de red a las
+ * 72 h). Barrido 2026-10-10, 8b6de3808: el servidor da por muerta una tienda cuyo
  * `lastSeenAt` tiene 30 días y este reporte es lo que lo renueva; con uno solo
  * por release, una tienda tranquila caducaba. La comprobación es una lectura de
  * `Configuration`; se dispara desde un hook de back-office y desde un hook de
@@ -48,7 +50,23 @@ class CapabilitiesReporter
     private const CONFIG_ATTEMPT_AT = 'TRUSTEED_CEL_CAPS_ATTEMPT_AT';
 
     /** Renovación del latido aunque nada haya cambiado. */
-    private const RENEW_AFTER_SECONDS = 7 * 86400;
+    private const RENEW_AFTER_SECONDS = 86400;
+
+    /** @var (callable(string,string):array{0:int,1:string})|null Transporte alternativo (tests): (url, cuerpo) => [estado, respuesta]. */
+    private static $transport = null;
+
+    /** @param (callable(string,string):array{0:int,1:string})|null $transport */
+    public static function setTransport(?callable $transport): void
+    {
+        self::$transport = $transport;
+    }
+
+    /** Herramientas de red activas: ajuste Y puente, `'1'` exacto en ambos. */
+    public static function networkToolsEnabled(): bool
+    {
+        return \Configuration::get('TRUSTEED_WEBMCP_NETWORK_TOOLS') === '1'
+            && \Configuration::get('TRUSTEED_WEBMCP_BRIDGE_ENABLED') === '1';
+    }
 
     /** Espera tras un intento, para no pagar el timeout en cada carga si el servidor no responde. */
     private const RETRY_AFTER_SECONDS = 3600;
@@ -80,7 +98,7 @@ class CapabilitiesReporter
     }
 
     /**
-     * Manda el reporte si la versión cambió o si pasaron 7 días desde el último.
+     * Manda el reporte si la versión cambió o si pasaron 24 horas desde el último.
      *
      * El servidor también deduplica (responde `unchanged: true` sin escribir el
      * contenido, pero sí renueva el latido), y comprobarlo aquí evita una
@@ -92,14 +110,34 @@ class CapabilitiesReporter
             if (!self::due($moduleVersion)) {
                 return;
             }
-            // Antes de la petición: si el servidor tarda o cae, no se reintenta en cada carga.
-            \Configuration::updateValue(self::CONFIG_ATTEMPT_AT, (string) time());
-            if (self::report($moduleVersion)) {
-                \Configuration::updateValue(self::CONFIG_REPORTED_VERSION, $moduleVersion);
-                \Configuration::updateValue(self::CONFIG_REPORTED_AT, (string) time());
-            }
+            self::attempt($moduleVersion);
         } catch (\Throwable $e) {
             // Que el diagnóstico no llegue no puede romper el back-office.
+        }
+    }
+
+    /**
+     * Manda el reporte ya (al guardar el puente o las herramientas de red), sin
+     * esperar a que toque. Nunca lanza: un fallo se registra y el guardado sigue.
+     */
+    public static function reportNow(string $moduleVersion): void
+    {
+        try {
+            self::attempt($moduleVersion);
+        } catch (\Throwable $e) {
+            if (class_exists('\\PrestaShopLogger')) {
+                \PrestaShopLogger::addLog('[trusteed/CapabilitiesReporter] report on save failed: ' . get_class($e), 2, null, 'Module', 0, true);
+            }
+        }
+    }
+
+    private static function attempt(string $moduleVersion): void
+    {
+        // Antes de la petición: si el servidor tarda o cae, no se reintenta en cada carga.
+        \Configuration::updateValue(self::CONFIG_ATTEMPT_AT, (string) time());
+        if (self::report($moduleVersion)) {
+            \Configuration::updateValue(self::CONFIG_REPORTED_VERSION, $moduleVersion);
+            \Configuration::updateValue(self::CONFIG_REPORTED_AT, (string) time());
         }
     }
 
@@ -146,21 +184,34 @@ class CapabilitiesReporter
         }
 
         $body = [
-            'installationId'  => $installationId,
-            'merchantId'      => $merchantId,
-            'platform'        => 'PRESTASHOP',
-            'pluginVersion'   => $moduleVersion,
-            'signalsProvided' => $signals,
+            'installationId'      => $installationId,
+            'merchantId'          => $merchantId,
+            'platform'            => 'PRESTASHOP',
+            'pluginVersion'       => $moduleVersion,
+            'signalsProvided'     => $signals,
+            // Los dos van dentro del cuerpo firmado: el servidor exige `sentAt`
+            // (UTC con zona, ±10 min, creciente) cuando viene el booleano.
+            'networkToolsEnabled' => self::networkToolsEnabled(),
+            'sentAt'              => gmdate('Y-m-d\TH:i:s\Z'),
         ];
         $body['signature'] = self::hmacSign($body, $hmacSecret);
 
         $payload = json_encode($body, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-        if (!function_exists('curl_init') || $payload === false) {
+        if ($payload === false) {
+            return false;
+        }
+        $url = rtrim($apiBase, '/') . self::ENDPOINT_PATH;
+        if (self::$transport !== null) {
+            [$status, $response] = (self::$transport)($url, $payload);
+
+            return self::finish((int) $status, (string) $response);
+        }
+        if (!function_exists('curl_init')) {
             return false;
         }
 
         $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, rtrim($apiBase, '/') . self::ENDPOINT_PATH);
+        curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -176,10 +227,15 @@ class CapabilitiesReporter
         $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         curl_close($ch);
 
+        return self::finish($status, is_string($response) ? $response : '');
+    }
+
+    private static function finish(int $status, string $response): bool
+    {
         if ($status !== 202) {
             return false;
         }
-        self::rememberStoreSlug(is_string($response) ? $response : '');
+        self::rememberStoreSlug($response);
 
         return true;
     }
@@ -198,7 +254,7 @@ class CapabilitiesReporter
         }
     }
 
-    private static function hmacSign(array $body, string $secret): string
+    public static function hmacSign(array $body, string $secret): string
     {
         $sorted    = self::recursiveKsort($body);
         $canonical = json_encode($sorted, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);

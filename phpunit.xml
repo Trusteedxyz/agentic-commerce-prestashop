@@ -74,6 +74,7 @@
             <file>tests/enforcement/CartAgentStorageTest.php</file>
             <file>tests/enforcement/WebserviceGapMiddlewareTest.php</file>
             <file>tests/enforcement/CapabilitiesReporterTest.php</file>
+            <file>tests/enforcement/CapabilitiesReporterNetworkToolsTest.php</file>
             <file>tests/enforcement/SnapshotClientLayer2BreakerTest.php</file>
             <file>tests/enforcement/ValidateOrderHookLogEscapingTest.php</file>
             <file>tests/enforcement/AgentReasonTest.php</file>

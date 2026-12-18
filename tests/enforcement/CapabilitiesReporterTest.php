@@ -34,11 +34,12 @@ final class CapabilitiesReporterTest extends TestCase
 
     public function testTheSameVersionReportedRecentlyIsNotDue(): void
     {
-        self::assertFalse(CapabilitiesReporter::isDue('2.4.0', '2.4.0', self::NOW - 6 * self::DAY, 0, self::NOW));
+        self::assertFalse(CapabilitiesReporter::isDue('2.4.0', '2.4.0', self::NOW - 23 * 3600, 0, self::NOW));
     }
 
-    public function testTheSameVersionIsRenewedAfterSevenDays(): void
+    public function testTheSameVersionIsRenewedAfterOneDay(): void
     {
+        self::assertTrue(CapabilitiesReporter::isDue('2.4.0', '2.4.0', self::NOW - 25 * 3600, 0, self::NOW));
         self::assertTrue(CapabilitiesReporter::isDue('2.4.0', '2.4.0', self::NOW - 7 * self::DAY, 0, self::NOW));
         self::assertTrue(CapabilitiesReporter::isDue('2.4.0', '2.4.0', self::NOW - 40 * self::DAY, 0, self::NOW));
     }

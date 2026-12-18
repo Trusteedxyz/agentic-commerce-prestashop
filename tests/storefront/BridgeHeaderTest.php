@@ -175,7 +175,7 @@ final class BridgeHeaderTest extends TestCase
         $module = (string) file_get_contents(dirname(__DIR__, 2) . '/trusteed.php');
         foreach ([
             'submitTrusteedBridge',
-            'AgentSurfaceFlags::saveBridge(Tools::getValue(\'TRUSTEED_WEBMCP_BRIDGE_ENABLED\'))',
+            'AgentSurfaceFlags::saveBridge(Tools::getValue(\'TRUSTEED_WEBMCP_BRIDGE_ENABLED\'), (string) $this->version)',
             "'name'    => 'TRUSTEED_WEBMCP_BRIDGE_ENABLED'",
             'Loads the Trusteed WebMCP bridge on your storefront so AI agents that browse your shop can use its tools. Off by default.',
             'Only has an effect while the WebMCP bridge (setting above) is on.',

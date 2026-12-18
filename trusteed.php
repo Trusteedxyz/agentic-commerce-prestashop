@@ -745,7 +745,7 @@ class Trusteed extends Module
      */
     public function hookActionCartSave(array $params): void
     {
-        // Spec-048 4.9 — renueva el reporte de capacidades (cada 7 días) aunque
+        // Spec-048 4.9 — renueva el reporte de capacidades (cada 24 h) aunque
         // nadie abra el back-office; la petición va tras enviar la respuesta.
         if (class_exists('Trusteed\\Enforcement\\CapabilitiesReporter')) {
             \Trusteed\Enforcement\CapabilitiesReporter::maybeReportAfterResponse((string) $this->version);
@@ -917,11 +917,11 @@ class Trusteed extends Module
             $output .= $this->displayConfirmation($this->l('Settings saved.'));
         }
         if (Tools::isSubmit('submitTrusteedBridge')) {
-            \Trusteed\Service\AgentSurfaceFlags::saveBridge(Tools::getValue('TRUSTEED_WEBMCP_BRIDGE_ENABLED'));
+            \Trusteed\Service\AgentSurfaceFlags::saveBridge(Tools::getValue('TRUSTEED_WEBMCP_BRIDGE_ENABLED'), (string) $this->version);
             $output .= $this->displayConfirmation($this->l('Settings saved.'));
         }
         if (Tools::isSubmit('submitTrusteedNetworkTools')) {
-            \Trusteed\Service\AgentSurfaceFlags::saveNetworkTools(Tools::getValue('TRUSTEED_WEBMCP_NETWORK_TOOLS'));
+            \Trusteed\Service\AgentSurfaceFlags::saveNetworkTools(Tools::getValue('TRUSTEED_WEBMCP_NETWORK_TOOLS'), (string) $this->version);
             $output .= $this->displayConfirmation($this->l('Settings saved.'));
         }
         $output .= $this->discoveryWarning();
