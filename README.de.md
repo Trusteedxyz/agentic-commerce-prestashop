@@ -224,7 +224,7 @@ Konnte etwas nicht geprüft werden, sagt die Seite das und nennt den Grund. Es w
 ### 2.3.20
 
 - Geändert: Die Texte im Modul-Panel zu Belegen sagen jetzt, dass der Beleg ausgestellt wird, wenn der Kauf über den Trusteed-Checkout mit aktiviertem Schutz läuft; x402 und ACP sind als in Erprobung ohne echtes Geld gekennzeichnet; weniger Fachjargon in den Regelbeschreibungen.
-- Intern: Der Test des Leistungsschalters hängt nicht mehr davon ab, ob APCu installiert ist. Das Modul verhält sich wie zuvor.
+- Intern: Texte, dazu ein reiner Test-Schalter im Code, damit der Test des Leistungsschalters nicht mehr davon abhängt, ob APCu installiert ist. Das Modul verhält sich wie zuvor.
 - Nach dem Update im PrestaShop-Admin „Upgrade“ verwenden. Es gibt keinen Datenbankschritt.
 
 ### 2.3.19

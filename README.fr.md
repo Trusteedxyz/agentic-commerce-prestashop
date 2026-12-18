@@ -224,7 +224,7 @@ Si un point n'a pas pu être vérifié, la page le dit et donne le motif. Il n'e
 ### 2.3.20
 
 - Modifié : les textes du panneau du module sur les reçus indiquent maintenant que le reçu est émis lorsque l’achat passe par le checkout de Trusteed avec la protection activée ; x402 et ACP sont indiqués en test, sans argent réel ; moins de jargon dans les descriptions des règles.
-- Interne : le test du disjoncteur ne dépend plus de la présence d’APCu. Le module se comporte comme avant.
+- Interne : textes, plus un interrupteur réservé aux tests dans le code, pour que le test du disjoncteur ne dépende plus de la présence d’APCu. Le module se comporte comme avant.
 - Après la mise à jour, utilisez « Mettre à niveau » dans l’administration PrestaShop. Aucune étape de base de données.
 
 ### 2.3.19

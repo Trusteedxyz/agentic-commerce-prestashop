@@ -4,7 +4,7 @@ All notable changes to the Trusteed module for PrestaShop are recorded here, new
 
 ## [2.3.20] - 2026-12-18
 
-Texts and internal tests only: nothing changes in how the module behaves in your store, and there are no new settings.
+Texts, plus a test-only switch in the code: nothing changes in how the module behaves in your store, and there are no new settings.
 
 ### Changed
 

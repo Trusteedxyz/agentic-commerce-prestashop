@@ -224,7 +224,7 @@ Si algo no se pudo comprobar, la página lo dice y da el motivo. Nunca se omite 
 ### 2.3.20
 
 - Cambiado: los textos del panel del módulo sobre recibos dicen ahora que el recibo se emite cuando la compra pasa por el checkout de Trusteed con la protección activada; x402 y ACP figuran en pruebas, sin dinero real; menos jerga en las descripciones de las reglas.
-- Interno: la prueba del cortacircuitos ya no depende de que APCu esté instalado. El módulo se comporta igual que antes.
+- Interno: textos, más un interruptor solo para pruebas en el código, para que la prueba del cortacircuitos ya no dependa de que APCu esté instalado. El módulo se comporta igual que antes.
 - Tras actualizar, usa «Actualizar» en la administración de PrestaShop. No hay paso de base de datos.
 
 ### 2.3.19
