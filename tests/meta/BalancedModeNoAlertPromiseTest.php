@@ -20,13 +20,14 @@ final class BalancedModeNoAlertPromiseTest extends TestCase
     {
         $en = '/(balanced|raises? an alert|alerts? you)[^|\n]{0,80}(raises? an alert|alerts? you|notif|warns? you)/i';
         $read = static fn (string $f): string => (string) file_get_contents(self::ROOT . '/' . $f);
-        $unreleased = (string) preg_replace('/\n## \[2\..*/s', '', $read('CHANGELOG.md'));
-        $unreleased = preg_replace('/^.*?## \[Unreleased\]/s', '', $unreleased);
+        // Sección más reciente del changelog (la primera `## [`), sea [Unreleased] o una versión.
+        preg_match('/\n## \[.*?(?=\n## \[|\z)/s', $read('CHANGELOG.md'), $latest);
+        $unreleased = $latest[0] ?? '';
 
         return [
             'README.md' => [$read('README.md'), $en],
             'AdminSettings.php' => [$read('src/Enforcement/AdminSettings.php'), $en],
-            'CHANGELOG [Unreleased]' => [(string) $unreleased, $en],
+            'CHANGELOG (latest section)' => [(string) $unreleased, $en],
             'README.es.md' => [$read('README.es.md'), '/(balanced|equilibrado)[^|\n]{0,80}(avis|alert|notific)/iu'],
             'translations/es.php' => [$read('translations/es.php'), '/Equilibrado[^\']{0,60}(avis|alert|notific)/iu'],
             'README.fr.md' => [$read('README.fr.md'), '/balanced[^|\n]{0,80}(alerte|avert|notifi)/iu'],

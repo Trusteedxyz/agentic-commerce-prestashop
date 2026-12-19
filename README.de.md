@@ -225,6 +225,13 @@ Konnte etwas nicht geprüft werden, sagt die Seite das und nennt den Grund. Es w
 
 ## Änderungsprotokoll
 
+### 2.3.21
+
+- Neu, standardmäßig ausgeschaltet: ein Schalter „WebMCP-Bridge“ auf der Einstellungsseite des Moduls (zuvor nur in der Tabelle `configuration` einschaltbar) und die optionale Einstellung „Katalog und Score für Browser-Agenten“ (`TRUSTEED_WEBMCP_NETWORK_TOOLS`). Kein Update-Schritt: Shops, die das Modul schon haben, bleiben ausgeschaltet.
+- Geändert: Die WebMCP-Bridge, die der Shop lädt, ist jetzt Version 0.3.6 (Version und Integritäts-Hash im Modul fest hinterlegt). Das Modul meldet Trusteed signiert, ob die Einstellung für Browser-Agenten aktiv ist: täglich statt wöchentlich und beim Speichern dieser Einstellungen.
+- Geändert: Die `/llms.txt` auf Ihrer Domain (bei aktiviertem Discovery) nennt die Zugangsdaten je Shop-Art, verlinkt die Kaufanleitung für Agenten und fügt bei aktiven WebMCP-Tools einen Abschnitt für Browser-Agenten hinzu. Der Hilfetext des Modus Balanced beschreibt jetzt, was wirklich passiert: Es wird nur eine Zeile ins Log des Shops geschrieben.
+- Nach dem Update im PrestaShop-Admin „Upgrade“ verwenden. Es gibt keinen Datenbankschritt.
+
 ### 2.3.20
 
 - Geändert: Die Texte im Modul-Panel zu Belegen sagen jetzt, dass der Beleg ausgestellt wird, wenn der Kauf über den Trusteed-Checkout mit aktiviertem Schutz läuft; x402 und ACP sind als in Erprobung ohne echtes Geld gekennzeichnet; weniger Fachjargon in den Regelbeschreibungen.

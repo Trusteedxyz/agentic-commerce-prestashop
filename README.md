@@ -235,6 +235,13 @@ Investigating the report surfaced something it did not flag: an OAuth scope (`mc
 
 ## Changelog
 
+### 2.3.21
+
+- Added, off by default: a «WebMCP bridge» switch in the module settings page (before, it could only be turned on in the `configuration` table) and the optional setting «Catalog and score for browser agents» (`TRUSTEED_WEBMCP_NETWORK_TOOLS`). No upgrade step: stores that already have the module stay off.
+- Changed: the WebMCP bridge the storefront loads is now version 0.3.6 (version and integrity hash pinned in the module). The module reports to Trusteed, signed, whether the browser-agents setting is on: daily instead of weekly, and when you save these settings.
+- Changed: the `/llms.txt` served on your domain (with discovery on) lists the credentials per kind of store, links to the purchase guide for agents and, with WebMCP tools on, adds a browser agents section. The Balanced mode help text now says what really happens: only a line is written to the store's log.
+- After updating, use Upgrade in the PrestaShop admin. There is no database step.
+
 ### 2.3.20
 
 - Changed: the texts in the module panel about trust receipts now say the receipt is issued when the purchase goes through Trusteed's checkout with protection switched on; x402 and ACP are labelled as in testing, without real money; fewer technical terms in the rule descriptions.

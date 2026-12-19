@@ -2,7 +2,9 @@
 
 All notable changes to the Trusteed module for PrestaShop are recorded here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are release dates; where a version has no GitHub release, the date of its tag or the release that contains it is given instead.
 
-## [Unreleased]
+## [2.3.21] - 2026-12-19
+
+Two new settings for the WebMCP bridge, both off by default and with no upgrade step, plus the bridge updated to 0.3.6 and clearer texts.
 
 ### Fixed
 
@@ -16,7 +18,14 @@ All notable changes to the Trusteed module for PrestaShop are recorded here, new
 ### Changed
 
 - Updated the WebMCP bridge the storefront loads to 0.3.6 (version and integrity hash pinned in the module). Without the «Catalog and score for browser agents» setting the bridge makes no new requests and its tools are the same as in 0.3.5. With it on, the bridge also reads your store's manifest at Trusteed and registers the purchase guide tool (`get_purchase_guide`) if the manifest offers it, and, where the browser supports it, downloads that guide from Trusteed to offer it as a skill. If your store server's clock is off by more than 10 minutes, Trusteed ignores the browser-agents setting's state until the time is corrected (the report is accepted but the setting does not apply).
+- The `/llms.txt` that the module serves on your domain (only with `TRUSTEED_AGENT_DISCOVERY_ENABLED` on) now lists the credentials for each kind of store, links to Trusteed's purchase guide for agents (a skill) and, when any of the storefront WebMCP tools is on, adds a section for browser agents.
 - The module reports to Trusteed (signed capabilities report, daily and when you save these settings) whether this setting is on; Trusteed turns the catalog service on for your store only while it is on and the report is fresh (72 h). The report now also goes out every 24 hours instead of every 7 days, and when you save the WebMCP bridge or this setting; it carries `networkToolsEnabled` and a `sentAt` timestamp inside the signed body. Draft text, pending approval.
+
+### Internal
+
+- READMEs: the tools whose names start with `trusteed_` are back-office tools for the merchant, not tools for buying agents.
+
+After updating the module, use Upgrade in the PrestaShop admin. There is no database step.
 
 ## [2.3.20] - 2026-12-18
 

@@ -225,6 +225,13 @@ Si algo no se pudo comprobar, la página lo dice y da el motivo. Nunca se omite 
 
 ## Historial de cambios
 
+### 2.3.21
+
+- Añadido, apagado por defecto: un interruptor «Puente WebMCP» en la página de ajustes del módulo (antes solo se podía encender en la tabla `configuration`) y el ajuste opcional «Catálogo y puntuación para agentes de navegador» (`TRUSTEED_WEBMCP_NETWORK_TOOLS`). Sin paso de actualización: las tiendas que ya tienen el módulo siguen apagadas.
+- Cambiado: el puente WebMCP que carga el escaparate pasa a la versión 0.3.6 (versión y hash de integridad fijados en el módulo). El módulo informa a Trusteed, con firma, de si el ajuste para agentes de navegador está activo: cada día en vez de cada semana, y al guardar estos ajustes.
+- Cambiado: el `/llms.txt` servido en tu dominio (con el descubrimiento activado) indica las credenciales según el tipo de tienda, enlaza la guía de compra para agentes y, con herramientas WebMCP activas, añade una sección para agentes de navegador. El texto de ayuda del modo Balanced describe ahora lo que ocurre de verdad: solo se escribe una línea en el registro (log) de la tienda.
+- Tras actualizar, usa «Actualizar» en la administración de PrestaShop. No hay paso de base de datos.
+
 ### 2.3.20
 
 - Cambiado: los textos del panel del módulo sobre recibos dicen ahora que el recibo se emite cuando la compra pasa por el checkout de Trusteed con la protección activada; x402 y ACP figuran en pruebas, sin dinero real; menos jerga en las descripciones de las reglas.

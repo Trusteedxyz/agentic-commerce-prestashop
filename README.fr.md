@@ -225,6 +225,13 @@ Si un point n'a pas pu être vérifié, la page le dit et donne le motif. Il n'e
 
 ## Historique des versions
 
+### 2.3.21
+
+- Ajouté, désactivé par défaut : un interrupteur « Pont WebMCP » dans la page de réglages du module (auparavant, il ne s’activait que dans la table `configuration`) et le réglage optionnel « Catalogue et score pour les agents de navigateur » (`TRUSTEED_WEBMCP_NETWORK_TOOLS`). Aucune étape de mise à jour : les boutiques qui ont déjà le module restent désactivées.
+- Modifié : le pont WebMCP que charge la vitrine passe à la version 0.3.6 (version et hash d’intégrité fixés dans le module). Le module indique à Trusteed, avec signature, si le réglage pour les agents de navigateur est actif : chaque jour au lieu de chaque semaine, et à l’enregistrement de ces réglages.
+- Modifié : le `/llms.txt` servi sur votre domaine (avec la découverte activée) indique les identifiants selon le type de boutique, renvoie vers le guide d’achat pour les agents et, avec des outils WebMCP actifs, ajoute une section pour les agents de navigateur. Le texte d’aide du mode Balanced décrit désormais ce qui se passe vraiment : seule une ligne est écrite dans le journal de la boutique.
+- Après la mise à jour, utilisez « Mettre à niveau » dans l’administration PrestaShop. Aucune étape de base de données.
+
 ### 2.3.20
 
 - Modifié : les textes du panneau du module sur les reçus indiquent maintenant que le reçu est émis lorsque l’achat passe par le checkout de Trusteed avec la protection activée ; x402 et ACP sont indiqués en test, sans argent réel ; moins de jargon dans les descriptions des règles.
