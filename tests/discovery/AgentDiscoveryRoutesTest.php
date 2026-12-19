@@ -52,12 +52,12 @@ final class AgentDiscoveryRoutesTest extends TestCase
     }
 
     /** @return array{0:int,1:array<string,string>,2:string} */
-    private function respond(string $doc, bool $discovery, bool $ucp, string $method = 'GET', string $base = '', string $slug = 'xures'): array
+    private function respond(string $doc, bool $discovery, bool $ucp, string $method = 'GET', string $base = '', string $slug = 'xures', bool $webmcp = false): array
     {
         $dir  = sys_get_temp_dir() . '/trusteed-adr-' . bin2hex(random_bytes(4));
         $http = static fn (string $url): array => ['code' => 200, 'body' => '{"u":1}', 'error' => '', 'headers' => []];
         try {
-            return AgentDiscoveryRoutes::respond($doc, $method, $discovery, $ucp, $base, $slug, 'Xurés', new FileCache($dir), $http);
+            return AgentDiscoveryRoutes::respond($doc, $method, $discovery, $ucp, $base, $slug, 'Xurés', new FileCache($dir), $http, $webmcp);
         } finally {
             array_map('unlink', glob($dir . '/*') ?: []);
             @rmdir($dir);
@@ -75,6 +75,12 @@ final class AgentDiscoveryRoutesTest extends TestCase
             self::assertSame(200, $this->respond($doc, true, false)[0], $doc);
         }
         self::assertSame(404, $this->respond('../etc', true, true)[0]);
+    }
+
+    public function testLlmsTxtFollowsTheWebmcpSetting(): void
+    {
+        self::assertStringNotContainsString('WebMCP', $this->respond('llms', true, false)[2]);
+        self::assertStringContainsString('## Browser agents (WebMCP)', $this->respond('llms', true, false, 'GET', '', 'xures', true)[2]);
     }
 
     public function testLlmsTxtResponse(): void

@@ -103,7 +103,8 @@ final class AgentDiscoveryRoutes
         string $slug,
         string $siteName,
         FileCache $cache,
-        ?callable $http = null
+        ?callable $http = null,
+        bool $webmcpOn = false
     ): array {
         if (!isset(self::DOCS[$doc]) || !self::allowed($doc, $discoveryOn, $ucpOn)) {
             return WellKnownMirror::notFound();
@@ -124,7 +125,7 @@ final class AgentDiscoveryRoutes
             'Content-Type'           => 'text/plain; charset=utf-8',
             'X-Robots-Tag'           => 'noindex',
             'X-Content-Type-Options' => 'nosniff',
-        ], LlmsTxt::build($siteName, LlmsTxt::resolveEndpoint($slug, '', $base))];
+        ], LlmsTxt::build($siteName, LlmsTxt::resolveEndpoint($slug, '', $base), $webmcpOn)];
     }
 
     private static function allowed(string $doc, bool $discoveryOn, bool $ucpOn): bool

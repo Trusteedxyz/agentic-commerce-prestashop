@@ -8,6 +8,8 @@ if (!defined('_PS_VERSION_')) {
 
 use Trusteed\Discovery\AgentDiscoveryRoutes;
 use Trusteed\Discovery\UcpWellknownResolver;
+use Trusteed\Enforcement\WebmcpCheckout;
+use Trusteed\Storefront\BridgeHeader;
 use Trusteed\Storage\FileCache;
 
 /**
@@ -47,7 +49,11 @@ class TrusteedAgentdiscoveryModuleFrontController extends ModuleFrontController
             $config(UcpWellknownResolver::OPTION_API_BASE),
             $config(AgentDiscoveryRoutes::OPTION_SLUG),
             $config('PS_SHOP_NAME'),
-            new FileCache(_PS_CACHE_DIR_ . 'trusteed_wellknown')
+            new FileCache(_PS_CACHE_DIR_ . 'trusteed_wellknown'),
+            null,
+            WebmcpCheckout::isOn($config(WebmcpCheckout::CONFIG))
+                || $config('TRUSTEED_WEBMCP_STOREFRONT_TOOLS') === '1'
+                || BridgeHeader::isOn($config(BridgeHeader::CONFIG))
         );
 
         http_response_code($status);
