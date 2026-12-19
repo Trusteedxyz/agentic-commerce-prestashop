@@ -79,10 +79,14 @@ TXT;
             foreach ([false, true] as $webmcp) {
                 $text = LlmsTxt::build('Xurés', $endpoint, $webmcp);
                 self::assertStringNotContainsString('instead of through the tools above', $text);
-                self::assertStringContainsString('carries no verifiable agent identity and no agent TrustReceipt, and the merchant may treat it as a human purchase.', $text);
+                self::assertStringContainsString('carries no verifiable agent identity and no agent TrustReceipt', $text);
+                self::assertSame($webmcp, str_contains($text, "TrustReceipt.\n"), 'solo la variante WebMCP termina en TrustReceipt.');
             }
         }
-        self::assertStringContainsString("\n\nPlacing an order by hand carries no verifiable agent identity and no agent TrustReceipt, and the merchant may treat it as a human purchase.\n", LlmsTxt::build('X', 'https://x/y', true));
+        $with = LlmsTxt::build('X', 'https://x/y', true);
+        self::assertStringContainsString("\n\nPlacing an order by hand carries no verifiable agent identity and no agent TrustReceipt.\n", $with);
+        self::assertStringNotContainsString('Placing an order by hand carries no verifiable agent identity and no agent TrustReceipt,', $with);
+        self::assertStringEndsWith("TrustReceipt.\n", $with);
     }
 
     public function testEndpointResolution(): void
