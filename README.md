@@ -86,6 +86,8 @@ These stay off after installing or updating. Trusteed turns them on with you dur
 
 The panel and the checkout protection work without it. If you install the official add-on (marketplace ID 96617), the module adds the tool `verify_agent_signature` for agents. A payment tool for x402 is also included: it is in testing (no real money) and off by default.
 
+The tools whose names start with `trusteed_` are back-office tools for the merchant: a store employee uses them through the add-on, and they need a signed-in employee and the module's server-to-server secret. They are not tools for buying agents, which shop through Trusteed's MCP endpoints and, if you switch them on, the WebMCP tools of your storefront. Two of them (receipt signing and the AP2 payment) are Planned and are not offered yet.
+
 ## Compatibility
 
 | Component  | Declared range                                               | Verified against                                      |

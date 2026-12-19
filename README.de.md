@@ -84,6 +84,8 @@ Diese Funktionen bleiben nach Installation oder Update aus. Trusteed schaltet si
 
 Das Panel und der Checkout-Schutz funktionieren auch ohne ihn. Wenn Sie das offizielle Add-on installieren (Marketplace-ID 96617), fügt das Modul für Agenten das Tool `verify_agent_signature` hinzu. Enthalten ist außerdem ein x402-Zahlungstool: Es ist in Erprobung (ohne echtes Geld) und standardmäßig aus.
 
+Die Tools, deren Name mit `trusteed_` beginnt, sind Back-Office-Tools für den Händler: Ein Shop-Mitarbeiter nutzt sie über das Add-on, und sie erfordern einen angemeldeten Mitarbeiter und das Server-zu-Server-Geheimnis des Moduls. Es sind keine Tools für kaufende Agenten, die über die MCP-Endpunkte von Trusteed und, wenn Sie sie aktivieren, über die WebMCP-Tools Ihres Shops einkaufen. Zwei davon (Belegsignatur und AP2-Zahlung) sind Geplant und werden noch nicht angeboten.
+
 ## Kompatibilität
 
 | Komponente | Deklarierter Bereich                                         | Geprüft mit                                      |

@@ -84,6 +84,8 @@ Estas funciones quedan apagadas tras instalar o actualizar. Trusteed las enciend
 
 El panel y la protección del checkout funcionan sin él. Si instalas el add-on oficial (marketplace ID 96617), el módulo añade para los agentes la herramienta `verify_agent_signature`. También se incluye una herramienta de pago x402: está en pruebas (sin dinero real) y apagada por defecto.
 
+Las herramientas cuyo nombre empieza por `trusteed_` son herramientas de back office para el comercio: las usa un empleado de la tienda a través del add-on y requieren un empleado con sesión iniciada y el secreto servidor a servidor del módulo. No son herramientas para agentes compradores, que compran por los puntos de acceso MCP de Trusteed y, si los activas, por las herramientas WebMCP de tu escaparate. Dos de ellas (la firma de recibos y el pago AP2) están Previstas y todavía no se ofrecen.
+
 ## Compatibilidad
 
 | Componente | Rango declarado                                              | Verificado contra                                |
