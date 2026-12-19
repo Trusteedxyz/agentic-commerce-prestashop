@@ -23,6 +23,8 @@ final class BalancedModeNoAlertPromiseTest extends TestCase
         // Sección más reciente del changelog (la primera `## [`), sea [Unreleased] o una versión.
         preg_match('/\n## \[.*?(?=\n## \[|\z)/s', $read('CHANGELOG.md'), $latest);
         $unreleased = $latest[0] ?? '';
+        // Sin sección que leer, el test pasaría sin comprobar nada.
+        self::assertNotSame('', $unreleased, 'CHANGELOG.md sin ninguna sección `## [`');
 
         return [
             'README.md' => [$read('README.md'), $en],
