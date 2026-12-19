@@ -73,6 +73,18 @@ TXT;
         }
     }
 
+    public function testClosingParagraphNeverComparesWithTheToolsAbove(): void
+    {
+        foreach (['https://x/y', self::ENDPOINT] as $endpoint) {
+            foreach ([false, true] as $webmcp) {
+                $text = LlmsTxt::build('Xurés', $endpoint, $webmcp);
+                self::assertStringNotContainsString('instead of through the tools above', $text);
+                self::assertStringContainsString('carries no verifiable agent identity and no agent TrustReceipt, and the merchant may treat it as a human purchase.', $text);
+            }
+        }
+        self::assertStringContainsString("\n\nPlacing an order by hand carries no verifiable agent identity and no agent TrustReceipt, and the merchant may treat it as a human purchase.\n", LlmsTxt::build('X', 'https://x/y', true));
+    }
+
     public function testEndpointResolution(): void
     {
         $base = 'https://api.trusteed.xyz';

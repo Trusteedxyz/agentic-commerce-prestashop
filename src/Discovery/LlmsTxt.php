@@ -94,7 +94,7 @@ final class LlmsTxt
             '## Buying through the website',
             '',
             $webmcp
-                ? 'A purchase made by driving this website by hand (its add-to-cart buttons or checkout form) instead of through the tools above carries no verifiable agent identity and no agent TrustReceipt, and the merchant may treat it as a human purchase.'
+                ? 'Placing an order by hand carries no verifiable agent identity and no agent TrustReceipt, and the merchant may treat it as a human purchase.'
                 : 'A purchase made by driving this website (its add-to-cart buttons or checkout form) bypasses the agent flow: it carries no verifiable agent identity and no agent TrustReceipt, and the merchant may treat it as a human purchase.',
             '',
         ]));
