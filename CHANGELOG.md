@@ -2,6 +2,23 @@
 
 All notable changes to the Trusteed module for PrestaShop are recorded here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are release dates; where a version has no GitHub release, the date of its tag or the release that contains it is given instead.
 
+## [2.3.22] - 2027-01-01
+
+Fixes the module's JavaScript, which 2.3.21 shipped out of date. No database step.
+
+### Fixed
+
+- The module panel is rebuilt: counters say purchases "needed approval" instead of suggesting they are still waiting; "Disconnect" on a payment method is now "Delete saved credentials" and asks for confirmation; the impact view of your rules says that a rule in observation only counts if no earlier rule blocked the purchase.
+- WebMCP checkout tools (off by default): they now wait up to 5 seconds for the WebMCP host and register with their names whatever the script load order; if no host appears, the browser console says so. `complete_checkout` still does not place the order.
+- The storefront scripts are loaded with the module version in their URL, so browsers stop using a cached copy.
+
+### Added
+
+- "My sales" and the invited agents list show a "Declared name" column: what the agent says it is called. Trusteed has not verified it.
+- The tools also pass the abort signal inside each tool, as the newer WebMCP draft expects.
+
+After updating the module, use Upgrade in the PrestaShop admin.
+
 ## [2.3.21] - 2026-12-19
 
 Two new settings for the WebMCP bridge, both off by default and with no upgrade step, plus the bridge updated to 0.3.6 and clearer texts.

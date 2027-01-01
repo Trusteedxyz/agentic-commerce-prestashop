@@ -225,6 +225,12 @@ Konnte etwas nicht geprüft werden, sagt die Seite das und nennt den Grund. Es w
 
 ## Änderungsprotokoll
 
+### 2.3.22
+
+- Behoben: das Modul-Panel und die zwei Shop-Skripte, die 2.3.21 in veraltetem Stand ausgeliefert hat. Die Zähler sagen, dass Käufe eine Freigabe brauchten; das Löschen gespeicherter Zugangsdaten eines Zahlungsanbieters fragt nach; die WebMCP-Checkout-Tools (standardmäßig aus) werden jetzt unabhängig von der Ladereihenfolge der Skripte registriert.
+- Neu: Spalte „Angegebener Name“ für Agenten in den Verkäufen und bei eingeladenen Agenten (Angabe des Agenten, von Trusteed nicht geprüft). Die URLs der Shop-Skripte tragen die Modulversion.
+- Nach dem Update im PrestaShop-Admin „Upgrade“ verwenden. Es gibt keinen Datenbankschritt.
+
 ### 2.3.21
 
 - Neu, standardmäßig ausgeschaltet: ein Schalter „WebMCP-Bridge“ auf der Einstellungsseite des Moduls (zuvor nur in der Tabelle `configuration` einschaltbar) und die optionale Einstellung „Katalog und Score für Browser-Agenten“ (`TRUSTEED_WEBMCP_NETWORK_TOOLS`). Kein Update-Schritt: Shops, die das Modul schon haben, bleiben ausgeschaltet.

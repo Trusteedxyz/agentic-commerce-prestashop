@@ -54,7 +54,7 @@ class Trusteed extends Module
     {
         $this->name             = 'trusteed';
         $this->tab              = 'administration';
-        $this->version          = '2.3.21';
+        $this->version          = '2.3.22';
         $this->author           = 'Trusteed';
         $this->need_instance    = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.99.99'];
@@ -662,7 +662,7 @@ class Trusteed extends Module
             $phpSelf,
             (string) $this->context->link->getModuleLink($this->name, 'webmcpcheckout', [], true),
             (string) Tools::getToken(false),
-            (string) $this->_path . 'views/js/checkout-tools.iife.js'
+            (string) $this->_path . 'views/js/checkout-tools.iife.js?v=' . $this->version
         ) . \Trusteed\Storefront\BridgeHeader::headerHtml(
             $bridgeOn,
             $controller instanceof \FrontController,
@@ -673,7 +673,7 @@ class Trusteed extends Module
             $phpSelf,
             (int) Tools::getValue('id_product'),
             (string) $this->context->link->getModuleLink($this->name, 'webmcpcatalog', [], true),
-            (string) $this->_path . 'views/js/storefront-read-tools.iife.js',
+            (string) $this->_path . 'views/js/storefront-read-tools.iife.js?v=' . $this->version,
             $bridgeOn
         ) . \Trusteed\Discovery\AgentDiscoveryRoutes::headLink(
             \Trusteed\Discovery\AgentDiscoveryRoutes::isOn(),

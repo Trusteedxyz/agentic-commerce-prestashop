@@ -235,6 +235,12 @@ Investigating the report surfaced something it did not flag: an OAuth scope (`mc
 
 ## Changelog
 
+### 2.3.22
+
+- Fixed: the module panel and the two storefront scripts that 2.3.21 shipped out of date. Counters say purchases "needed approval"; deleting saved payment credentials asks for confirmation; the WebMCP checkout tools (off by default) now register whatever the script load order.
+- Added: a "Declared name" column for agents in My sales and invited agents (what the agent says; not verified by Trusteed). Storefront script URLs carry the module version.
+- After updating, use Upgrade in the PrestaShop admin. There is no database step.
+
 ### 2.3.21
 
 - Added, off by default: a «WebMCP bridge» switch in the module settings page (before, it could only be turned on in the `configuration` table) and the optional setting «Catalog and score for browser agents» (`TRUSTEED_WEBMCP_NETWORK_TOOLS`). No upgrade step: stores that already have the module stay off.

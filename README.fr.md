@@ -225,6 +225,12 @@ Si un point n'a pas pu être vérifié, la page le dit et donne le motif. Il n'e
 
 ## Historique des versions
 
+### 2.3.22
+
+- Corrigé : le panneau du module et les deux scripts de la vitrine, que la 2.3.21 a publiés dans un état ancien. Les compteurs indiquent que des achats ont nécessité une approbation ; la suppression des identifiants de paiement enregistrés demande confirmation ; les outils WebMCP de paiement (désactivés par défaut) s’enregistrent désormais correctement.
+- Ajouté : colonne « Nom déclaré » des agents dans les ventes et les agents invités (déclaré par l’agent, non vérifié par Trusteed). Les URL des scripts de la vitrine portent la version du module.
+- Après la mise à jour, utilisez « Mettre à niveau » dans l’administration PrestaShop. Aucune étape de base de données.
+
 ### 2.3.21
 
 - Ajouté, désactivé par défaut : un interrupteur « Pont WebMCP » dans la page de réglages du module (auparavant, il ne s’activait que dans la table `configuration`) et le réglage optionnel « Catalogue et score pour agents de navigateur » (`TRUSTEED_WEBMCP_NETWORK_TOOLS`). Aucune étape de mise à jour : les boutiques qui ont déjà le module restent désactivées.

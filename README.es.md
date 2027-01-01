@@ -225,6 +225,12 @@ Si algo no se pudo comprobar, la página lo dice y da el motivo. Nunca se omite 
 
 ## Historial de cambios
 
+### 2.3.22
+
+- Corregido: el panel del módulo y los dos scripts del escaparate, que la 2.3.21 publicó atrasados. Los contadores dicen que las compras «necesitaron aprobación»; borrar las credenciales de pago guardadas pide confirmación; las herramientas WebMCP de pago (apagadas de serie) se registran ahora bien.
+- Añadido: columna «Nombre declarado» de los agentes en «Mis ventas» y en agentes invitados (lo dice el propio agente; Trusteed no lo ha verificado). Las URL de los scripts del escaparate llevan la versión del módulo.
+- Tras actualizar, usa «Actualizar» en la administración de PrestaShop. No hay paso de base de datos.
+
 ### 2.3.21
 
 - Añadido, apagado por defecto: un interruptor «Puente WebMCP» en la página de ajustes del módulo (antes solo se podía encender en la tabla `configuration`) y el ajuste opcional «Catálogo y puntuación para agentes de navegador» (`TRUSTEED_WEBMCP_NETWORK_TOOLS`). Sin paso de actualización: las tiendas que ya tienen el módulo siguen apagadas.
